@@ -47,6 +47,7 @@ const REL_LABELS = [
   ['related', 'Related words'],
 ];
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
+const THEME_STORE_KEY = 'lexicon.theme.v1';
 
 const state = {
   meta: null,
@@ -84,6 +85,14 @@ const state = {
     audioIndex: -1,
     audioPlaying: false,
     dialogTrigger: null,
+  },
+  onlineLookup: {
+    query: '',
+    status: 'idle',
+    data: null,
+    error: '',
+    controller: null,
+    token: 0,
   },
 };
 
@@ -238,6 +247,57 @@ function toast(message) {
   el.toast.classList.add('is-visible');
   clearTimeout(state.toastTimer);
   state.toastTimer = setTimeout(() => el.toast.classList.remove('is-visible'), 2600);
+}
+
+/* ---------- Theme (light / dark) ---------- */
+
+function currentTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+
+function syncThemeToggle() {
+  const dark = currentTheme() === 'dark';
+  const button = document.getElementById('theme-toggle');
+  if (button) button.setAttribute('aria-pressed', String(dark));
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0f1713' : '#12382f');
+}
+
+function applyTheme(theme, persist = false) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORE_KEY, next);
+    } catch {
+      // Storage can fail in locked-down environments; the theme still applies.
+    }
+  }
+  syncThemeToggle();
+}
+
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  applyTheme(next, true);
+  toast(next === 'dark' ? 'Dark theme on' : 'Light theme on');
+}
+
+function initTheme() {
+  syncThemeToggle();
+  const button = document.getElementById('theme-toggle');
+  if (button) button.addEventListener('click', toggleTheme);
+  // Follow the system only while the reader has not saved a choice.
+  try {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event) => {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_STORE_KEY); } catch { /* ignore */ }
+      if (saved !== 'dark' && saved !== 'light') applyTheme(event.matches ? 'dark' : 'light');
+    };
+    if (typeof media.addEventListener === 'function') media.addEventListener('change', onChange);
+  } catch {
+    // System theme listening is optional.
+  }
 }
 
 function preloadVoices() {
@@ -422,8 +482,11 @@ function updateDocumentTitle() {
     saved: 'Saved words — Lexicon',
     recent: 'Recently viewed — Lexicon',
     search: 'Search — Lexicon',
+    online: 'Online lookup — Lexicon',
   };
-  if (state.route.name === 'entry' && state.current) {
+  if (state.route.name === 'online') {
+    document.title = `${state.onlineLookup.query || 'Online lookup'} — Online lookup — Lexicon`;
+  } else if (state.route.name === 'entry' && state.current) {
     document.title = `${state.current.entry.w} — Lexicon`;
   } else {
     document.title = names[state.route.name] || 'Lexicon — English Dictionary';

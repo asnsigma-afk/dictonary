@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src 'self' file: data:; connect-src 'self' https://api.opendictionary.dev https://api.datamuse.com; media-src 'self' file: https://upload.wikimedia.org">
   <meta name="theme-color" content="#12382f">
+  <script src="js/theme-init.js"></script>
   <title>Lexicon — English Dictionary</title>
   <link rel="icon" type="image/png" href="../assets/icon.png">
   <link rel="stylesheet" href="styles.css">
@@ -15,6 +16,7 @@
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.3 4.3"/></symbol>
     <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-3.8L5.5 20V5.5a1 1 0 0 1 1-1z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
@@ -89,14 +91,14 @@
           <span class="offline-icon" aria-hidden="true"><svg class="icon"><use href="#i-wifi-off"/></svg></span>
           <div class="offline-copy">
             <strong>Works offline</strong>
-            <span id="sidebar-count">147,758 words</span>
+            <span id="sidebar-count">202,009 words</span>
           </div>
         </div>
         <button class="sidebar-link" type="button" data-action="online-settings">
           <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
           <span>Online extras &amp; API key</span>
         </button>
-        <p class="sidebar-credit">Lexicon 1.1 · Offline first</p>
+        <p class="sidebar-credit">Lexicon 1.2 · Offline first</p>
       </div>
     </aside>
 
@@ -126,6 +128,12 @@
           <kbd class="search-kbd" id="search-kbd" aria-hidden="true">Ctrl K</kbd>
           <div class="suggestions" id="search-suggestions" role="listbox" aria-label="Word suggestions" hidden></div>
         </form>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" title="Switch between light and dark theme">
+          <span class="theme-icon theme-icon--sun" aria-hidden="true"><svg class="icon"><use href="#i-sun"/></svg></span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true"><svg class="icon"><use href="#i-moon"/></svg></span>
+          <span class="theme-toggle-label">Dark mode</span>
+          <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-knob"></span></span>
+        </button>
         <button class="random-btn" type="button" data-action="random" id="random-btn" title="Show a random word">
           <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
           <span>Surprise me</span>
@@ -143,11 +151,11 @@
       </button>
       <p class="modal-kicker"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Lexicon online extras</p>
       <h2 class="modal-title" id="online-dialog-title">Free online extras, on your terms</h2>
-      <p class="modal-desc" id="online-dialog-desc">Lexicon works fully offline. Online extras load only when you press <strong>Explore online extras</strong> in an entry. Nothing is sent anywhere until then.</p>
+      <p class="modal-desc" id="online-dialog-desc">Lexicon works fully offline. Online extras load only when you press <strong>Explore online extras</strong> in an entry, or <strong>Look up online</strong> when a word is not in the offline dictionary. Nothing is sent anywhere until then.</p>
       <div class="modal-sources">
         <div class="modal-source">
           <strong>Open Dictionary API</strong>
-          <span>Word origins, Wiktionary recordings, and extra examples. Free, with no key needed.</span>
+          <span>Online definitions for words outside the offline dictionary, plus word origins, Wiktionary recordings, homophones, and extra examples. Free, with no key needed.</span>
         </div>
         <div class="modal-source">
           <strong>Datamuse</strong>

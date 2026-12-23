@@ -6,6 +6,7 @@
 
 function renderRoute({ preserveScroll = false, animate = true } = {}) {
   if (state.route.name !== 'entry') leaveOnlineEntry();
+  if (state.route.name !== 'online') leaveOnlineLookup();
   const scroll = preserveScroll ? el.view.scrollTop : 0;
   el.view.classList.toggle('is-refreshing', !animate);
   updateDocumentTitle();
@@ -28,6 +29,9 @@ function renderRoute({ preserveScroll = false, animate = true } = {}) {
       break;
     case 'search':
       el.view.innerHTML = renderResults();
+      break;
+    case 'online':
+      el.view.innerHTML = renderOnlineLookup();
       break;
     case 'discover':
     default:
@@ -54,6 +58,7 @@ function announceView() {
   let label = labels[state.route.name] || 'Lexicon';
   if (state.route.name === 'entry' && state.current) label = `${state.current.entry.w} entry`;
   else if (state.route.name === 'search' && state.searchState) label = `Search results for ${state.searchState.query}`;
+  else if (state.route.name === 'online' && state.onlineLookup.query) label = `Online lookup for ${state.onlineLookup.query}`;
   el.viewAnnouncer.textContent = '';
   setTimeout(() => { el.viewAnnouncer.textContent = `${label} view`; }, 30);
 }
@@ -161,6 +166,16 @@ async function handleAction(action, target) {
       break;
     case 'online-settings':
       openOnlineSettings(target);
+      break;
+    case 'lookup-online':
+      lookupOnline(target.dataset.query || (state.searchState && state.searchState.query));
+      break;
+    case 'retry-online-lookup':
+      lookupOnline(state.onlineLookup.query);
+      break;
+    case 'back-to-search':
+      if (state.searchState) setRoute({ name: 'search' }, { focusView: true });
+      else navigateToRoute('discover');
       break;
     case 'remove-favorite':
       removeFavorite(target.dataset.key);

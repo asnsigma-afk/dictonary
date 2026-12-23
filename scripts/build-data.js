@@ -10,13 +10,19 @@
 
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
+const crypto = require('crypto');
 const wordnet = require('wordnet-db');
 const cmu = require('cmu-pronouncing-dictionary').dictionary;
+const { IRREGULAR } = require('../src/lib/lexicon');
 
 const ROOT = path.resolve(__dirname, '..');
 const DICT_DIR = wordnet.path;
 const OUT_FILE = path.join(ROOT, 'data', 'lexicon.json');
 const EXTRAS_FILE = path.join(ROOT, 'data', 'extras.json');
+const VENDOR_FILE = path.join(ROOT, 'scripts', 'vendor', 'dictionary-extras.jsonl.gz');
+// SHA-256 of the pinned open dictionary extract (see scripts/vendor/README).
+const VENDOR_SHA256 = '688939ede847d453bdfa3579f77f359923723b6b76f18af4bb6ddafbe7759554';
 
 const POS_FILES = [
   { file: 'noun', pos: 'noun' },
@@ -34,6 +40,10 @@ const EXTRA_PRIORITY = {
   interjection: 5,
   contraction: 6,
   informal: 7,
+  phrase: 8,
+  numeral: 9,
+  prefix: 10,
+  suffix: 11,
 };
 const BASE_PRIORITY = { noun: 0, verb: 1, adjective: 2, adverb: 3 };
 
@@ -720,6 +730,143 @@ if (fs.existsSync(EXTRAS_FILE)) {
 }
 
 // ---------------------------------------------------------------------------
+// Add open dictionary extras: Webster's 1913 + Open English WordNet 2025+
+// (English Dictionary Open Source v2 by CloudBytes Academy). Only words that
+// are not already in the bundle are added. Reference-only rows are dropped.
+// ---------------------------------------------------------------------------
+
+let vendorAdded = 0;
+let vendorSkipped = 0;
+let vendorSenses = 0;
+const VENDOR_POS = new Set([
+  'noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition',
+  'conjunction', 'interjection', 'article', 'determiner', 'contraction',
+  'phrase', 'numeral', 'suffix', 'prefix',
+]);
+// Reference-only rows ("pl. of Child.", "imp. of Run.", "a. & n. from
+// Preside.") point at another headword and add no meaning of their own.
+const VENDOR_REFERENCE_DEF = /^(?:see\s|see also\s|alt\.\s+of\s|same as\s|variant of\s|cf\.\s|pl\.?\s+of\s|sing\.\s|imp\.|p\.\s*p\.|p\.\s*pr\.|pret\.|pres\.|part\.|pass\.|vb\.|obs\.|a\.\s*(?:&|and)|n\.\s+sing\.|of\s+[A-Z][\w'-]*\.?$|from\s+[A-Z][\w-]*\.?$)/i;
+
+function cleanVendorDefinition(raw) {
+  let text = String(raw ?? '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/\{\d+\}/g, '')
+    .replace(/&c\./gi, 'etc.')
+    .replace(/^[;,]+\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length > 520) {
+    const cut = text.slice(0, 520);
+    const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
+    text = `${end > 260 ? cut.slice(0, end + 1) : cut.trim()} …`;
+  }
+  return text;
+}
+
+function isUsableVendorWord(raw) {
+  if (!raw || raw.length > 60) return false;
+  if (raw.split(/\s+/).length > 6) return false;
+  if (/[<>{}[\]|,;:!?()"=+*#@\\/\t\r\n]/.test(raw)) return false;
+  if (!/\p{L}/u.test(raw)) return false;
+  if (/^[-.]|[-.]$/.test(raw) || /\.\s/.test(raw) || /^'+$/.test(raw)) return false;
+  return true;
+}
+
+if (fs.existsSync(VENDOR_FILE)) {
+  const compressed = fs.readFileSync(VENDOR_FILE);
+  const digest = crypto.createHash('sha256').update(compressed).digest('hex');
+  if (VENDOR_SHA256 && digest !== VENDOR_SHA256) {
+    console.error('ERROR: vendor dictionary checksum mismatch.');
+    console.error(`  expected ${VENDOR_SHA256}`);
+    console.error(`  got      ${digest}`);
+    process.exit(1);
+  }
+
+  const vendorEntries = new Map();
+  for (const line of zlib.gunzipSync(compressed).toString('utf8').split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    let row;
+    try { row = JSON.parse(line); } catch { vendorSkipped += 1; continue; }
+    const rawWord = String(row.word ?? '').trim();
+    const key = normalize(rawWord);
+    if (!key || entries.has(key) || !isUsableVendorWord(rawWord)) {
+      vendorSkipped += 1;
+      continue;
+    }
+    // Keep the inflection fallback (children -> child, went -> go): an exact
+    // "pl. of" or "imp. of" vendor entry would hide the real base entry.
+    const irregularBases = IRREGULAR[key];
+    if (irregularBases && irregularBases.some((base) => entries.has(base))) {
+      vendorSkipped += 1;
+      continue;
+    }
+    const def = cleanVendorDefinition(row.definition);
+    if (def.length < 10 || VENDOR_REFERENCE_DEF.test(def)) {
+      vendorSkipped += 1;
+      continue;
+    }
+    let pos = typeof row.pos === 'string' ? row.pos.toLowerCase().trim() : '';
+    if (!pos) {
+      if (/contraction|abbreviat/i.test(def)) pos = 'contraction';
+      else if (/\s/.test(rawWord)) pos = 'phrase';
+      else { vendorSkipped += 1; continue; }
+    }
+    if (!VENDOR_POS.has(pos)) {
+      vendorSkipped += 1;
+      continue;
+    }
+    if (!vendorEntries.has(key)) {
+      vendorEntries.set(key, { display: rawWord, oewnDisplay: '', rows: [] });
+    }
+    const bucket = vendorEntries.get(key);
+    if (row.source === 'oewn' && !bucket.oewnDisplay) bucket.oewnDisplay = rawWord;
+    bucket.rows.push({
+      source: row.source === 'oewn' ? 'oewn' : 'webster',
+      pos,
+      def,
+      ex: (Array.isArray(row.examples) ? row.examples : [])
+        .map((x) => cleanVendorDefinition(typeof x === 'string' ? x : (x && x.text) || ''))
+        .filter((x) => x.length >= 6 && x.length <= 240)
+        .slice(0, 3),
+    });
+  }
+
+  for (const [key, item] of vendorEntries) {
+    const display = item.oewnDisplay || item.display;
+    const entry = ensureEntry(key, display);
+    entry.w = display;
+    // Open English WordNet rows lead, then Webster's 1913 rows.
+    const ordered = item.rows.slice().sort((a, b) => Number(b.source === 'oewn') - Number(a.source === 'oewn'));
+    let firstOewnPos = '';
+    for (const row of ordered) {
+      if (!firstOewnPos && row.source === 'oewn') firstOewnPos = row.pos;
+      if (!entry.groups.has(row.pos)) entry.groups.set(row.pos, []);
+      const senses = entry.groups.get(row.pos);
+      if (senses.length >= 8) continue;
+      if (senses.some((s) => s.def.toLowerCase() === row.def.toLowerCase())) continue;
+      senses.push({
+        def: row.def,
+        ex: row.ex,
+        syn: [],
+        ant: [],
+        _offset: '',
+        _extra: true,
+        _vendor: true,
+      });
+      vendorSenses += 1;
+    }
+    if (firstOewnPos) {
+      if (!entry.firstPos) entry.firstPos = new Set();
+      entry.firstPos.add(firstOewnPos);
+    }
+    vendorAdded += 1;
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Finalize entries: order groups, attach pronunciations, sanitize relations
 // ---------------------------------------------------------------------------
 
@@ -893,10 +1040,15 @@ const meta = {
   featured: featuredUnique.slice(0, 12),
   extrasAdded,
   extrasSkipped,
+  vendorAdded,
+  vendorSkipped,
+  vendorSenses,
   freq: frequency,
   sources: [
     'WordNet 3.1 (Princeton University)',
     'CMU Pronouncing Dictionary',
+    "Webster's Revised Unabridged Dictionary (1913, public domain)",
+    'Open English WordNet 2025+ (CC BY 4.0)',
     'Lexicon curated additions',
   ],
 };
@@ -911,17 +1063,18 @@ console.log('  entries:     ', meta.wordCount.toLocaleString('en-US'));
 console.log('  senses:      ', meta.senseCount.toLocaleString('en-US'));
 console.log('  synsets:     ', meta.synsetCount.toLocaleString('en-US'));
 console.log('  extras added:', extrasAdded, '(skipped', extrasSkipped + ')');
+console.log('  open adds:   ', vendorAdded, 'words /', vendorSenses, 'senses (skipped', vendorSkipped + ')');
 console.log('  ranked words:', frequency.filter((n) => n > 0).length.toLocaleString('en-US'));
 console.log('  discover pool:', discoverPool.length, discoverPool.slice(0, 8).join(', '));
 console.log('  featured:    ', featuredUnique.map((x) => x.w).join(', '));
 console.log('  output:      ', path.relative(ROOT, OUT_FILE), (bytes / 1024 / 1024).toFixed(1) + ' MB');
 
 // Fail loudly if something went badly wrong.
-if (meta.wordCount < 100000) {
-  console.error('ERROR: expected at least 100,000 entries.');
+if (meta.wordCount < 200000) {
+  console.error('ERROR: expected at least 200,000 entries.');
   process.exit(1);
 }
-for (const must of ['dictionary', 'serendipity', 'run', 'good', 'hello', 'the', 'i']) {
+for (const must of ['dictionary', 'serendipity', 'run', 'good', 'hello', 'the', 'i', 'petrichor', 'crowdfunding', 'affluenza']) {
   if (!finalEntries[must]) {
     console.error(`ERROR: required entry missing: ${must}`);
     process.exit(1);

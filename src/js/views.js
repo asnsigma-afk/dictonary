@@ -269,7 +269,7 @@ function renderEntry() {
   const source = `
     <div class="entry-source">
       ${icon('info')}
-      <span>Definitions from WordNet 3.1 and curated Lexicon additions. Pronunciations from the CMU Pronouncing Dictionary. Everything works offline.</span>
+      <span>Definitions from WordNet 3.1, Webster’s 1913, Open English WordNet, and curated Lexicon additions. Pronunciations from the CMU Pronouncing Dictionary. Everything works offline.</span>
     </div>`;
   const wordClass = entry.w.length > 40 ? ' is-xlong' : entry.w.length > 18 ? ' is-long' : '';
 
@@ -313,8 +313,8 @@ function renderResults() {
         </div>`
       : '';
     const emptyHint = suggestions.length
-      ? 'Check the spelling, or try one of these instead.'
-      : 'Check the spelling, or browse by letter or try a random word below.';
+      ? 'Check the spelling, try one of these instead, or look it up online.'
+      : 'Check the spelling, look it up online, or browse by letter below.';
     return `
       <div class="view-inner">
         <div class="empty-state">
@@ -323,9 +323,11 @@ function renderResults() {
           <p class="empty-text">We couldn’t find <strong>“${esc(rawQuery)}”</strong>. ${emptyHint}</p>
           ${chips}
           <div class="empty-actions">
-            <button class="btn-primary" type="button" data-route="browse">${icon('grid')}<span>Browse A–Z</span></button>
+            <button class="btn-primary" type="button" data-action="lookup-online" data-query="${esc(rawQuery)}">${icon('globe')}<span>Look up online</span></button>
+            <button class="btn-secondary" type="button" data-route="browse">${icon('grid')}<span>Browse A–Z</span></button>
             <button class="btn-secondary" type="button" data-action="random">${icon('shuffle')}<span>Surprise me</span></button>
           </div>
+          <p class="empty-online-note">Sends “${esc(rawQuery)}” to the free Open Dictionary API and Datamuse. Online definitions are not saved offline.</p>
         </div>
       </div>`;
   }

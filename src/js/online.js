@@ -264,11 +264,7 @@ function audioRank(accents) {
   return index === -1 ? order.length : index;
 }
 
-function extractOnlineData(dictPayload, rhymePayload, entry) {
-  const dictEntry = dictPayload && Array.isArray(dictPayload.entries) && dictPayload.entries[0]
-    ? dictPayload.entries[0]
-    : null;
-
+function extractOnlineAudio(dictEntry) {
   const rawAudio = [];
   const seenAudio = new Set();
   if (dictEntry && Array.isArray(dictEntry.audio)) {
@@ -286,7 +282,37 @@ function extractOnlineData(dictPayload, rhymePayload, entry) {
     }
   }
   rawAudio.sort((a, b) => a.rank - b.rank);
-  const audio = rawAudio.slice(0, 3).map(({ rank, ...item }) => item);
+  return rawAudio.slice(0, 3).map(({ rank, ...item }) => item);
+}
+
+function extractOnlineHomophones(dictEntry) {
+  return dictEntry && Array.isArray(dictEntry.homophones)
+    ? dictEntry.homophones.map((item) => cleanOnlineText(item, 40)).filter(Boolean).slice(0, 8)
+    : [];
+}
+
+function extractOnlineRhymes(rhymePayload, wordLower) {
+  const rhymes = [];
+  const seenRhymes = new Set();
+  if (Array.isArray(rhymePayload)) {
+    for (const item of rhymePayload) {
+      const word = cleanOnlineText(item && item.word, 32).toLowerCase();
+      if (!word || word === wordLower || seenRhymes.has(word)) continue;
+      if (!/^[a-z][a-z' -]*$/.test(word)) continue;
+      seenRhymes.add(word);
+      rhymes.push(word);
+      if (rhymes.length >= 12) break;
+    }
+  }
+  return rhymes;
+}
+
+function extractOnlineData(dictPayload, rhymePayload, entry) {
+  const dictEntry = dictPayload && Array.isArray(dictPayload.entries) && dictPayload.entries[0]
+    ? dictPayload.entries[0]
+    : null;
+
+  const audio = extractOnlineAudio(dictEntry);
 
   const localExamples = new Set();
   for (const group of entry.groups || []) {
@@ -313,23 +339,9 @@ function extractOnlineData(dictPayload, rhymePayload, entry) {
   candidateExamples.sort((a, b) => Number(a.quotation) - Number(b.quotation));
   const examples = candidateExamples.slice(0, 3).map((item) => item.text);
 
-  const homophones = dictEntry && Array.isArray(dictEntry.homophones)
-    ? dictEntry.homophones.map((item) => cleanOnlineText(item, 40)).filter(Boolean).slice(0, 8)
-    : [];
-
+  const homophones = extractOnlineHomophones(dictEntry);
   const wordLower = String(entry.w || '').toLowerCase();
-  const rhymes = [];
-  const seenRhymes = new Set();
-  if (Array.isArray(rhymePayload)) {
-    for (const item of rhymePayload) {
-      const word = cleanOnlineText(item && item.word, 32).toLowerCase();
-      if (!word || word === wordLower || seenRhymes.has(word)) continue;
-      if (!/^[a-z][a-z' -]*$/.test(word)) continue;
-      seenRhymes.add(word);
-      rhymes.push(word);
-      if (rhymes.length >= 12) break;
-    }
-  }
+  const rhymes = extractOnlineRhymes(rhymePayload, wordLower);
 
   return {
     etymology: cleanEtymology(dictEntry && dictEntry.etymology),
@@ -340,6 +352,200 @@ function extractOnlineData(dictPayload, rhymePayload, entry) {
     homophones,
     notes: [],
   };
+}
+
+const ONLINE_POS = {
+  n: 'noun', v: 'verb', adj: 'adjective', a: 'adjective', s: 'adjective',
+  adv: 'adverb', r: 'adverb', interj: 'interjection', prep: 'preposition',
+  conj: 'conjunction', pron: 'pronoun', det: 'determiner', num: 'numeral',
+  phr: 'phrase', phrase: 'phrase',
+};
+
+function normalizeOnlinePos(raw) {
+  const key = String(raw || '').toLowerCase().trim();
+  if (!key) return '';
+  return ONLINE_POS[key] || key.slice(0, 24);
+}
+
+/* Build a compact entry from the online dictionary for words that are not in
+   the offline bundle. It uses the same shape as offline entries so the shared
+   sense renderer can draw it. */
+function extractOnlineLookupData(dictPayload, rhymePayload, query) {
+  const entries = dictPayload && Array.isArray(dictPayload.entries)
+    ? dictPayload.entries.filter((item) => item && typeof item === 'object')
+    : [];
+  const word = (dictPayload && typeof dictPayload.word === 'string' && dictPayload.word.trim())
+    || String(query || '').trim();
+  const groups = [];
+  const groupByPos = new Map();
+  const ipas = [];
+  let totalSenses = 0;
+  let etymology = '';
+  let audio = [];
+  let homophones = [];
+
+  for (const dictEntry of entries) {
+    if (!etymology && dictEntry.etymology) etymology = cleanEtymology(dictEntry.etymology);
+    if (!audio.length) audio = extractOnlineAudio(dictEntry);
+    if (!homophones.length) homophones = extractOnlineHomophones(dictEntry);
+    for (const pron of Array.isArray(dictEntry.pronunciations) ? dictEntry.pronunciations : []) {
+      const ipa = pron && typeof pron.ipa === 'string' ? cleanOnlineText(pron.ipa, 40) : '';
+      if (!ipa || ipa.length > 32 || ipas.includes(ipa)) continue;
+      ipas.push(ipa);
+      if (ipas.length >= 2) break;
+    }
+    for (const part of Array.isArray(dictEntry.partsOfSpeech) ? dictEntry.partsOfSpeech : []) {
+      const pos = normalizeOnlinePos(part && part.partOfSpeech);
+      if (!pos) continue;
+      let group = groupByPos.get(pos);
+      if (!group) {
+        group = { pos, senses: [] };
+        groupByPos.set(pos, group);
+        groups.push(group);
+      }
+      if (group.senses.length >= 6 || totalSenses >= 18) continue;
+      for (const sense of (part && Array.isArray(part.senses)) ? part.senses : []) {
+        if (group.senses.length >= 6 || totalSenses >= 18) break;
+        const rawDef = sense && typeof sense.definition === 'string' ? sense.definition : '';
+        const def = cleanOnlineText(rawDef, 360);
+        if (!def || def.length < 2) continue;
+        if (group.senses.some((item) => item.def.toLowerCase() === def.toLowerCase())) continue;
+        const ex = [];
+        const seenEx = new Set();
+        for (const example of (sense && Array.isArray(sense.examples)) ? sense.examples : []) {
+          if (ex.length >= 2) break;
+          if (!example || typeof example.text !== 'string') continue;
+          if (!isCleanOnlineExample(example.text, example.type)) continue;
+          const text = cleanOnlineText(example.text, 1000);
+          const norm = normalizeExample(text);
+          if (!norm || seenEx.has(norm)) continue;
+          seenEx.add(norm);
+          ex.push(text);
+        }
+        group.senses.push({ def, ex });
+        totalSenses += 1;
+      }
+    }
+  }
+
+  return {
+    word: word || String(query || '').trim(),
+    ipas: ipas.slice(0, 2),
+    groups: groups.filter((group) => group.senses.length),
+    etymology,
+    audio,
+    homophones,
+    rhymes: extractOnlineRhymes(rhymePayload, word.toLowerCase()),
+    rhymesChecked: Array.isArray(rhymePayload),
+    notes: [],
+  };
+}
+
+/* ---------- Online lookup for words outside the offline bundle ---------- */
+
+function cancelOnlineLookup() {
+  const lookup = state.onlineLookup;
+  if (lookup.controller) {
+    try { lookup.controller.abort(); } catch { /* ignore */ }
+    lookup.controller = null;
+  }
+  lookup.token += 1;
+  stopOnlineAudio();
+}
+
+function leaveOnlineLookup() {
+  const lookup = state.onlineLookup;
+  if (lookup.status === 'idle' && !lookup.controller && !state.online.audioPlaying) return;
+  cancelOnlineLookup();
+  lookup.status = 'idle';
+  lookup.data = null;
+  lookup.error = '';
+}
+
+function onlineLookupFailureMessage(dictError, rhymeError) {
+  if ((dictError && dictError.name === 'AbortError') || (rhymeError && rhymeError.name === 'AbortError')) {
+    return 'The online lookup took too long. Check your internet connection and try again.';
+  }
+  if (!dictError && rhymeError && (rhymeError.status === 401 || rhymeError.status === 403 || rhymeError.status === 429)) {
+    return rhymeProblemText(rhymeError);
+  }
+  return 'Could not reach the online dictionary. Check your internet connection and try again.';
+}
+
+function focusOnlineLookup() {
+  if (state.route.name !== 'online') return;
+  refreshView(false);
+  announceView();
+  const heading = document.getElementById('online-lookup-title');
+  if (heading) heading.focus({ preventScroll: true });
+  else el.view.focus({ preventScroll: true });
+}
+
+async function lookupOnline(rawQuery) {
+  const query = String(rawQuery ?? '').trim();
+  if (!query) return;
+  cancelOnlineLookup();
+  const lookup = state.onlineLookup;
+  lookup.query = query;
+  lookup.status = 'loading';
+  lookup.data = null;
+  lookup.error = '';
+  const token = ++lookup.token;
+  const controller = new AbortController();
+  lookup.controller = controller;
+  const timeout = setTimeout(() => controller.abort(), ONLINE_TIMEOUT_MS);
+  setRoute({ name: 'online' }, { focusView: true });
+
+  const word = query;
+  const datamuseUrl = `${DATAMUSE_ENDPOINT}?rel_rhy=${encodeURIComponent(word)}&max=12`
+    + (state.online.datamuseKey ? `&key=${encodeURIComponent(state.online.datamuseKey)}` : '');
+  const dictUrl = `${OPEN_DICT_ENDPOINT}${encodeURIComponent(word.toLowerCase())}`;
+
+  let results;
+  try {
+    results = await Promise.allSettled([
+      fetchOnlineJson(dictUrl, controller.signal),
+      fetchOnlineJson(datamuseUrl, controller.signal),
+    ]);
+  } finally {
+    clearTimeout(timeout);
+  }
+
+  if (token !== lookup.token || lookup.controller !== controller) return;
+  lookup.controller = null;
+  if (state.route.name !== 'online') return;
+
+  const dictOk = results[0].status === 'fulfilled';
+  const rhymeOk = results[1].status === 'fulfilled';
+  if (!dictOk && !rhymeOk) {
+    lookup.status = 'error';
+    lookup.error = onlineLookupFailureMessage(results[0].reason, results[1].reason);
+    focusOnlineLookup();
+    return;
+  }
+
+  const dictPayload = dictOk ? results[0].value : null;
+  const data = extractOnlineLookupData(dictPayload, rhymeOk ? results[1].value : null, query);
+  if (!dictOk) data.notes.push('The online dictionary could not be reached right now. Only rhymes are shown.');
+  if (!rhymeOk) data.notes.push(rhymeProblemText(results[1].reason));
+  data.notes = data.notes.filter(Boolean);
+
+  const hasAny = data.groups.length || data.rhymes.length || data.homophones.length || data.etymology || data.audio.length;
+  if (!hasAny) {
+    if (!dictOk) {
+      lookup.status = 'error';
+      lookup.error = onlineLookupFailureMessage(results[0].reason, null);
+    } else {
+      lookup.status = 'empty';
+      lookup.error = `No online entry was found for “${query}”. Check the spelling, or try another word.`;
+    }
+    focusOnlineLookup();
+    return;
+  }
+
+  lookup.status = 'ready';
+  lookup.data = data;
+  focusOnlineLookup();
 }
 
 function rhymeProblemText(error) {
@@ -502,7 +708,7 @@ async function loadOnlineExtras() {
 
 function toggleOnlineAudio(index) {
   const online = state.online;
-  const data = online.data;
+  const data = state.route.name === 'online' ? state.onlineLookup.data : online.data;
   const track = data && Array.isArray(data.audio) ? data.audio[index] : null;
   if (!track) return;
 
@@ -615,18 +821,39 @@ function renderOnlineAudio(audio) {
     </section>`;
 }
 
+function renderOnlineOrigin(data) {
+  if (!data.etymology) return '';
+  return `
+    <section class="online-block online-block--wide" aria-label="Word origin">
+      <h3 class="online-block-title">${icon('book')}Word origin</h3>
+      <p class="online-origin">${esc(data.etymology)}</p>
+      <p class="online-block-source">From Wiktionary via Open Dictionary API</p>
+    </section>`;
+}
+
+function renderOnlineRhymes(data) {
+  if (!(data.rhymesChecked || data.homophones.length)) return '';
+  const homophones = data.homophones.length
+    ? `<p class="online-homophones"><span>Sounds like</span> ${data.homophones.map((item) => esc(item)).join(', ')}</p>`
+    : '';
+  return `
+    <section class="online-block online-block--wide" aria-label="Rhymes and homophones">
+      <h3 class="online-block-title">${icon('sparkle')}Rhymes</h3>
+      ${data.rhymes.length
+        ? `<div class="chip-list online-rhymes">${data.rhymes.map((word) => `<button class="chip" type="button" data-word="${esc(word)}">${esc(word)}</button>`).join('')}</div>`
+        : '<p class="online-empty">No perfect rhymes found.</p>'}
+      ${homophones}
+      <p class="online-block-source">Rhymes from Datamuse. Homophones from Wiktionary.</p>
+    </section>`;
+}
+
 function renderOnlineSection(entry, key) {
   const online = state.online;
   if (!online || online.key !== key || online.status !== 'ready' || !online.visible || !online.data) return '';
   const data = online.data;
   const hasContent = Boolean(data.etymology || data.audio.length || data.examples.length || data.rhymes.length || data.homophones.length);
 
-  const origin = data.etymology ? `
-    <section class="online-block online-block--wide" aria-label="Word origin">
-      <h3 class="online-block-title">${icon('book')}Word origin</h3>
-      <p class="online-origin">${esc(data.etymology)}</p>
-      <p class="online-block-source">From Wiktionary via Open Dictionary API</p>
-    </section>` : '';
+  const origin = renderOnlineOrigin(data);
 
   const examples = data.examples.length ? `
     <section class="online-block" aria-label="More examples">
@@ -635,18 +862,7 @@ function renderOnlineSection(entry, key) {
       <p class="online-block-source">From Wiktionary via Open Dictionary API</p>
     </section>` : '';
 
-  const homophones = data.homophones.length
-    ? `<p class="online-homophones"><span>Sounds like</span> ${data.homophones.map((item) => esc(item)).join(', ')}</p>`
-    : '';
-  const rhymesBlock = (data.rhymesChecked || data.homophones.length) ? `
-    <section class="online-block online-block--wide" aria-label="Rhymes and homophones">
-      <h3 class="online-block-title">${icon('sparkle')}Rhymes</h3>
-      ${data.rhymes.length
-        ? `<div class="chip-list online-rhymes">${data.rhymes.map((word) => `<button class="chip" type="button" data-word="${esc(word)}">${esc(word)}</button>`).join('')}</div>`
-        : '<p class="online-empty">No perfect rhymes found.</p>'}
-      ${homophones}
-      <p class="online-block-source">Rhymes from Datamuse. Homophones from Wiktionary.</p>
-    </section>` : '';
+  const rhymesBlock = renderOnlineRhymes(data);
 
   const notes = (data.notes || []).map((note) => `<p class="online-note-line">${esc(note)}</p>`).join('');
   const empty = hasContent
@@ -671,4 +887,94 @@ function renderOnlineSection(entry, key) {
       </div>
       <p class="online-credit">Open Dictionary API (Wiktionary, CC BY-SA 4.0) and Datamuse. Online extras are optional and never change your offline entry.</p>
     </section>`;
+}
+
+function renderOnlineLookup() {
+  const lookup = state.onlineLookup;
+  const query = lookup.query || '';
+  const back = `<button class="btn-secondary online-back-btn" type="button" data-action="back-to-search">${icon('arrow-left')}<span>Back to search</span></button>`;
+
+  if (lookup.status === 'loading' || lookup.status === 'idle') {
+    return `
+      <div class="view-inner online-lookup-view">
+        <div class="online-lookup-top">${back}</div>
+        <div class="empty-state online-lookup-state" role="status" aria-live="polite">
+          <div class="empty-icon">${icon('globe')}</div>
+          <h1 class="empty-title">Looking up “${esc(query)}” online…</h1>
+          <p class="empty-text">Checking the free online dictionary and Datamuse. This can take a moment.</p>
+          <div class="online-skeleton online-skeleton--lookup" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>`;
+  }
+
+  if (lookup.status === 'empty' || lookup.status === 'error') {
+    const isError = lookup.status === 'error';
+    const suggestions = state.searchState && Array.isArray(state.searchState.suggestions)
+      ? state.searchState.suggestions
+      : [];
+    const chips = suggestions.length
+      ? `<div class="suggestion-block">
+          <p class="suggestion-block-label">Did you mean</p>
+          <div class="suggestion-chips">${suggestions.map((item) => `<button class="chip" type="button" data-key="${esc(item.key)}">${esc(item.w)}</button>`).join('')}</div>
+        </div>`
+      : '';
+    return `
+      <div class="view-inner online-lookup-view">
+        <div class="online-lookup-top">${back}</div>
+        <div class="empty-state online-lookup-state">
+          <div class="empty-icon empty-icon--warm">${icon(isError ? 'wifi-off' : 'globe')}</div>
+          <h1 class="empty-title">${isError ? 'Online lookup did not work' : 'No online entry found'}</h1>
+          <p class="empty-text">${esc(lookup.error || 'Try again in a moment.')}</p>
+          ${chips}
+          <div class="empty-actions">
+            <button class="btn-primary" type="button" data-action="retry-online-lookup">${icon('globe')}<span>Try again</span></button>
+            <button class="btn-secondary" type="button" data-action="back-to-search">${icon('search')}<span>Back to search</span></button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  const data = lookup.data;
+  if (!data) return '';
+  const notes = (data.notes || []).map((note) => `<p class="online-note-line">${esc(note)}</p>`).join('');
+  const groupsHtml = data.groups.map((group) => renderGroup(group)).join('');
+  const noDefs = groupsHtml
+    ? ''
+    : '<p class="online-empty online-no-defs">No definition was found in the online dictionary, but the extras below are available.</p>';
+  const ipaHtml = data.ipas.length ? `<span class="entry-ipa">${esc(data.ipas.join(' · '))}</span>` : '';
+  const blocks = [renderOnlineOrigin(data), renderOnlineAudio(data.audio), renderOnlineRhymes(data)].filter(Boolean);
+  const extras = blocks.length ? `
+    <section class="online-section online-section--lookup" aria-labelledby="online-lookup-extras-title">
+      <header class="online-head">
+        <div>
+          <p class="online-kicker">${icon('globe')} From free online sources</p>
+          <h2 class="online-heading" id="online-lookup-extras-title">Beyond the page</h2>
+        </div>
+      </header>
+      <div class="online-grid">${blocks.join('')}</div>
+    </section>` : '';
+  const wordClass = data.word.length > 40 ? ' is-xlong' : data.word.length > 18 ? ' is-long' : '';
+
+  return `
+    <article class="entry online-lookup">
+      <header class="entry-head">
+        <div class="entry-head-main">
+          <div class="entry-kicker"><span>Online lookup</span><span class="kicker-dot" aria-hidden="true"></span><span class="kicker-badge">${icon('globe')}Online only</span></div>
+          <h1 class="entry-word${wordClass}" id="online-lookup-title" tabindex="-1">${esc(data.word)}</h1>
+          <div class="entry-pron-row">
+            ${ipaHtml}
+            <button class="say-btn" type="button" data-action="speak" data-word="${esc(data.word)}" aria-label="Hear how to say ${esc(data.word)}">${icon('volume')}<span>Say it</span></button>
+          </div>
+        </div>
+        ${back}
+      </header>
+      <div class="online-lookup-note">${icon('info')}<span>“<strong>${esc(data.word)}</strong>” is not in the offline dictionary. These definitions come from Wiktionary via Open Dictionary API, with rhymes from Datamuse. They are not saved offline.</span></div>
+      ${notes}
+      <div class="online-lookup-body">
+        ${noDefs}
+        ${groupsHtml}
+        ${extras}
+      </div>
+      <p class="online-credit">Open Dictionary API (Wiktionary, CC BY-SA 4.0) and Datamuse. Online results are optional and never change your offline dictionary.</p>
+    </article>`;
 }
