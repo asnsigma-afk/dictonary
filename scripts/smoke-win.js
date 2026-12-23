@@ -153,6 +153,8 @@ async function main() {
         title: document.title,
         hero: document.querySelector('.hero-word').textContent.trim(),
         count: document.querySelector('#sidebar-count').textContent.trim(),
+        theme: document.documentElement.getAttribute('data-theme'),
+        hasThemeToggle: Boolean(document.querySelector('#theme-toggle')),
         bridge: typeof (window.lexicon && window.lexicon.call),
         apiMethods: Object.keys((window.LexiconAPI && window.LexiconAPI.METHODS) || {}).sort(),
         width: window.innerWidth,
@@ -201,6 +203,61 @@ async function main() {
       };
     })()`);
 
+    const missing = await evaluate(`(async () => {
+      const waitFor = async (fn, ms = 10000) => {
+        const started = Date.now();
+        while (Date.now() - started < ms) {
+          const value = fn();
+          if (value) return value;
+          await new Promise((resolve) => setTimeout(resolve, 80));
+        }
+        throw new Error('Timed out while searching for a missing word');
+      };
+      const input = document.querySelector('#search-input');
+      input.focus();
+      input.value = 'skibidi';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      document.querySelector('#search-form').requestSubmit();
+      const title = await waitFor(() => {
+        const node = document.querySelector('.empty-title');
+        return node && /No words found/.test(node.textContent) ? node.textContent.trim() : null;
+      });
+      return {
+        title,
+        onlineButton: Boolean(document.querySelector('[data-action="lookup-online"]')),
+        onlineNote: Boolean(document.querySelector('.empty-online-note')),
+        lookupStatus: state.onlineLookup ? state.onlineLookup.status : 'unknown',
+      };
+    })()`);
+
+    const theme = await evaluate(`(async () => {
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const btn = document.querySelector('#theme-toggle');
+      const root = document.documentElement;
+      if (!btn) return { ok: false };
+      const before = root.getAttribute('data-theme');
+      btn.click();
+      await sleep(250);
+      const toggledTo = root.getAttribute('data-theme');
+      const toggled = before !== toggledTo && (toggledTo === 'dark' || toggledTo === 'light');
+      if (root.getAttribute('data-theme') !== 'dark') {
+        btn.click();
+        await sleep(250);
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      return {
+        ok: true,
+        before,
+        toggled,
+        toggledTo,
+        after: root.getAttribute('data-theme'),
+        stored: localStorage.getItem('lexicon.theme.v1'),
+        pressed: btn.getAttribute('aria-pressed'),
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+        meta: meta ? meta.getAttribute('content') : '',
+      };
+    })()`);
+
     await cdp.send('Page.reload', { ignoreCache: true });
     await sleep(500);
     await waitForApp();
@@ -220,19 +277,25 @@ async function main() {
         const node = document.querySelector('.library-word');
         return node ? node.textContent.trim() : null;
       });
+      const toggle = document.querySelector('#theme-toggle');
       return {
         savedWord: word,
         badge: document.querySelector('#saved-badge').textContent.trim(),
         hasSettingsLink: Boolean(document.querySelector('.sidebar-link')),
         overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
         hero: Boolean(document.querySelector('.hero-word')),
+        theme: document.documentElement.getAttribute('data-theme'),
+        themeStored: localStorage.getItem('lexicon.theme.v1'),
+        themePressed: toggle ? toggle.getAttribute('aria-pressed') : null,
+        bodyBg: getComputedStyle(document.body).backgroundColor,
       };
     })()`);
 
     const checks = [
       ['window opens and title is set', /Lexicon/.test(home.title)],
       ['hero word renders', home.hero.length > 0],
-      ['word count is complete', home.count === '147,758 words'],
+      ['word count is complete', home.count === '202,009 words'],
+      ['theme toggle is present', (home.theme === 'light' || home.theme === 'dark') && home.hasThemeToggle === true],
       ['IPC bridge is exposed', home.bridge === 'function'],
       ['shared API exposes 7 methods', home.apiMethods.length === 7],
       ['prefix typo suggestion returns perfume first', search.suggestion === 'perfume'],
@@ -241,9 +304,13 @@ async function main() {
       ['first example is shown', search.example.length > 10],
       ['save writes to localStorage', search.savedOnDisk === true],
       ['online extras stay opt-in', search.hasOnlineButton === true && search.hasOnlineDialog === true],
+      ['missing word offers opt-in online lookup', missing.title === 'No words found' && missing.onlineButton === true && missing.onlineNote === true && missing.lookupStatus === 'idle'],
+      ['theme toggle switches theme', theme.ok === true && theme.toggled === true],
+      ['dark theme applies dark surface', theme.after === 'dark' && theme.stored === 'dark' && theme.pressed === 'true' && theme.bodyBg === 'rgb(15, 23, 19)' && theme.meta === '#0f1713'],
       ['saved word persists after reload', persisted.savedWord === 'criminal'],
       ['saved badge shows 1', persisted.badge === '1'],
       ['settings link is present', persisted.hasSettingsLink === true],
+      ['theme persists after reload', persisted.theme === 'dark' && persisted.themeStored === 'dark' && persisted.themePressed === 'true' && persisted.bodyBg === 'rgb(15, 23, 19)'],
       ['no horizontal overflow', persisted.overflow === false],
       ['no page errors', pageErrors.length === 0],
     ];
@@ -253,7 +320,7 @@ async function main() {
       console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}`);
       if (!pass) failed += 1;
     }
-    console.log(JSON.stringify({ home, search, persisted, pageErrors }, null, 2));
+    console.log(JSON.stringify({ home, search, missing, theme, persisted, pageErrors }, null, 2));
     console.log(failed === 0 ? 'Windows smoke test passed.' : `Windows smoke test failed: ${failed} problem(s).`);
     process.exitCode = failed === 0 ? 0 : 1;
   } finally {

@@ -92,7 +92,7 @@ function createWindow() {
     minWidth: 1000,
     minHeight: 660,
     show: false,
-    backgroundColor: '#F6F1E7',
+    backgroundColor: '#0f1c17',
     title: 'Lexicon — English Dictionary',
     icon: ICON_FILE,
     autoHideMenuBar: true,

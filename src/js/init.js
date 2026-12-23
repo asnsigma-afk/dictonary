@@ -20,6 +20,7 @@ async function init() {
     try { window.speechSynthesis.onvoiceschanged = preloadVoices; } catch { /* ignore */ }
   }
   el.searchKbd.textContent = /Mac|iPhone|iPad/i.test(navigator.platform || '') ? '⌘ K' : 'Ctrl K';
+  initTheme();
   initOnline();
   bindEvents();
   syncSearchClear();

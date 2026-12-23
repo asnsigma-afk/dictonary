@@ -21472,5 +21472,167 @@
     "ex": [
       "The designer created a new line of shoes."
     ]
+  },
+  {
+    "word": "petrichor",
+    "pos": "noun",
+    "lead": true,
+    "def": "The earthy smell that comes from rain falling on dry ground.",
+    "ex": [
+      "Petrichor rose from the warm pavement after the storm."
+    ]
+  },
+  {
+    "word": "sonder",
+    "pos": "noun",
+    "lead": true,
+    "def": "The sudden awareness that every passerby has a life as real and complex as your own.",
+    "ex": [
+      "A quiet moment on the crowded train gave her a rush of sonder."
+    ]
+  },
+  {
+    "word": "yeet",
+    "pos": "verb",
+    "lead": true,
+    "def": "To throw something hard and fast, often without care.",
+    "ex": [
+      "He yeeted the ball over the fence."
+    ]
+  },
+  {
+    "word": "rizz",
+    "pos": "noun",
+    "lead": true,
+    "def": "Charm or skill at attracting a romantic interest.",
+    "ex": [
+      "His easy smile and quick jokes gave him plenty of rizz."
+    ]
+  },
+  {
+    "word": "simp",
+    "pos": "verb",
+    "lead": true,
+    "def": "To give someone far more attention than they give back, usually because you like them.",
+    "ex": [
+      "He simps for her every time she posts a photo."
+    ]
+  },
+  {
+    "word": "bingeable",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Easy and enjoyable to watch or read in one long sitting.",
+    "ex": [
+      "The short comedy series is funny and completely bingeable."
+    ]
+  },
+  {
+    "word": "doomscroll",
+    "pos": "verb",
+    "lead": true,
+    "def": "To spend too long reading bad news or upsetting posts online.",
+    "ex": [
+      "She doomscrolled for an hour before she put her phone down."
+    ]
+  },
+  {
+    "word": "finfluencer",
+    "pos": "noun",
+    "lead": true,
+    "def": "A social media creator who gives advice about money and investing.",
+    "ex": [
+      "The finfluencer explained index funds to her followers."
+    ]
+  },
+  {
+    "word": "hangry",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Angry or irritable because you are hungry.",
+    "ex": [
+      "He gets hangry if lunch is late."
+    ]
+  },
+  {
+    "word": "FOMO",
+    "pos": "noun",
+    "lead": true,
+    "def": "The worry that you are missing out on something other people are enjoying.",
+    "ex": [
+      "The party photos gave her a touch of FOMO."
+    ]
+  },
+  {
+    "word": "YOLO",
+    "pos": "interjection",
+    "lead": true,
+    "def": "“You only live once”: a saying used to justify taking a bold or risky chance.",
+    "ex": [
+      "“Book the trip,” she said. “YOLO.”"
+    ]
+  },
+  {
+    "word": "upskill",
+    "pos": "verb",
+    "lead": true,
+    "def": "To learn new skills, especially to do your job better.",
+    "ex": [
+      "She upskilled by taking an evening course in data analysis."
+    ]
+  },
+  {
+    "word": "reskill",
+    "pos": "verb",
+    "lead": true,
+    "def": "To learn new skills so you can move into a different job.",
+    "ex": [
+      "The factory helped workers reskill for new technical roles."
+    ]
+  },
+  {
+    "word": "micromobility",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short everyday trips made on small, light vehicles such as e-scooters and bicycles.",
+    "ex": [
+      "The city added lanes to make micromobility safer."
+    ]
+  },
+  {
+    "word": "telehealth",
+    "pos": "noun",
+    "lead": true,
+    "def": "Health care given by phone, video call, or another remote connection.",
+    "ex": [
+      "He had a telehealth appointment with his doctor."
+    ]
+  },
+  {
+    "word": "YouTuber",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who makes videos for the video-sharing site YouTube.",
+    "ex": [
+      "The young chef became a popular YouTuber."
+    ]
+  },
+  {
+    "word": "supply chain",
+    "pos": "noun",
+    "lead": true,
+    "def": "The sequence of people, steps, and places that make a product and bring it to buyers.",
+    "ex": [
+      "A storm at the port slowed the whole supply chain."
+    ]
+  },
+  {
+    "word": "space tourism",
+    "pos": "noun",
+    "lead": true,
+    "def": "Travel to space by private citizens as paying visitors.",
+    "ex": [
+      "Space tourism is still limited to a few wealthy travelers."
+    ]
   }
 ]
