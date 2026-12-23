@@ -1,0 +1,60 @@
+name: Windows build, smoke test, and release asset
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (defaults to v plus the package version)'
+        required: false
+        default: ''
+      upload:
+        description: 'Upload the zip to the GitHub release'
+        required: false
+        default: 'true'
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build dictionary data
+        run: npm run build:data
+
+      - name: Package Windows x64 app
+        run: npm run package:win
+
+      - name: Smoke test the packaged application natively
+        run: node scripts/smoke-win.js release/Lexicon/Lexicon.exe
+
+      - name: Create release if needed and attach zip
+        if: ${{ inputs.upload != 'false' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_INPUT: ${{ inputs.tag }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="${TAG_INPUT:-v$VERSION}"
+          ZIP="release/Lexicon-${VERSION}-win-x64.zip"
+          if [ ! -f "$ZIP" ]; then echo "Missing $ZIP"; exit 1; fi
+          gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create "$TAG" "$ZIP" \
+              --repo "${{ github.repository }}" \
+              --title "Lexicon $VERSION" \
+              --generate-notes
+          gh release upload "$TAG" "$ZIP" \
+            --repo "${{ github.repository }}" --clobber

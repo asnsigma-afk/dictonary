@@ -1,0 +1,6 @@
+node_modules/
+release/
+data/lexicon.json
+*.log
+.DS_Store
+tmp-*.js
