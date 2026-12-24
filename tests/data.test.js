@@ -16,6 +16,7 @@ const DATA_FILE = path.join(ROOT, 'data', 'lexicon.json');
 const EXTRAS_FILE = path.join(ROOT, 'data', 'extras.json');
 const RELATIONS_FILE = path.join(ROOT, 'data', 'relations.json');
 const VENDOR_FILE = path.join(ROOT, 'scripts', 'vendor', 'dictionary-extras.jsonl.gz');
+const WIKTIONARY_FILE = path.join(ROOT, 'scripts', 'vendor', 'wiktionary-extras.jsonl.gz');
 
 if (!fs.existsSync(DATA_FILE)) {
   throw new Error('data/lexicon.json is missing. Run `npm run build:data` first.');
@@ -29,7 +30,10 @@ const EXPECTED_EXTRAS_ADDED = counts.extrasAdded;
 const EXPECTED_RELATIONS = counts.curatedRelations;
 const EXPECTED_VENDOR_ADDED = counts.vendorAdded;
 const EXPECTED_VENDOR_SENSES = counts.vendorSenses;
+const EXPECTED_WIKTIONARY_ADDED = counts.wiktionaryAdded;
+const EXPECTED_WIKTIONARY_SENSES = counts.wiktionarySenses;
 const VENDOR_SHA256 = '688939ede847d453bdfa3579f77f359923723b6b76f18af4bb6ddafbe7759554';
+const WIKTIONARY_SHA256 = '3e8cb78969b0aab26704c822721c05ab1668f214b540f4aebe84f042bded9bd1';
 
 const { Lexicon, normalize } = require('../src/lib/lexicon');
 
@@ -58,6 +62,9 @@ test('dictionary count and metadata are complete', () => {
   assert.equal(bundle.meta.relationsApplied, EXPECTED_RELATIONS);
   assert.equal(bundle.meta.vendorAdded, EXPECTED_VENDOR_ADDED);
   assert.equal(bundle.meta.vendorSenses, EXPECTED_VENDOR_SENSES);
+  assert.equal(bundle.meta.wiktionaryAdded, EXPECTED_WIKTIONARY_ADDED);
+  assert.equal(bundle.meta.wiktionarySenses, EXPECTED_WIKTIONARY_SENSES);
+  assert.ok(EXPECTED_WORDS >= 450000, 'the offline dictionary must keep at least 450,000 words');
   assert.equal(extras.length, EXPECTED_EXTRAS_RECORDS);
   assert.equal(relations.length, EXPECTED_RELATIONS);
   assert.ok(bundle.meta.synsetCount >= 117000, 'WordNet synset count is too low');
@@ -69,12 +76,25 @@ test('dictionary count and metadata are complete', () => {
 
 test('dictionary sources and pinned vendor data are intact', () => {
   const sources = bundle.meta.sources.join(' | ');
-  for (const expected of ['WordNet 3.1', 'CMU Pronouncing Dictionary', "Webster's", 'Open English WordNet', 'Lexicon curated additions', 'Lexicon curated thesaurus']) {
+  for (const expected of ['WordNet 3.1', 'CMU Pronouncing Dictionary', "Webster's", 'Open English WordNet', 'English Wiktionary', 'Lexicon curated additions', 'Lexicon curated thesaurus']) {
     assert.ok(sources.includes(expected), `missing source: ${expected}`);
   }
   assert.ok(fs.existsSync(VENDOR_FILE), 'missing pinned vendor dictionary file');
   const digest = crypto.createHash('sha256').update(fs.readFileSync(VENDOR_FILE)).digest('hex');
   assert.equal(digest, VENDOR_SHA256, 'vendor dictionary checksum changed');
+  assert.ok(fs.existsSync(WIKTIONARY_FILE), 'missing pinned Wiktionary extract file');
+  const wikiDigest = crypto.createHash('sha256').update(fs.readFileSync(WIKTIONARY_FILE)).digest('hex');
+  assert.equal(wikiDigest, WIKTIONARY_SHA256, 'Wiktionary extract checksum changed');
+});
+
+test('Wiktionary additions have real definitions and keep fixture words missing', () => {
+  for (const word of ['oversquare', 'chainring', 'sheugh', 'polysemic']) {
+    assert.ok(entries[word], `Wiktionary word missing: ${word}`);
+    assert.ok(entries[word].groups[0].senses[0].def.length >= 10, `Wiktionary definition too short: ${word}`);
+  }
+  for (const word of ['skibidi', 'zzqxnotaword', 'zzqxotherword', 'zzqxemptyword']) {
+    assert.equal(entries[word], undefined, `fixture word must stay missing: ${word}`);
+  }
 });
 
 test('static counts and version copy match the built bundle', () => {
@@ -143,6 +163,8 @@ test('required, modern, and missing-word fixtures are correct', () => {
   // The online lookup tests use words that must stay outside the offline bundle.
   assert.equal(entries.skibidi, undefined, 'skibidi must stay missing for online lookup tests');
   assert.equal(entries.zzqxnotaword, undefined, 'test lookup word must stay missing');
+  assert.equal(entries.zzqxotherword, undefined, 'second lookup fixture must stay missing');
+  assert.equal(entries.zzqxemptyword, undefined, 'empty lookup fixture must stay missing');
   assert.equal(normalize('Quiet  Quitting'), 'quiet quitting');
 });
 
@@ -286,6 +308,14 @@ test('search, suggestions, inflections, browse, random, and word of the day work
   assert.equal(lexicon.suggest('perfum')[0].key, 'perfume');
   assert.equal(lexicon.suggest('teh')[0].key, 'the');
   assert.equal(lexicon.suggest('helo')[0].key, 'hello');
+  // A rare exact word must stay in the suggestions and lead unless a common
+  // typo correction is clearly better (helo -> hello above).
+  for (const word of ['chainring', 'sheugh', 'oversquare', 'polysemic']) {
+    const tips = lexicon.suggest(word);
+    assert.equal(tips[0].key, word, `exact rare word should lead suggestions: ${word}`);
+  }
+  assert.ok(lexicon.search('helo').suggestions.some((item) => item.key === 'hello'), 'search should still suggest hello for helo');
+  assert.equal(lexicon.search('chainring').suggestions.length, 0, 'exact rare word should not get typo suggestions');
   const search = lexicon.search('crim');
   assert.ok(search.total >= 50, `search crim returned only ${search.total}`);
   assert.ok(search.items.some((item) => item.key === 'criminal'));

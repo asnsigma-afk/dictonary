@@ -1,7 +1,7 @@
 {
   "name": "lexicon-dictionary",
   "productName": "Lexicon",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "A polished offline-first English dictionary for Windows, with optional free online extras.",
   "main": "src/main.js",
   "author": "asnsigma-afk",

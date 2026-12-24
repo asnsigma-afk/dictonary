@@ -279,29 +279,35 @@ test('UI regression: theme, synonyms/antonyms, and online lookup states', { time
     });
 
     await t.test('entry layout has no horizontal overflow at 1000 px and 1280 px in dark and light themes', async () => {
-      await openEntry('happy');
-      for (const theme of ['dark', 'light']) {
-        const current = await app.evaluate(`document.documentElement.getAttribute('data-theme')`);
-        if (current !== theme) {
-          await app.evaluate(`document.querySelector('#theme-toggle').click()`);
-          await sleep(200);
-        }
-        for (const width of [1000, 1280]) {
-          await app.cdp.send('Emulation.setDeviceMetricsOverride', {
-            width, height: 860, deviceScaleFactor: 1, mobile: false,
-          });
-          await sleep(150);
-          const metrics = await app.evaluate(`({
-            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
-            panelVisible: (() => { const node = document.querySelector('.word-relations'); return Boolean(node && node.getBoundingClientRect().width > 0); })(),
-            theme: document.documentElement.getAttribute('data-theme'),
-            bodyBg: getComputedStyle(document.body).backgroundColor,
-          })`);
-          assert.equal(metrics.theme, theme);
-          assert.equal(metrics.panelVisible, true);
-          assert.equal(metrics.overflow, false, `horizontal overflow at ${width}px in ${theme} theme`);
-          if (theme === 'dark') assert.equal(metrics.bodyBg, 'rgb(15, 23, 19)');
-          else assert.equal(metrics.bodyBg, 'rgb(246, 241, 231)');
+      const layoutEntries = [
+        { word: 'happy', expectPanel: true },
+        { word: 'hepaticocholecystostcholecystenterostomy', expectPanel: false },
+      ];
+      for (const { word, expectPanel } of layoutEntries) {
+        await openEntry(word);
+        for (const theme of ['dark', 'light']) {
+          const current = await app.evaluate(`document.documentElement.getAttribute('data-theme')`);
+          if (current !== theme) {
+            await app.evaluate(`document.querySelector('#theme-toggle').click()`);
+            await sleep(200);
+          }
+          for (const width of [1000, 1280]) {
+            await app.cdp.send('Emulation.setDeviceMetricsOverride', {
+              width, height: 860, deviceScaleFactor: 1, mobile: false,
+            });
+            await sleep(150);
+            const metrics = await app.evaluate(`({
+              overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+              panelVisible: (() => { const node = document.querySelector('.word-relations'); return Boolean(node && node.getBoundingClientRect().width > 0); })(),
+              theme: document.documentElement.getAttribute('data-theme'),
+              bodyBg: getComputedStyle(document.body).backgroundColor,
+            })`);
+            assert.equal(metrics.theme, theme);
+            assert.equal(metrics.panelVisible, expectPanel, `panel visibility wrong for ${word}`);
+            assert.equal(metrics.overflow, false, `horizontal overflow for ${word} at ${width}px in ${theme} theme`);
+            if (theme === 'dark') assert.equal(metrics.bodyBg, 'rgb(15, 23, 19)');
+            else assert.equal(metrics.bodyBg, 'rgb(246, 241, 231)');
+          }
         }
       }
       await app.cdp.send('Emulation.clearDeviceMetricsOverride');
@@ -435,6 +441,22 @@ test('UI regression: theme, synonyms/antonyms, and online lookup states', { time
 
       await app.evaluate(`document.querySelector('[data-action="back-to-search"]').click()`);
       await app.waitFor(`state.route.name === 'search' && state.onlineLookup.status === 'idle'`, 'back to search');
+    });
+
+    await t.test('a Wiktionary-added word opens with its definition', async () => {
+      await openEntry('chainring');
+      const info = await app.evaluate(`(() => {
+        const word = document.querySelector('.entry-word');
+        const def = document.querySelector('.definition');
+        return {
+          word: word ? word.textContent.trim() : '',
+          definition: def ? def.textContent.trim() : '',
+          pos: document.querySelector('.pos-name') ? document.querySelector('.pos-name').textContent.trim() : '',
+        };
+      })()`);
+      assert.equal(info.word, 'chainring');
+      assert.equal(info.pos, 'noun');
+      assert.match(info.definition, /bicycle/i);
     });
 
     await t.test('no page errors were logged', () => {

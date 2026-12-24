@@ -7,11 +7,13 @@
  */
 
 module.exports = {
-  wordCount: 202386,
-  senseCount: 270578,
+  wordCount: 522481,
+  senseCount: 590673,
   extrasRecords: 2643,
   extrasAdded: 2455,
   curatedRelations: 417,
   vendorAdded: 54231,
   vendorSenses: 60895,
+  wiktionaryAdded: 320095,
+  wiktionarySenses: 320095,
 };
