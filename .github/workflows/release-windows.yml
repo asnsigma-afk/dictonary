@@ -41,6 +41,9 @@ jobs:
       - name: Build dictionary data
         run: npm run build:data
 
+      - name: Run regression tests
+        run: npm test
+
       - name: Package Windows x64 app
         run: npm run package:win
 

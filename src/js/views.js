@@ -215,13 +215,15 @@ function renderRail(entry, key, total) {
     </section>`;
 
   const rel = entry.rel || {};
+  // Synonyms and antonyms lead the entry in their own panel; the rail keeps
+  // the wider word web so the same chips are not shown twice.
   const sections = REL_LABELS.map(([relKey, label]) => {
     const list = Array.isArray(rel[relKey]) ? rel[relKey] : [];
     if (!list.length) return '';
     const limit = REL_PREVIEW_LIMITS[relKey] || 8;
     const expanded = state.expandedRels.has(relKey);
     const shown = expanded ? list : list.slice(0, limit);
-    const chips = shown.map((word) => `<button class="chip${relKey === 'ant' ? ' chip--ant' : ''}" type="button" data-word="${esc(word)}">${esc(word)}</button>`).join('');
+    const chips = shown.map((word) => `<button class="chip" type="button" data-word="${esc(word)}">${esc(word)}</button>`).join('');
     const more = list.length > limit
       ? `<button class="show-more${expanded ? ' is-expanded' : ''}" type="button" data-action="toggle-rel" data-rel="${esc(relKey)}" aria-expanded="${expanded}">${icon('chevron-down')}<span>${expanded ? 'Show fewer' : `Show all ${list.length}`}</span></button>`
       : '';
@@ -233,13 +235,52 @@ function renderRail(entry, key, total) {
       </div>`;
   }).join('');
 
-  const web = `
-    <section class="rail-card" aria-label="Related words">
-      <h3 class="rail-title">${icon('sparkle')}Word web</h3>
-      ${sections || '<p class="rail-empty">No linked words for this entry yet. Try another word to explore the web of English.</p>'}
-    </section>`;
+  const web = sections ? `
+    <section class="rail-card" aria-label="More related words">
+      <h3 class="rail-title">${icon('sparkle')}Explore further</h3>
+      ${sections}
+    </section>` : '';
 
   return `${about}${web}${renderOnlineRail(entry, key)}`;
+}
+
+function renderWordRelations(entry) {
+  const rel = entry.rel || {};
+  const syn = Array.isArray(rel.syn) ? rel.syn : [];
+  const ant = Array.isArray(rel.ant) ? rel.ant : [];
+  if (!syn.length && !ant.length) return '';
+
+  const column = (kind, label, list) => {
+    if (!list.length) return '';
+    const limit = REL_PANEL_LIMITS[kind] || 10;
+    const relId = `panel-${kind}`;
+    const expanded = state.expandedRels.has(relId);
+    const shown = expanded ? list : list.slice(0, limit);
+    const chips = shown.map((word) => `<button class="rel-chip rel-chip--${kind}" type="button" data-word="${esc(word)}"><span>${esc(word)}</span>${icon('arrow-up-right')}</button>`).join('');
+    const more = list.length > limit
+      ? `<button class="show-more rel-more${expanded ? ' is-expanded' : ''}" type="button" data-action="toggle-rel" data-rel="${relId}" aria-expanded="${expanded}">${icon('chevron-down')}<span>${expanded ? 'Show fewer' : `Show all ${list.length}`}</span></button>`
+      : '';
+    return `
+      <div class="relations-col relations-col--${kind}">
+        <p class="relations-label">${icon(kind === 'syn' ? 'sparkle' : 'opposite')}<span>${label}</span><strong>${list.length}</strong></p>
+        <div class="relations-chips">${chips}</div>
+        ${more}
+      </div>`;
+  };
+
+  const synHtml = column('syn', 'Synonyms', syn);
+  const antHtml = column('ant', 'Antonyms', ant);
+  return `
+    <section class="word-relations" aria-labelledby="relations-title">
+      <div class="relations-head">
+        <div>
+          <p class="relations-kicker">${icon('sparkle')} Word web</p>
+          <h2 class="relations-title" id="relations-title">Synonyms &amp; antonyms</h2>
+        </div>
+        <p class="relations-hint">Tap a word to open its entry.</p>
+      </div>
+      <div class="relations-grid${synHtml && antHtml ? '' : ' is-single'}">${synHtml}${antHtml}</div>
+    </section>`;
 }
 
 function renderEntry() {
@@ -286,6 +327,7 @@ function renderEntry() {
       <div class="entry-layout">
         <div class="entry-main">
           ${inflection}
+          ${renderWordRelations(entry)}
           ${groupsHtml}
           ${source}
         </div>

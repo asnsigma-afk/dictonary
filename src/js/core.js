@@ -37,10 +37,9 @@ const el = {
 };
 
 const SENSE_PREVIEW_LIMIT = 4;
-const REL_PREVIEW_LIMITS = { syn: 12, ant: 6, broader: 6, narrower: 8, similar: 6, related: 8 };
+const REL_PREVIEW_LIMITS = { broader: 6, narrower: 8, similar: 6, related: 8 };
+const REL_PANEL_LIMITS = { syn: 14, ant: 10 };
 const REL_LABELS = [
-  ['syn', 'Synonyms'],
-  ['ant', 'Antonyms'],
   ['broader', 'More general'],
   ['narrower', 'More specific'],
   ['similar', 'Similar words'],
