@@ -1,0 +1,5573 @@
+[
+  {
+    "word": "good",
+    "syn": [
+      "great",
+      "fine",
+      "excellent",
+      "solid",
+      "decent",
+      "nice"
+    ],
+    "ant": [
+      "bad",
+      "poor",
+      "evil"
+    ]
+  },
+  {
+    "word": "bad",
+    "syn": [
+      "poor",
+      "awful",
+      "terrible",
+      "nasty",
+      "lousy",
+      "wrong"
+    ],
+    "ant": [
+      "good",
+      "great",
+      "fine"
+    ]
+  },
+  {
+    "word": "happy",
+    "syn": [
+      "glad",
+      "cheerful",
+      "joyful",
+      "delighted",
+      "pleased",
+      "content"
+    ],
+    "ant": [
+      "sad",
+      "unhappy",
+      "miserable"
+    ]
+  },
+  {
+    "word": "sad",
+    "syn": [
+      "unhappy",
+      "sorrowful",
+      "gloomy",
+      "miserable",
+      "down"
+    ],
+    "ant": [
+      "happy",
+      "glad",
+      "cheerful"
+    ]
+  },
+  {
+    "word": "big",
+    "syn": [
+      "large",
+      "huge",
+      "enormous",
+      "massive",
+      "great"
+    ],
+    "ant": [
+      "small",
+      "little",
+      "tiny"
+    ]
+  },
+  {
+    "word": "small",
+    "syn": [
+      "little",
+      "tiny",
+      "minor",
+      "slight",
+      "compact"
+    ],
+    "ant": [
+      "big",
+      "large",
+      "huge"
+    ]
+  },
+  {
+    "word": "large",
+    "syn": [
+      "big",
+      "huge",
+      "massive",
+      "great",
+      "spacious"
+    ],
+    "ant": [
+      "small",
+      "little",
+      "tiny"
+    ]
+  },
+  {
+    "word": "tiny",
+    "syn": [
+      "small",
+      "little",
+      "minute",
+      "miniature",
+      "slight"
+    ],
+    "ant": [
+      "big",
+      "large",
+      "huge"
+    ]
+  },
+  {
+    "word": "hot",
+    "syn": [
+      "warm",
+      "boiling",
+      "heated",
+      "scorching",
+      "spicy"
+    ],
+    "ant": [
+      "cold",
+      "cool",
+      "freezing"
+    ]
+  },
+  {
+    "word": "cold",
+    "syn": [
+      "cool",
+      "chilly",
+      "icy",
+      "freezing",
+      "frosty"
+    ],
+    "ant": [
+      "hot",
+      "warm",
+      "heated"
+    ]
+  },
+  {
+    "word": "fast",
+    "syn": [
+      "quick",
+      "rapid",
+      "swift",
+      "speedy",
+      "brisk"
+    ],
+    "ant": [
+      "slow",
+      "sluggish",
+      "gradual"
+    ]
+  },
+  {
+    "word": "slow",
+    "syn": [
+      "sluggish",
+      "gradual",
+      "unhurried",
+      "leisurely"
+    ],
+    "ant": [
+      "fast",
+      "quick",
+      "rapid"
+    ]
+  },
+  {
+    "word": "easy",
+    "syn": [
+      "simple",
+      "straightforward",
+      "effortless",
+      "painless",
+      "light"
+    ],
+    "ant": [
+      "hard",
+      "difficult",
+      "tough"
+    ]
+  },
+  {
+    "word": "hard",
+    "syn": [
+      "difficult",
+      "tough",
+      "solid",
+      "firm",
+      "challenging"
+    ],
+    "ant": [
+      "easy",
+      "simple",
+      "soft",
+      "gentle"
+    ]
+  },
+  {
+    "word": "difficult",
+    "syn": [
+      "hard",
+      "tough",
+      "challenging",
+      "demanding",
+      "tricky"
+    ],
+    "ant": [
+      "easy",
+      "simple"
+    ]
+  },
+  {
+    "word": "rich",
+    "syn": [
+      "wealthy",
+      "affluent",
+      "prosperous",
+      "loaded"
+    ],
+    "ant": [
+      "poor",
+      "needy"
+    ]
+  },
+  {
+    "word": "poor",
+    "syn": [
+      "needy",
+      "broke",
+      "penniless",
+      "impoverished"
+    ],
+    "ant": [
+      "rich",
+      "wealthy",
+      "affluent"
+    ]
+  },
+  {
+    "word": "strong",
+    "syn": [
+      "powerful",
+      "sturdy",
+      "robust",
+      "tough",
+      "mighty"
+    ],
+    "ant": [
+      "weak",
+      "frail",
+      "fragile"
+    ]
+  },
+  {
+    "word": "weak",
+    "syn": [
+      "frail",
+      "feeble",
+      "fragile",
+      "faint"
+    ],
+    "ant": [
+      "strong",
+      "powerful",
+      "sturdy"
+    ]
+  },
+  {
+    "word": "brave",
+    "syn": [
+      "courageous",
+      "bold",
+      "fearless",
+      "daring",
+      "valiant"
+    ],
+    "ant": [
+      "cowardly",
+      "afraid",
+      "timid"
+    ]
+  },
+  {
+    "word": "cowardly",
+    "syn": [
+      "timid",
+      "fearful",
+      "spineless",
+      "craven"
+    ],
+    "ant": [
+      "brave",
+      "courageous",
+      "bold"
+    ]
+  },
+  {
+    "word": "afraid",
+    "syn": [
+      "scared",
+      "frightened",
+      "fearful",
+      "terrified"
+    ],
+    "ant": [
+      "brave",
+      "bold",
+      "fearless"
+    ]
+  },
+  {
+    "word": "calm",
+    "syn": [
+      "peaceful",
+      "quiet",
+      "serene",
+      "tranquil",
+      "composed"
+    ],
+    "ant": [
+      "angry",
+      "agitated",
+      "upset",
+      "nervous"
+    ]
+  },
+  {
+    "word": "angry",
+    "syn": [
+      "mad",
+      "furious",
+      "annoyed",
+      "irritated",
+      "cross"
+    ],
+    "ant": [
+      "calm",
+      "pleased",
+      "happy"
+    ]
+  },
+  {
+    "word": "kind",
+    "syn": [
+      "friendly",
+      "caring",
+      "gentle",
+      "considerate",
+      "warm"
+    ],
+    "ant": [
+      "cruel",
+      "mean",
+      "harsh"
+    ]
+  },
+  {
+    "word": "cruel",
+    "syn": [
+      "mean",
+      "harsh",
+      "brutal",
+      "vicious",
+      "unkind"
+    ],
+    "ant": [
+      "kind",
+      "gentle",
+      "caring"
+    ]
+  },
+  {
+    "word": "bright",
+    "syn": [
+      "shining",
+      "brilliant",
+      "luminous",
+      "vivid",
+      "smart"
+    ],
+    "ant": [
+      "dim",
+      "dark",
+      "dull"
+    ]
+  },
+  {
+    "word": "dark",
+    "syn": [
+      "dim",
+      "gloomy",
+      "murky",
+      "shadowy"
+    ],
+    "ant": [
+      "bright",
+      "light",
+      "sunny"
+    ]
+  },
+  {
+    "word": "early",
+    "syn": [
+      "prompt",
+      "advance",
+      "earlier",
+      "beforehand",
+      "ahead"
+    ],
+    "ant": [
+      "late",
+      "delayed",
+      "belatedly"
+    ]
+  },
+  {
+    "word": "late",
+    "syn": [
+      "delayed",
+      "tardy",
+      "overdue",
+      "belated",
+      "tardily"
+    ],
+    "ant": [
+      "early",
+      "timely",
+      "prompt"
+    ]
+  },
+  {
+    "word": "quiet",
+    "syn": [
+      "silent",
+      "soft",
+      "hushed",
+      "calm",
+      "still"
+    ],
+    "ant": [
+      "loud",
+      "noisy",
+      "rowdy"
+    ]
+  },
+  {
+    "word": "loud",
+    "syn": [
+      "noisy",
+      "booming",
+      "deafening",
+      "blaring"
+    ],
+    "ant": [
+      "quiet",
+      "soft",
+      "silent"
+    ]
+  },
+  {
+    "word": "clean",
+    "syn": [
+      "neat",
+      "tidy",
+      "spotless",
+      "pure",
+      "clear"
+    ],
+    "ant": [
+      "dirty",
+      "messy",
+      "filthy",
+      "unclean"
+    ]
+  },
+  {
+    "word": "dirty",
+    "syn": [
+      "filthy",
+      "messy",
+      "grimy",
+      "soiled",
+      "muddy"
+    ],
+    "ant": [
+      "clean",
+      "neat",
+      "spotless"
+    ]
+  },
+  {
+    "word": "safe",
+    "syn": [
+      "secure",
+      "protected",
+      "harmless",
+      "sound"
+    ],
+    "ant": [
+      "dangerous",
+      "risky",
+      "unsafe"
+    ]
+  },
+  {
+    "word": "dangerous",
+    "syn": [
+      "risky",
+      "hazardous",
+      "unsafe",
+      "perilous"
+    ],
+    "ant": [
+      "safe",
+      "secure",
+      "harmless"
+    ]
+  },
+  {
+    "word": "beautiful",
+    "syn": [
+      "pretty",
+      "lovely",
+      "gorgeous",
+      "attractive",
+      "stunning"
+    ],
+    "ant": [
+      "ugly",
+      "plain",
+      "hideous"
+    ]
+  },
+  {
+    "word": "ugly",
+    "syn": [
+      "unattractive",
+      "hideous",
+      "plain",
+      "unsightly"
+    ],
+    "ant": [
+      "beautiful",
+      "pretty",
+      "lovely"
+    ]
+  },
+  {
+    "word": "pretty",
+    "syn": [
+      "beautiful",
+      "lovely",
+      "attractive",
+      "cute",
+      "fair"
+    ],
+    "ant": [
+      "ugly",
+      "plain",
+      "unattractive"
+    ]
+  },
+  {
+    "word": "old",
+    "syn": [
+      "ancient",
+      "aged",
+      "elderly",
+      "antique",
+      "former"
+    ],
+    "ant": [
+      "new",
+      "young",
+      "modern"
+    ]
+  },
+  {
+    "word": "new",
+    "syn": [
+      "fresh",
+      "modern",
+      "recent",
+      "novel",
+      "latest"
+    ],
+    "ant": [
+      "old",
+      "ancient",
+      "outdated"
+    ]
+  },
+  {
+    "word": "young",
+    "syn": [
+      "youthful",
+      "junior",
+      "immature",
+      "fresh"
+    ],
+    "ant": [
+      "old",
+      "elderly",
+      "aged"
+    ]
+  },
+  {
+    "word": "ancient",
+    "syn": [
+      "old",
+      "antique",
+      "aged",
+      "primitive"
+    ],
+    "ant": [
+      "modern",
+      "new",
+      "recent"
+    ]
+  },
+  {
+    "word": "modern",
+    "syn": [
+      "new",
+      "current",
+      "contemporary",
+      "recent",
+      "fresh"
+    ],
+    "ant": [
+      "old",
+      "ancient",
+      "outdated"
+    ]
+  },
+  {
+    "word": "true",
+    "syn": [
+      "correct",
+      "accurate",
+      "right",
+      "real",
+      "factual"
+    ],
+    "ant": [
+      "false",
+      "wrong",
+      "untrue"
+    ]
+  },
+  {
+    "word": "false",
+    "syn": [
+      "wrong",
+      "incorrect",
+      "untrue",
+      "fake"
+    ],
+    "ant": [
+      "true",
+      "correct",
+      "real"
+    ]
+  },
+  {
+    "word": "right",
+    "syn": [
+      "correct",
+      "accurate",
+      "proper",
+      "true"
+    ],
+    "ant": [
+      "wrong",
+      "incorrect",
+      "false"
+    ]
+  },
+  {
+    "word": "wrong",
+    "syn": [
+      "incorrect",
+      "mistaken",
+      "false",
+      "improper"
+    ],
+    "ant": [
+      "right",
+      "correct",
+      "true"
+    ]
+  },
+  {
+    "word": "real",
+    "syn": [
+      "genuine",
+      "actual",
+      "true",
+      "authentic"
+    ],
+    "ant": [
+      "fake",
+      "false",
+      "imaginary"
+    ]
+  },
+  {
+    "word": "fake",
+    "syn": [
+      "false",
+      "artificial",
+      "counterfeit",
+      "phony",
+      "bogus"
+    ],
+    "ant": [
+      "real",
+      "genuine",
+      "true"
+    ]
+  },
+  {
+    "word": "genuine",
+    "syn": [
+      "real",
+      "authentic",
+      "true",
+      "sincere"
+    ],
+    "ant": [
+      "fake",
+      "false",
+      "artificial"
+    ]
+  },
+  {
+    "word": "full",
+    "syn": [
+      "filled",
+      "complete",
+      "packed",
+      "loaded"
+    ],
+    "ant": [
+      "empty",
+      "vacant"
+    ]
+  },
+  {
+    "word": "empty",
+    "syn": [
+      "vacant",
+      "bare",
+      "hollow",
+      "blank"
+    ],
+    "ant": [
+      "full",
+      "filled",
+      "occupied"
+    ]
+  },
+  {
+    "word": "open",
+    "syn": [
+      "unlocked",
+      "ajar",
+      "accessible",
+      "exposed"
+    ],
+    "ant": [
+      "closed",
+      "shut",
+      "sealed"
+    ]
+  },
+  {
+    "word": "closed",
+    "syn": [
+      "shut",
+      "sealed",
+      "finished",
+      "ended"
+    ],
+    "ant": [
+      "open",
+      "unlocked"
+    ]
+  },
+  {
+    "word": "high",
+    "syn": [
+      "tall",
+      "elevated",
+      "soaring",
+      "lofty"
+    ],
+    "ant": [
+      "low",
+      "short"
+    ]
+  },
+  {
+    "word": "low",
+    "syn": [
+      "short",
+      "humble",
+      "quiet"
+    ],
+    "ant": [
+      "high",
+      "tall",
+      "loud"
+    ]
+  },
+  {
+    "word": "tall",
+    "syn": [
+      "high",
+      "towering",
+      "lofty"
+    ],
+    "ant": [
+      "short",
+      "low"
+    ]
+  },
+  {
+    "word": "short",
+    "syn": [
+      "brief",
+      "small",
+      "compact",
+      "low"
+    ],
+    "ant": [
+      "tall",
+      "long"
+    ]
+  },
+  {
+    "word": "long",
+    "syn": [
+      "lengthy",
+      "extended",
+      "prolonged"
+    ],
+    "ant": [
+      "short",
+      "brief"
+    ]
+  },
+  {
+    "word": "wide",
+    "syn": [
+      "broad",
+      "expansive",
+      "spacious",
+      "vast"
+    ],
+    "ant": [
+      "narrow",
+      "tight"
+    ]
+  },
+  {
+    "word": "narrow",
+    "syn": [
+      "thin",
+      "tight",
+      "slim",
+      "confined"
+    ],
+    "ant": [
+      "wide",
+      "broad"
+    ]
+  },
+  {
+    "word": "deep",
+    "syn": [
+      "profound",
+      "bottomless",
+      "intense"
+    ],
+    "ant": [
+      "shallow",
+      "superficial"
+    ]
+  },
+  {
+    "word": "shallow",
+    "syn": [
+      "superficial",
+      "surface",
+      "skin-deep"
+    ],
+    "ant": [
+      "deep",
+      "profound"
+    ]
+  },
+  {
+    "word": "heavy",
+    "syn": [
+      "weighty",
+      "bulky",
+      "massive",
+      "dense"
+    ],
+    "ant": [
+      "light"
+    ]
+  },
+  {
+    "word": "light",
+    "syn": [
+      "lightweight",
+      "bright",
+      "pale",
+      "gentle"
+    ],
+    "ant": [
+      "heavy",
+      "dark"
+    ]
+  },
+  {
+    "word": "soft",
+    "syn": [
+      "gentle",
+      "smooth",
+      "tender",
+      "mild",
+      "quiet"
+    ],
+    "ant": [
+      "hard",
+      "rough",
+      "loud"
+    ]
+  },
+  {
+    "word": "smooth",
+    "syn": [
+      "even",
+      "flat",
+      "sleek",
+      "polished"
+    ],
+    "ant": [
+      "rough",
+      "bumpy",
+      "uneven"
+    ]
+  },
+  {
+    "word": "rough",
+    "syn": [
+      "uneven",
+      "coarse",
+      "bumpy",
+      "harsh"
+    ],
+    "ant": [
+      "smooth",
+      "even",
+      "soft"
+    ]
+  },
+  {
+    "word": "sharp",
+    "syn": [
+      "keen",
+      "pointed",
+      "acute",
+      "cutting"
+    ],
+    "ant": [
+      "dull",
+      "blunt"
+    ]
+  },
+  {
+    "word": "dull",
+    "syn": [
+      "boring",
+      "blunt",
+      "flat",
+      "drab"
+    ],
+    "ant": [
+      "sharp",
+      "bright",
+      "exciting"
+    ]
+  },
+  {
+    "word": "wet",
+    "syn": [
+      "damp",
+      "moist",
+      "soaked",
+      "soggy"
+    ],
+    "ant": [
+      "dry",
+      "arid"
+    ]
+  },
+  {
+    "word": "dry",
+    "syn": [
+      "arid",
+      "parched",
+      "barren",
+      "thirsty"
+    ],
+    "ant": [
+      "wet",
+      "damp",
+      "moist"
+    ]
+  },
+  {
+    "word": "sweet",
+    "syn": [
+      "sugary",
+      "pleasant",
+      "kind",
+      "lovely"
+    ],
+    "ant": [
+      "bitter",
+      "sour",
+      "harsh"
+    ]
+  },
+  {
+    "word": "bitter",
+    "syn": [
+      "sour",
+      "harsh",
+      "resentful"
+    ],
+    "ant": [
+      "sweet",
+      "pleasant"
+    ]
+  },
+  {
+    "word": "sour",
+    "syn": [
+      "tart",
+      "acidic",
+      "bitter"
+    ],
+    "ant": [
+      "sweet"
+    ]
+  },
+  {
+    "word": "spicy",
+    "syn": [
+      "hot",
+      "peppery",
+      "seasoned"
+    ],
+    "ant": [
+      "mild",
+      "bland"
+    ]
+  },
+  {
+    "word": "bland",
+    "syn": [
+      "dull",
+      "plain",
+      "flavorless",
+      "boring"
+    ],
+    "ant": [
+      "spicy",
+      "tasty"
+    ]
+  },
+  {
+    "word": "tasty",
+    "syn": [
+      "delicious",
+      "flavorful",
+      "yummy",
+      "appetizing"
+    ],
+    "ant": [
+      "tasteless",
+      "bland"
+    ]
+  },
+  {
+    "word": "delicious",
+    "syn": [
+      "tasty",
+      "yummy",
+      "flavorful",
+      "delightful"
+    ],
+    "ant": [
+      "awful",
+      "tasteless"
+    ]
+  },
+  {
+    "word": "fresh",
+    "syn": [
+      "new",
+      "crisp",
+      "recent",
+      "clean"
+    ],
+    "ant": [
+      "stale",
+      "old",
+      "rotten"
+    ]
+  },
+  {
+    "word": "stale",
+    "syn": [
+      "old",
+      "dry",
+      "flat",
+      "outdated"
+    ],
+    "ant": [
+      "fresh",
+      "new"
+    ]
+  },
+  {
+    "word": "free",
+    "syn": [
+      "unrestricted",
+      "complimentary",
+      "available"
+    ],
+    "ant": [
+      "busy",
+      "paid",
+      "captive"
+    ]
+  },
+  {
+    "word": "busy",
+    "syn": [
+      "occupied",
+      "packed",
+      "engaged",
+      "active"
+    ],
+    "ant": [
+      "free",
+      "idle",
+      "quiet"
+    ]
+  },
+  {
+    "word": "noisy",
+    "syn": [
+      "loud",
+      "rowdy",
+      "boisterous"
+    ],
+    "ant": [
+      "quiet",
+      "silent"
+    ]
+  },
+  {
+    "word": "friendly",
+    "syn": [
+      "kind",
+      "warm",
+      "amiable",
+      "welcoming",
+      "pleasant"
+    ],
+    "ant": [
+      "unfriendly",
+      "hostile",
+      "cold",
+      "rude"
+    ]
+  },
+  {
+    "word": "unfriendly",
+    "syn": [
+      "hostile",
+      "cold",
+      "rude",
+      "aloof"
+    ],
+    "ant": [
+      "friendly",
+      "kind",
+      "warm"
+    ]
+  },
+  {
+    "word": "polite",
+    "syn": [
+      "courteous",
+      "respectful",
+      "civil",
+      "gracious"
+    ],
+    "ant": [
+      "rude",
+      "impolite",
+      "discourteous"
+    ]
+  },
+  {
+    "word": "rude",
+    "syn": [
+      "impolite",
+      "discourteous",
+      "blunt",
+      "harsh"
+    ],
+    "ant": [
+      "polite",
+      "courteous",
+      "respectful"
+    ]
+  },
+  {
+    "word": "honest",
+    "syn": [
+      "truthful",
+      "sincere",
+      "fair",
+      "candid",
+      "upright"
+    ],
+    "ant": [
+      "dishonest",
+      "false",
+      "untruthful"
+    ]
+  },
+  {
+    "word": "dishonest",
+    "syn": [
+      "deceitful",
+      "untruthful",
+      "corrupt",
+      "false"
+    ],
+    "ant": [
+      "honest",
+      "truthful",
+      "sincere"
+    ]
+  },
+  {
+    "word": "wise",
+    "syn": [
+      "smart",
+      "sensible",
+      "prudent",
+      "sage"
+    ],
+    "ant": [
+      "foolish",
+      "silly",
+      "unwise"
+    ]
+  },
+  {
+    "word": "foolish",
+    "syn": [
+      "silly",
+      "unwise",
+      "stupid",
+      "absurd"
+    ],
+    "ant": [
+      "wise",
+      "sensible",
+      "smart"
+    ]
+  },
+  {
+    "word": "smart",
+    "syn": [
+      "clever",
+      "bright",
+      "intelligent",
+      "sharp"
+    ],
+    "ant": [
+      "stupid",
+      "foolish",
+      "dull"
+    ]
+  },
+  {
+    "word": "clever",
+    "syn": [
+      "smart",
+      "bright",
+      "intelligent",
+      "sharp",
+      "crafty"
+    ],
+    "ant": [
+      "stupid",
+      "foolish"
+    ]
+  },
+  {
+    "word": "lazy",
+    "syn": [
+      "idle",
+      "lax",
+      "slothful",
+      "sluggish"
+    ],
+    "ant": [
+      "active",
+      "busy",
+      "diligent"
+    ]
+  },
+  {
+    "word": "active",
+    "syn": [
+      "busy",
+      "lively",
+      "energetic",
+      "engaged"
+    ],
+    "ant": [
+      "lazy",
+      "idle",
+      "inactive"
+    ]
+  },
+  {
+    "word": "lively",
+    "syn": [
+      "energetic",
+      "animated",
+      "cheerful",
+      "spirited"
+    ],
+    "ant": [
+      "dull",
+      "boring",
+      "lifeless"
+    ]
+  },
+  {
+    "word": "boring",
+    "syn": [
+      "dull",
+      "tedious",
+      "tiresome",
+      "monotonous"
+    ],
+    "ant": [
+      "exciting",
+      "interesting",
+      "lively"
+    ]
+  },
+  {
+    "word": "exciting",
+    "syn": [
+      "thrilling",
+      "interesting",
+      "stimulating",
+      "lively"
+    ],
+    "ant": [
+      "boring",
+      "dull",
+      "tedious"
+    ]
+  },
+  {
+    "word": "interesting",
+    "syn": [
+      "absorbing",
+      "engaging",
+      "fascinating",
+      "intriguing"
+    ],
+    "ant": [
+      "boring",
+      "dull",
+      "tedious"
+    ]
+  },
+  {
+    "word": "funny",
+    "syn": [
+      "amusing",
+      "humorous",
+      "comical",
+      "witty"
+    ],
+    "ant": [
+      "serious",
+      "sad",
+      "boring"
+    ]
+  },
+  {
+    "word": "serious",
+    "syn": [
+      "solemn",
+      "grave",
+      "earnest",
+      "sincere"
+    ],
+    "ant": [
+      "funny",
+      "trivial",
+      "silly"
+    ]
+  },
+  {
+    "word": "scared",
+    "syn": [
+      "afraid",
+      "frightened",
+      "terrified",
+      "fearful"
+    ],
+    "ant": [
+      "brave",
+      "bold",
+      "fearless"
+    ]
+  },
+  {
+    "word": "proud",
+    "syn": [
+      "pleased",
+      "satisfied",
+      "honored",
+      "dignified"
+    ],
+    "ant": [
+      "ashamed",
+      "humble"
+    ]
+  },
+  {
+    "word": "ashamed",
+    "syn": [
+      "embarrassed",
+      "guilty",
+      "shameful"
+    ],
+    "ant": [
+      "proud",
+      "honored"
+    ]
+  },
+  {
+    "word": "lonely",
+    "syn": [
+      "alone",
+      "isolated",
+      "solitary",
+      "friendless"
+    ],
+    "ant": [
+      "together",
+      "accompanied",
+      "social"
+    ]
+  },
+  {
+    "word": "alone",
+    "syn": [
+      "lonely",
+      "solitary",
+      "isolated",
+      "single"
+    ],
+    "ant": [
+      "together",
+      "accompanied"
+    ]
+  },
+  {
+    "word": "crowded",
+    "syn": [
+      "packed",
+      "full",
+      "jammed",
+      "busy"
+    ],
+    "ant": [
+      "empty",
+      "vacant",
+      "spacious"
+    ]
+  },
+  {
+    "word": "spacious",
+    "syn": [
+      "roomy",
+      "wide",
+      "large",
+      "expansive"
+    ],
+    "ant": [
+      "cramped",
+      "narrow",
+      "small"
+    ]
+  },
+  {
+    "word": "cramped",
+    "syn": [
+      "tight",
+      "narrow",
+      "crowded",
+      "confined"
+    ],
+    "ant": [
+      "spacious",
+      "roomy",
+      "wide"
+    ]
+  },
+  {
+    "word": "strange",
+    "syn": [
+      "odd",
+      "weird",
+      "unusual",
+      "bizarre"
+    ],
+    "ant": [
+      "normal",
+      "ordinary",
+      "familiar"
+    ]
+  },
+  {
+    "word": "normal",
+    "syn": [
+      "ordinary",
+      "usual",
+      "regular",
+      "typical"
+    ],
+    "ant": [
+      "strange",
+      "abnormal",
+      "unusual"
+    ]
+  },
+  {
+    "word": "usual",
+    "syn": [
+      "normal",
+      "regular",
+      "typical",
+      "common"
+    ],
+    "ant": [
+      "unusual",
+      "rare",
+      "strange"
+    ]
+  },
+  {
+    "word": "special",
+    "syn": [
+      "unique",
+      "distinct",
+      "particular",
+      "exceptional"
+    ],
+    "ant": [
+      "ordinary",
+      "common",
+      "regular"
+    ]
+  },
+  {
+    "word": "ordinary",
+    "syn": [
+      "common",
+      "normal",
+      "usual",
+      "plain"
+    ],
+    "ant": [
+      "special",
+      "extraordinary",
+      "unusual"
+    ]
+  },
+  {
+    "word": "similar",
+    "syn": [
+      "alike",
+      "like",
+      "comparable",
+      "related"
+    ],
+    "ant": [
+      "different",
+      "unlike",
+      "distinct"
+    ]
+  },
+  {
+    "word": "different",
+    "syn": [
+      "unlike",
+      "distinct",
+      "diverse",
+      "various"
+    ],
+    "ant": [
+      "similar",
+      "alike",
+      "same"
+    ]
+  },
+  {
+    "word": "same",
+    "syn": [
+      "identical",
+      "equal",
+      "alike",
+      "matching"
+    ],
+    "ant": [
+      "different",
+      "unlike",
+      "various"
+    ]
+  },
+  {
+    "word": "possible",
+    "syn": [
+      "feasible",
+      "achievable",
+      "likely",
+      "viable"
+    ],
+    "ant": [
+      "impossible",
+      "unlikely"
+    ]
+  },
+  {
+    "word": "impossible",
+    "syn": [
+      "unlikely",
+      "hopeless",
+      "unthinkable"
+    ],
+    "ant": [
+      "possible",
+      "feasible",
+      "likely"
+    ]
+  },
+  {
+    "word": "likely",
+    "syn": [
+      "probable",
+      "possible",
+      "expected",
+      "apt"
+    ],
+    "ant": [
+      "unlikely",
+      "impossible",
+      "doubtful"
+    ]
+  },
+  {
+    "word": "unlikely",
+    "syn": [
+      "improbable",
+      "doubtful",
+      "remote"
+    ],
+    "ant": [
+      "likely",
+      "probable",
+      "possible"
+    ]
+  },
+  {
+    "word": "certain",
+    "syn": [
+      "sure",
+      "definite",
+      "confident",
+      "positive"
+    ],
+    "ant": [
+      "uncertain",
+      "doubtful",
+      "unsure"
+    ]
+  },
+  {
+    "word": "uncertain",
+    "syn": [
+      "unsure",
+      "doubtful",
+      "unclear",
+      "dubious"
+    ],
+    "ant": [
+      "certain",
+      "sure",
+      "confident"
+    ]
+  },
+  {
+    "word": "sure",
+    "syn": [
+      "certain",
+      "confident",
+      "positive",
+      "definite"
+    ],
+    "ant": [
+      "unsure",
+      "uncertain",
+      "doubtful"
+    ]
+  },
+  {
+    "word": "clear",
+    "syn": [
+      "plain",
+      "obvious",
+      "evident",
+      "transparent"
+    ],
+    "ant": [
+      "unclear",
+      "vague",
+      "cloudy"
+    ]
+  },
+  {
+    "word": "unclear",
+    "syn": [
+      "vague",
+      "uncertain",
+      "dim",
+      "confusing"
+    ],
+    "ant": [
+      "clear",
+      "plain",
+      "obvious"
+    ]
+  },
+  {
+    "word": "obvious",
+    "syn": [
+      "clear",
+      "evident",
+      "plain",
+      "apparent"
+    ],
+    "ant": [
+      "unclear",
+      "hidden",
+      "obscure"
+    ]
+  },
+  {
+    "word": "hidden",
+    "syn": [
+      "secret",
+      "concealed",
+      "obscure",
+      "invisible"
+    ],
+    "ant": [
+      "visible",
+      "obvious",
+      "open"
+    ]
+  },
+  {
+    "word": "visible",
+    "syn": [
+      "noticeable",
+      "obvious",
+      "apparent",
+      "evident"
+    ],
+    "ant": [
+      "hidden",
+      "invisible",
+      "concealed"
+    ]
+  },
+  {
+    "word": "public",
+    "syn": [
+      "open",
+      "common",
+      "shared",
+      "official"
+    ],
+    "ant": [
+      "private",
+      "secret",
+      "personal"
+    ]
+  },
+  {
+    "word": "private",
+    "syn": [
+      "personal",
+      "secret",
+      "confidential",
+      "hidden"
+    ],
+    "ant": [
+      "public",
+      "open",
+      "shared"
+    ]
+  },
+  {
+    "word": "secret",
+    "syn": [
+      "private",
+      "hidden",
+      "confidential",
+      "covert"
+    ],
+    "ant": [
+      "public",
+      "open",
+      "known"
+    ]
+  },
+  {
+    "word": "cheap",
+    "syn": [
+      "inexpensive",
+      "affordable",
+      "low",
+      "budget"
+    ],
+    "ant": [
+      "expensive",
+      "costly",
+      "pricey"
+    ]
+  },
+  {
+    "word": "expensive",
+    "syn": [
+      "costly",
+      "pricey",
+      "dear",
+      "high"
+    ],
+    "ant": [
+      "cheap",
+      "inexpensive",
+      "affordable"
+    ]
+  },
+  {
+    "word": "begin",
+    "syn": [
+      "start",
+      "open",
+      "launch",
+      "commence",
+      "initiate"
+    ],
+    "ant": [
+      "end",
+      "finish",
+      "stop",
+      "conclude"
+    ]
+  },
+  {
+    "word": "start",
+    "syn": [
+      "begin",
+      "open",
+      "launch",
+      "commence",
+      "beginning",
+      "onset",
+      "opening"
+    ],
+    "ant": [
+      "stop",
+      "end",
+      "finish",
+      "conclusion"
+    ]
+  },
+  {
+    "word": "end",
+    "syn": [
+      "finish",
+      "stop",
+      "conclude",
+      "close",
+      "complete",
+      "conclusion",
+      "ending"
+    ],
+    "ant": [
+      "begin",
+      "start",
+      "open",
+      "beginning"
+    ]
+  },
+  {
+    "word": "finish",
+    "syn": [
+      "end",
+      "complete",
+      "conclude",
+      "close"
+    ],
+    "ant": [
+      "start",
+      "begin"
+    ]
+  },
+  {
+    "word": "buy",
+    "syn": [
+      "purchase",
+      "acquire",
+      "get"
+    ],
+    "ant": [
+      "sell"
+    ]
+  },
+  {
+    "word": "sell",
+    "syn": [
+      "market",
+      "trade",
+      "offer"
+    ],
+    "ant": [
+      "buy",
+      "purchase"
+    ]
+  },
+  {
+    "word": "remember",
+    "syn": [
+      "recall",
+      "recollect",
+      "memorize"
+    ],
+    "ant": [
+      "forget",
+      "overlook"
+    ]
+  },
+  {
+    "word": "forget",
+    "syn": [
+      "overlook",
+      "neglect",
+      "omit"
+    ],
+    "ant": [
+      "remember",
+      "recall"
+    ]
+  },
+  {
+    "word": "love",
+    "syn": [
+      "adore",
+      "cherish",
+      "treasure",
+      "admire"
+    ],
+    "ant": [
+      "hate",
+      "loathe",
+      "detest"
+    ]
+  },
+  {
+    "word": "hate",
+    "syn": [
+      "dislike",
+      "detest",
+      "loathe",
+      "despise"
+    ],
+    "ant": [
+      "love",
+      "adore",
+      "like"
+    ]
+  },
+  {
+    "word": "like",
+    "syn": [
+      "enjoy",
+      "admire",
+      "appreciate",
+      "fancy"
+    ],
+    "ant": [
+      "dislike",
+      "hate"
+    ]
+  },
+  {
+    "word": "enjoy",
+    "syn": [
+      "like",
+      "relish",
+      "savor",
+      "appreciate"
+    ],
+    "ant": [
+      "dislike",
+      "hate"
+    ]
+  },
+  {
+    "word": "help",
+    "syn": [
+      "assist",
+      "aid",
+      "support",
+      "guide",
+      "assistance",
+      "guidance"
+    ],
+    "ant": [
+      "hurt",
+      "hinder",
+      "harm",
+      "hindrance"
+    ]
+  },
+  {
+    "word": "hurt",
+    "syn": [
+      "harm",
+      "injure",
+      "wound",
+      "damage"
+    ],
+    "ant": [
+      "help",
+      "heal"
+    ]
+  },
+  {
+    "word": "win",
+    "syn": [
+      "triumph",
+      "succeed",
+      "prevail",
+      "conquer"
+    ],
+    "ant": [
+      "lose",
+      "fail"
+    ]
+  },
+  {
+    "word": "lose",
+    "syn": [
+      "fail",
+      "forfeit",
+      "drop"
+    ],
+    "ant": [
+      "win",
+      "gain",
+      "find"
+    ]
+  },
+  {
+    "word": "give",
+    "syn": [
+      "offer",
+      "provide",
+      "hand",
+      "present",
+      "donate"
+    ],
+    "ant": [
+      "take",
+      "keep",
+      "receive"
+    ]
+  },
+  {
+    "word": "take",
+    "syn": [
+      "grab",
+      "seize",
+      "capture",
+      "accept"
+    ],
+    "ant": [
+      "give",
+      "release",
+      "return"
+    ]
+  },
+  {
+    "word": "keep",
+    "syn": [
+      "hold",
+      "retain",
+      "preserve",
+      "save"
+    ],
+    "ant": [
+      "give",
+      "lose",
+      "discard"
+    ]
+  },
+  {
+    "word": "hold",
+    "syn": [
+      "grasp",
+      "grip",
+      "keep",
+      "carry"
+    ],
+    "ant": [
+      "release",
+      "drop"
+    ]
+  },
+  {
+    "word": "drop",
+    "syn": [
+      "fall",
+      "release",
+      "discard",
+      "lower"
+    ],
+    "ant": [
+      "lift",
+      "raise",
+      "catch"
+    ]
+  },
+  {
+    "word": "lift",
+    "syn": [
+      "raise",
+      "elevate",
+      "boost",
+      "hoist"
+    ],
+    "ant": [
+      "lower",
+      "drop"
+    ]
+  },
+  {
+    "word": "raise",
+    "syn": [
+      "lift",
+      "increase",
+      "elevate",
+      "boost"
+    ],
+    "ant": [
+      "lower",
+      "reduce",
+      "drop"
+    ]
+  },
+  {
+    "word": "lower",
+    "syn": [
+      "reduce",
+      "decrease",
+      "drop",
+      "sink"
+    ],
+    "ant": [
+      "raise",
+      "lift",
+      "increase"
+    ]
+  },
+  {
+    "word": "increase",
+    "syn": [
+      "grow",
+      "rise",
+      "expand",
+      "boost",
+      "raise"
+    ],
+    "ant": [
+      "decrease",
+      "reduce",
+      "drop"
+    ]
+  },
+  {
+    "word": "decrease",
+    "syn": [
+      "reduce",
+      "drop",
+      "decline",
+      "lessen"
+    ],
+    "ant": [
+      "increase",
+      "grow",
+      "raise"
+    ]
+  },
+  {
+    "word": "grow",
+    "syn": [
+      "increase",
+      "expand",
+      "develop",
+      "rise",
+      "mature"
+    ],
+    "ant": [
+      "shrink",
+      "decrease",
+      "decline"
+    ]
+  },
+  {
+    "word": "shrink",
+    "syn": [
+      "decrease",
+      "contract",
+      "reduce",
+      "dwindle"
+    ],
+    "ant": [
+      "grow",
+      "expand",
+      "increase"
+    ]
+  },
+  {
+    "word": "expand",
+    "syn": [
+      "grow",
+      "enlarge",
+      "extend",
+      "widen"
+    ],
+    "ant": [
+      "shrink",
+      "contract",
+      "reduce"
+    ]
+  },
+  {
+    "word": "build",
+    "syn": [
+      "construct",
+      "make",
+      "create",
+      "assemble"
+    ],
+    "ant": [
+      "destroy",
+      "demolish",
+      "ruin"
+    ]
+  },
+  {
+    "word": "destroy",
+    "syn": [
+      "ruin",
+      "demolish",
+      "wreck",
+      "break"
+    ],
+    "ant": [
+      "build",
+      "create",
+      "repair"
+    ]
+  },
+  {
+    "word": "make",
+    "syn": [
+      "create",
+      "build",
+      "form",
+      "produce"
+    ],
+    "ant": [
+      "destroy",
+      "break"
+    ]
+  },
+  {
+    "word": "break",
+    "syn": [
+      "shatter",
+      "crack",
+      "smash",
+      "damage"
+    ],
+    "ant": [
+      "fix",
+      "repair",
+      "mend"
+    ]
+  },
+  {
+    "word": "fix",
+    "syn": [
+      "repair",
+      "mend",
+      "correct",
+      "solve"
+    ],
+    "ant": [
+      "break",
+      "damage"
+    ]
+  },
+  {
+    "word": "repair",
+    "syn": [
+      "fix",
+      "mend",
+      "restore",
+      "patch"
+    ],
+    "ant": [
+      "break",
+      "damage",
+      "ruin"
+    ]
+  },
+  {
+    "word": "close",
+    "syn": [
+      "shut",
+      "seal",
+      "end",
+      "finish"
+    ],
+    "ant": [
+      "open",
+      "unlock",
+      "begin"
+    ]
+  },
+  {
+    "word": "lock",
+    "syn": [
+      "secure",
+      "fasten",
+      "bolt"
+    ],
+    "ant": [
+      "unlock",
+      "open"
+    ]
+  },
+  {
+    "word": "unlock",
+    "syn": [
+      "open",
+      "release",
+      "free"
+    ],
+    "ant": [
+      "lock",
+      "close"
+    ]
+  },
+  {
+    "word": "push",
+    "syn": [
+      "shove",
+      "press",
+      "thrust",
+      "drive"
+    ],
+    "ant": [
+      "pull"
+    ]
+  },
+  {
+    "word": "pull",
+    "syn": [
+      "drag",
+      "draw",
+      "tug",
+      "haul"
+    ],
+    "ant": [
+      "push"
+    ]
+  },
+  {
+    "word": "walk",
+    "syn": [
+      "stroll",
+      "wander",
+      "march",
+      "step",
+      "stride"
+    ],
+    "ant": [
+      "run",
+      "ride"
+    ]
+  },
+  {
+    "word": "run",
+    "syn": [
+      "sprint",
+      "jog",
+      "dash",
+      "race",
+      "rush"
+    ],
+    "ant": [
+      "walk",
+      "stop"
+    ]
+  },
+  {
+    "word": "talk",
+    "syn": [
+      "speak",
+      "chat",
+      "converse",
+      "discuss"
+    ],
+    "ant": [
+      "listen"
+    ]
+  },
+  {
+    "word": "listen",
+    "syn": [
+      "hear",
+      "heed",
+      "attend"
+    ],
+    "ant": [
+      "ignore"
+    ]
+  },
+  {
+    "word": "speak",
+    "syn": [
+      "talk",
+      "say",
+      "tell",
+      "express"
+    ],
+    "ant": [
+      "listen"
+    ]
+  },
+  {
+    "word": "say",
+    "syn": [
+      "tell",
+      "state",
+      "speak",
+      "mention"
+    ],
+    "ant": [
+      "listen"
+    ]
+  },
+  {
+    "word": "ask",
+    "syn": [
+      "question",
+      "inquire",
+      "request",
+      "query"
+    ],
+    "ant": [
+      "answer",
+      "reply"
+    ]
+  },
+  {
+    "word": "answer",
+    "syn": [
+      "reply",
+      "respond",
+      "retort",
+      "response",
+      "solution"
+    ],
+    "ant": [
+      "ask",
+      "question",
+      "query"
+    ]
+  },
+  {
+    "word": "write",
+    "syn": [
+      "compose",
+      "pen",
+      "record",
+      "author"
+    ],
+    "ant": [
+      "erase",
+      "delete"
+    ]
+  },
+  {
+    "word": "learn",
+    "syn": [
+      "study",
+      "master",
+      "absorb",
+      "discover"
+    ],
+    "ant": [
+      "forget",
+      "teach"
+    ]
+  },
+  {
+    "word": "teach",
+    "syn": [
+      "instruct",
+      "educate",
+      "training",
+      "guide"
+    ],
+    "ant": [
+      "learn",
+      "study"
+    ]
+  },
+  {
+    "word": "study",
+    "syn": [
+      "learn",
+      "examine",
+      "review",
+      "research"
+    ],
+    "ant": [
+      "ignore",
+      "neglect"
+    ]
+  },
+  {
+    "word": "work",
+    "syn": [
+      "labor",
+      "toil",
+      "function",
+      "operate"
+    ],
+    "ant": [
+      "rest",
+      "play",
+      "idle"
+    ]
+  },
+  {
+    "word": "play",
+    "syn": [
+      "enjoy",
+      "perform",
+      "compete",
+      "relax",
+      "game",
+      "fun",
+      "recreation",
+      "amusement"
+    ],
+    "ant": [
+      "work",
+      "labor"
+    ]
+  },
+  {
+    "word": "rest",
+    "syn": [
+      "relax",
+      "pause",
+      "sleep",
+      "unwind"
+    ],
+    "ant": [
+      "work",
+      "toil",
+      "move"
+    ]
+  },
+  {
+    "word": "sleep",
+    "syn": [
+      "nap",
+      "slumber",
+      "doze",
+      "rest"
+    ],
+    "ant": [
+      "wake",
+      "rise"
+    ]
+  },
+  {
+    "word": "wake",
+    "syn": [
+      "rouse",
+      "awaken",
+      "stir"
+    ],
+    "ant": [
+      "sleep"
+    ]
+  },
+  {
+    "word": "eat",
+    "syn": [
+      "consume",
+      "devour",
+      "dine",
+      "munch"
+    ],
+    "ant": [
+      "fast",
+      "starve"
+    ]
+  },
+  {
+    "word": "drink",
+    "syn": [
+      "sip",
+      "gulp",
+      "swallow",
+      "consume"
+    ],
+    "ant": [
+      "fast"
+    ]
+  },
+  {
+    "word": "cook",
+    "syn": [
+      "prepare",
+      "bake",
+      "roast",
+      "boil"
+    ],
+    "ant": [
+      "eat"
+    ]
+  },
+  {
+    "word": "wash",
+    "syn": [
+      "cleanse",
+      "rinse",
+      "scrub",
+      "bathe"
+    ],
+    "ant": [
+      "dirty",
+      "soil"
+    ]
+  },
+  {
+    "word": "move",
+    "syn": [
+      "shift",
+      "travel",
+      "stir",
+      "budge",
+      "relocate"
+    ],
+    "ant": [
+      "stay",
+      "stop",
+      "remain"
+    ]
+  },
+  {
+    "word": "stay",
+    "syn": [
+      "remain",
+      "wait",
+      "linger",
+      "continue"
+    ],
+    "ant": [
+      "leave",
+      "go",
+      "move"
+    ]
+  },
+  {
+    "word": "go",
+    "syn": [
+      "leave",
+      "depart",
+      "travel",
+      "proceed"
+    ],
+    "ant": [
+      "stay",
+      "remain",
+      "stop"
+    ]
+  },
+  {
+    "word": "come",
+    "syn": [
+      "arrive",
+      "approach",
+      "appear",
+      "reach"
+    ],
+    "ant": [
+      "leave",
+      "go",
+      "depart"
+    ]
+  },
+  {
+    "word": "leave",
+    "syn": [
+      "depart",
+      "exit",
+      "go",
+      "quit"
+    ],
+    "ant": [
+      "stay",
+      "remain",
+      "arrive"
+    ]
+  },
+  {
+    "word": "arrive",
+    "syn": [
+      "reach",
+      "come",
+      "land",
+      "appear"
+    ],
+    "ant": [
+      "leave",
+      "depart",
+      "go"
+    ]
+  },
+  {
+    "word": "send",
+    "syn": [
+      "dispatch",
+      "mail",
+      "transmit",
+      "forward"
+    ],
+    "ant": [
+      "receive",
+      "keep"
+    ]
+  },
+  {
+    "word": "receive",
+    "syn": [
+      "get",
+      "accept",
+      "take",
+      "obtain"
+    ],
+    "ant": [
+      "send",
+      "give",
+      "refuse"
+    ]
+  },
+  {
+    "word": "find",
+    "syn": [
+      "discover",
+      "locate",
+      "uncover",
+      "spot"
+    ],
+    "ant": [
+      "lose",
+      "miss"
+    ]
+  },
+  {
+    "word": "hide",
+    "syn": [
+      "conceal",
+      "cover",
+      "mask",
+      "bury"
+    ],
+    "ant": [
+      "show",
+      "reveal",
+      "expose"
+    ]
+  },
+  {
+    "word": "show",
+    "syn": [
+      "display",
+      "reveal",
+      "present",
+      "exhibit"
+    ],
+    "ant": [
+      "hide",
+      "conceal"
+    ]
+  },
+  {
+    "word": "see",
+    "syn": [
+      "view",
+      "observe",
+      "notice",
+      "watch",
+      "spot"
+    ],
+    "ant": [
+      "ignore",
+      "miss",
+      "overlook"
+    ]
+  },
+  {
+    "word": "look",
+    "syn": [
+      "glance",
+      "gaze",
+      "stare",
+      "peek",
+      "view"
+    ],
+    "ant": [
+      "ignore"
+    ]
+  },
+  {
+    "word": "watch",
+    "syn": [
+      "observe",
+      "view",
+      "gaze",
+      "guard"
+    ],
+    "ant": [
+      "ignore",
+      "overlook"
+    ]
+  },
+  {
+    "word": "hear",
+    "syn": [
+      "listen",
+      "catch",
+      "detect"
+    ],
+    "ant": [
+      "ignore",
+      "miss"
+    ]
+  },
+  {
+    "word": "feel",
+    "syn": [
+      "sense",
+      "touch",
+      "perceive",
+      "experience"
+    ],
+    "ant": [
+      "ignore"
+    ]
+  },
+  {
+    "word": "think",
+    "syn": [
+      "ponder",
+      "consider",
+      "reflect",
+      "reason",
+      "believe"
+    ],
+    "ant": [
+      "ignore"
+    ]
+  },
+  {
+    "word": "know",
+    "syn": [
+      "understand",
+      "recognize",
+      "realize",
+      "comprehend"
+    ],
+    "ant": [
+      "forget",
+      "doubt"
+    ]
+  },
+  {
+    "word": "understand",
+    "syn": [
+      "comprehend",
+      "grasp",
+      "follow",
+      "see"
+    ],
+    "ant": [
+      "misunderstand",
+      "confuse"
+    ]
+  },
+  {
+    "word": "believe",
+    "syn": [
+      "trust",
+      "accept",
+      "think",
+      "suppose"
+    ],
+    "ant": [
+      "doubt",
+      "distrust",
+      "reject"
+    ]
+  },
+  {
+    "word": "trust",
+    "syn": [
+      "believe",
+      "rely",
+      "confide"
+    ],
+    "ant": [
+      "doubt",
+      "distrust",
+      "suspect"
+    ]
+  },
+  {
+    "word": "doubt",
+    "syn": [
+      "question",
+      "suspect",
+      "distrust"
+    ],
+    "ant": [
+      "trust",
+      "believe"
+    ]
+  },
+  {
+    "word": "hope",
+    "syn": [
+      "wish",
+      "desire",
+      "expect",
+      "trust",
+      "optimism",
+      "faith",
+      "expectation"
+    ],
+    "ant": [
+      "despair",
+      "fear",
+      "doubt"
+    ]
+  },
+  {
+    "word": "wish",
+    "syn": [
+      "want",
+      "desire",
+      "hope",
+      "long"
+    ],
+    "ant": [
+      "hate"
+    ]
+  },
+  {
+    "word": "want",
+    "syn": [
+      "need",
+      "desire",
+      "crave",
+      "wish"
+    ],
+    "ant": [
+      "reject",
+      "refuse"
+    ]
+  },
+  {
+    "word": "need",
+    "syn": [
+      "require",
+      "demand",
+      "want",
+      "lack"
+    ],
+    "ant": [
+      "have"
+    ]
+  },
+  {
+    "word": "try",
+    "syn": [
+      "attempt",
+      "test",
+      "strive",
+      "seek"
+    ],
+    "ant": [
+      "quit",
+      "stop"
+    ]
+  },
+  {
+    "word": "fail",
+    "syn": [
+      "lose",
+      "flop",
+      "collapse",
+      "miss"
+    ],
+    "ant": [
+      "succeed",
+      "pass",
+      "win"
+    ]
+  },
+  {
+    "word": "succeed",
+    "syn": [
+      "win",
+      "triumph",
+      "prosper",
+      "prevail"
+    ],
+    "ant": [
+      "fail",
+      "lose"
+    ]
+  },
+  {
+    "word": "scream",
+    "syn": [
+      "shout",
+      "yell",
+      "cry",
+      "shriek"
+    ],
+    "ant": [
+      "whisper",
+      "murmur"
+    ]
+  },
+  {
+    "word": "shout",
+    "syn": [
+      "yell",
+      "scream",
+      "cry",
+      "call"
+    ],
+    "ant": [
+      "whisper",
+      "murmur"
+    ]
+  },
+  {
+    "word": "whisper",
+    "syn": [
+      "murmur",
+      "mutter",
+      "breathe"
+    ],
+    "ant": [
+      "shout",
+      "yell",
+      "scream"
+    ]
+  },
+  {
+    "word": "cry",
+    "syn": [
+      "weep",
+      "sob",
+      "wail",
+      "shout"
+    ],
+    "ant": [
+      "laugh",
+      "smile"
+    ]
+  },
+  {
+    "word": "laugh",
+    "syn": [
+      "chuckle",
+      "giggle",
+      "snicker"
+    ],
+    "ant": [
+      "cry",
+      "frown"
+    ]
+  },
+  {
+    "word": "smile",
+    "syn": [
+      "grin",
+      "beam",
+      "smirk"
+    ],
+    "ant": [
+      "frown",
+      "scowl"
+    ]
+  },
+  {
+    "word": "fight",
+    "syn": [
+      "battle",
+      "struggle",
+      "combat",
+      "brawl"
+    ],
+    "ant": [
+      "agree",
+      "surrender",
+      "peace",
+      "truce"
+    ]
+  },
+  {
+    "word": "argue",
+    "syn": [
+      "quarrel",
+      "debate",
+      "dispute",
+      "bicker"
+    ],
+    "ant": [
+      "agree",
+      "concede"
+    ]
+  },
+  {
+    "word": "agree",
+    "syn": [
+      "concur",
+      "accept",
+      "consent",
+      "approve"
+    ],
+    "ant": [
+      "disagree",
+      "oppose",
+      "refuse"
+    ]
+  },
+  {
+    "word": "accept",
+    "syn": [
+      "take",
+      "receive",
+      "approve",
+      "admit"
+    ],
+    "ant": [
+      "reject",
+      "refuse",
+      "decline"
+    ]
+  },
+  {
+    "word": "reject",
+    "syn": [
+      "refuse",
+      "decline",
+      "deny",
+      "dismiss"
+    ],
+    "ant": [
+      "accept",
+      "approve",
+      "welcome"
+    ]
+  },
+  {
+    "word": "refuse",
+    "syn": [
+      "decline",
+      "reject",
+      "deny"
+    ],
+    "ant": [
+      "accept",
+      "agree",
+      "allow"
+    ]
+  },
+  {
+    "word": "allow",
+    "syn": [
+      "permit",
+      "let",
+      "approve",
+      "authorize"
+    ],
+    "ant": [
+      "forbid",
+      "ban",
+      "block"
+    ]
+  },
+  {
+    "word": "forbid",
+    "syn": [
+      "ban",
+      "prohibit",
+      "bar",
+      "block"
+    ],
+    "ant": [
+      "allow",
+      "permit",
+      "approve"
+    ]
+  },
+  {
+    "word": "stop",
+    "syn": [
+      "halt",
+      "cease",
+      "end",
+      "pause",
+      "quit"
+    ],
+    "ant": [
+      "start",
+      "begin",
+      "continue",
+      "go"
+    ]
+  },
+  {
+    "word": "continue",
+    "syn": [
+      "keep",
+      "proceed",
+      "persist",
+      "resume"
+    ],
+    "ant": [
+      "stop",
+      "quit",
+      "end"
+    ]
+  },
+  {
+    "word": "wait",
+    "syn": [
+      "pause",
+      "linger",
+      "delay",
+      "stay"
+    ],
+    "ant": [
+      "hurry",
+      "rush",
+      "go"
+    ]
+  },
+  {
+    "word": "hurry",
+    "syn": [
+      "rush",
+      "speed",
+      "hasten",
+      "dash"
+    ],
+    "ant": [
+      "wait",
+      "delay",
+      "slow"
+    ]
+  },
+  {
+    "word": "change",
+    "syn": [
+      "alter",
+      "modify",
+      "adjust",
+      "shift",
+      "vary"
+    ],
+    "ant": [
+      "keep",
+      "preserve",
+      "maintain"
+    ]
+  },
+  {
+    "word": "follow",
+    "syn": [
+      "pursue",
+      "trail",
+      "track",
+      "obey"
+    ],
+    "ant": [
+      "lead",
+      "ignore"
+    ]
+  },
+  {
+    "word": "lead",
+    "syn": [
+      "guide",
+      "direct",
+      "head",
+      "conduct"
+    ],
+    "ant": [
+      "follow",
+      "trail"
+    ]
+  },
+  {
+    "word": "choose",
+    "syn": [
+      "pick",
+      "select",
+      "elect",
+      "prefer"
+    ],
+    "ant": [
+      "reject",
+      "refuse"
+    ]
+  },
+  {
+    "word": "pick",
+    "syn": [
+      "choose",
+      "select",
+      "gather",
+      "pluck"
+    ],
+    "ant": [
+      "reject",
+      "drop"
+    ]
+  },
+  {
+    "word": "use",
+    "syn": [
+      "employ",
+      "utilize",
+      "apply",
+      "operate"
+    ],
+    "ant": [
+      "waste",
+      "ignore"
+    ]
+  },
+  {
+    "word": "save",
+    "syn": [
+      "rescue",
+      "protect",
+      "keep",
+      "preserve"
+    ],
+    "ant": [
+      "waste",
+      "spend",
+      "lose"
+    ]
+  },
+  {
+    "word": "spend",
+    "syn": [
+      "pay",
+      "use",
+      "exhaust",
+      "expend"
+    ],
+    "ant": [
+      "save",
+      "earn"
+    ]
+  },
+  {
+    "word": "earn",
+    "syn": [
+      "gain",
+      "make",
+      "win",
+      "deserve"
+    ],
+    "ant": [
+      "lose",
+      "spend",
+      "waste"
+    ]
+  },
+  {
+    "word": "pay",
+    "syn": [
+      "spend",
+      "settle",
+      "compensate",
+      "reimburse"
+    ],
+    "ant": [
+      "receive",
+      "earn"
+    ]
+  },
+  {
+    "word": "lend",
+    "syn": [
+      "loan",
+      "advance",
+      "give",
+      "provide"
+    ],
+    "ant": [
+      "borrow",
+      "take"
+    ]
+  },
+  {
+    "word": "borrow",
+    "syn": [
+      "take",
+      "loan",
+      "use"
+    ],
+    "ant": [
+      "lend",
+      "return"
+    ]
+  },
+  {
+    "word": "return",
+    "syn": [
+      "restore",
+      "repay",
+      "revert"
+    ],
+    "ant": [
+      "keep",
+      "take"
+    ]
+  },
+  {
+    "word": "bring",
+    "syn": [
+      "carry",
+      "fetch",
+      "deliver",
+      "take"
+    ],
+    "ant": [
+      "take",
+      "remove"
+    ]
+  },
+  {
+    "word": "carry",
+    "syn": [
+      "bear",
+      "haul",
+      "transport",
+      "hold"
+    ],
+    "ant": [
+      "drop",
+      "leave"
+    ]
+  },
+  {
+    "word": "throw",
+    "syn": [
+      "toss",
+      "hurl",
+      "fling",
+      "cast"
+    ],
+    "ant": [
+      "catch",
+      "hold"
+    ]
+  },
+  {
+    "word": "catch",
+    "syn": [
+      "grab",
+      "capture",
+      "seize",
+      "snatch"
+    ],
+    "ant": [
+      "drop",
+      "release",
+      "miss"
+    ]
+  },
+  {
+    "word": "attack",
+    "syn": [
+      "strike",
+      "assault",
+      "charge",
+      "raid"
+    ],
+    "ant": [
+      "defend",
+      "protect"
+    ]
+  },
+  {
+    "word": "defend",
+    "syn": [
+      "protect",
+      "guard",
+      "shield",
+      "secure"
+    ],
+    "ant": [
+      "attack",
+      "harm"
+    ]
+  },
+  {
+    "word": "protect",
+    "syn": [
+      "guard",
+      "shield",
+      "defend",
+      "secure"
+    ],
+    "ant": [
+      "harm",
+      "attack"
+    ]
+  },
+  {
+    "word": "kill",
+    "syn": [
+      "murder",
+      "slay",
+      "destroy",
+      "end"
+    ],
+    "ant": [
+      "save",
+      "heal",
+      "revive"
+    ]
+  },
+  {
+    "word": "die",
+    "syn": [
+      "perish",
+      "expire",
+      "decease"
+    ],
+    "ant": [
+      "live",
+      "survive"
+    ]
+  },
+  {
+    "word": "live",
+    "syn": [
+      "exist",
+      "survive",
+      "reside",
+      "dwell"
+    ],
+    "ant": [
+      "die"
+    ]
+  },
+  {
+    "word": "survive",
+    "syn": [
+      "live",
+      "endure",
+      "outlast",
+      "persist"
+    ],
+    "ant": [
+      "die",
+      "perish"
+    ]
+  },
+  {
+    "word": "seem",
+    "syn": [
+      "appear",
+      "look",
+      "sound"
+    ],
+    "ant": []
+  },
+  {
+    "word": "happen",
+    "syn": [
+      "occur",
+      "arise",
+      "chance"
+    ],
+    "ant": []
+  },
+  {
+    "word": "friend",
+    "syn": [
+      "companion",
+      "buddy",
+      "pal",
+      "ally",
+      "mate"
+    ],
+    "ant": [
+      "enemy",
+      "foe",
+      "rival"
+    ]
+  },
+  {
+    "word": "enemy",
+    "syn": [
+      "foe",
+      "rival",
+      "opponent",
+      "adversary"
+    ],
+    "ant": [
+      "friend",
+      "ally",
+      "companion"
+    ]
+  },
+  {
+    "word": "ally",
+    "syn": [
+      "friend",
+      "partner",
+      "supporter",
+      "associate"
+    ],
+    "ant": [
+      "enemy",
+      "rival",
+      "opponent"
+    ]
+  },
+  {
+    "word": "joy",
+    "syn": [
+      "happiness",
+      "delight",
+      "gladness",
+      "bliss"
+    ],
+    "ant": [
+      "sadness",
+      "sorrow",
+      "misery"
+    ]
+  },
+  {
+    "word": "sadness",
+    "syn": [
+      "sorrow",
+      "grief",
+      "unhappiness",
+      "misery"
+    ],
+    "ant": [
+      "joy",
+      "happiness",
+      "gladness"
+    ]
+  },
+  {
+    "word": "happiness",
+    "syn": [
+      "joy",
+      "delight",
+      "bliss",
+      "cheer"
+    ],
+    "ant": [
+      "sadness",
+      "sorrow",
+      "misery"
+    ]
+  },
+  {
+    "word": "fear",
+    "syn": [
+      "fright",
+      "dread",
+      "terror",
+      "worry"
+    ],
+    "ant": [
+      "courage",
+      "bravery",
+      "calm"
+    ]
+  },
+  {
+    "word": "courage",
+    "syn": [
+      "bravery",
+      "valor",
+      "nerve",
+      "boldness"
+    ],
+    "ant": [
+      "fear",
+      "cowardice"
+    ]
+  },
+  {
+    "word": "anger",
+    "syn": [
+      "rage",
+      "fury",
+      "wrath",
+      "annoyance"
+    ],
+    "ant": [
+      "calm",
+      "peace",
+      "joy"
+    ]
+  },
+  {
+    "word": "peace",
+    "syn": [
+      "calm",
+      "quiet",
+      "harmony",
+      "truce"
+    ],
+    "ant": [
+      "war",
+      "conflict",
+      "noise"
+    ]
+  },
+  {
+    "word": "war",
+    "syn": [
+      "conflict",
+      "battle",
+      "fighting",
+      "combat"
+    ],
+    "ant": [
+      "peace",
+      "harmony",
+      "truce"
+    ]
+  },
+  {
+    "word": "truth",
+    "syn": [
+      "fact",
+      "reality",
+      "honesty",
+      "accuracy"
+    ],
+    "ant": [
+      "lie",
+      "falsehood",
+      "fiction"
+    ]
+  },
+  {
+    "word": "lie",
+    "syn": [
+      "falsehood",
+      "fib",
+      "untruth",
+      "deception"
+    ],
+    "ant": [
+      "truth",
+      "fact",
+      "honesty"
+    ]
+  },
+  {
+    "word": "fact",
+    "syn": [
+      "truth",
+      "reality",
+      "certainty",
+      "detail"
+    ],
+    "ant": [
+      "lie",
+      "fiction",
+      "falsehood"
+    ]
+  },
+  {
+    "word": "idea",
+    "syn": [
+      "thought",
+      "concept",
+      "notion",
+      "plan",
+      "suggestion"
+    ],
+    "ant": []
+  },
+  {
+    "word": "thought",
+    "syn": [
+      "idea",
+      "notion",
+      "reflection",
+      "view"
+    ],
+    "ant": []
+  },
+  {
+    "word": "mind",
+    "syn": [
+      "brain",
+      "intellect",
+      "reason",
+      "psyche"
+    ],
+    "ant": [
+      "body"
+    ]
+  },
+  {
+    "word": "body",
+    "syn": [
+      "frame",
+      "figure",
+      "trunk",
+      "form"
+    ],
+    "ant": [
+      "mind",
+      "soul"
+    ]
+  },
+  {
+    "word": "head",
+    "syn": [
+      "skull",
+      "mind",
+      "leader",
+      "top"
+    ],
+    "ant": [
+      "foot",
+      "bottom"
+    ]
+  },
+  {
+    "word": "heart",
+    "syn": [
+      "core",
+      "center",
+      "soul",
+      "love",
+      "courage"
+    ],
+    "ant": []
+  },
+  {
+    "word": "night",
+    "syn": [
+      "evening",
+      "nightfall",
+      "dusk",
+      "darkness"
+    ],
+    "ant": [
+      "day",
+      "morning",
+      "daylight"
+    ]
+  },
+  {
+    "word": "morning",
+    "syn": [
+      "dawn",
+      "sunrise",
+      "daybreak"
+    ],
+    "ant": [
+      "evening",
+      "night"
+    ]
+  },
+  {
+    "word": "evening",
+    "syn": [
+      "dusk",
+      "twilight",
+      "nightfall"
+    ],
+    "ant": [
+      "morning",
+      "dawn"
+    ]
+  },
+  {
+    "word": "sun",
+    "syn": [
+      "sunlight",
+      "sunshine",
+      "daylight",
+      "star"
+    ],
+    "ant": [
+      "moon"
+    ]
+  },
+  {
+    "word": "sea",
+    "syn": [
+      "ocean",
+      "waters",
+      "deep"
+    ],
+    "ant": [
+      "land"
+    ]
+  },
+  {
+    "word": "ocean",
+    "syn": [
+      "sea",
+      "deep",
+      "waters"
+    ],
+    "ant": [
+      "land"
+    ]
+  },
+  {
+    "word": "mountain",
+    "syn": [
+      "peak",
+      "mount",
+      "hill",
+      "summit"
+    ],
+    "ant": [
+      "valley"
+    ]
+  },
+  {
+    "word": "valley",
+    "syn": [
+      "hollow",
+      "glen",
+      "dale",
+      "basin"
+    ],
+    "ant": [
+      "mountain",
+      "peak",
+      "hill"
+    ]
+  },
+  {
+    "word": "city",
+    "syn": [
+      "town",
+      "metropolis",
+      "municipality"
+    ],
+    "ant": [
+      "village",
+      "country"
+    ]
+  },
+  {
+    "word": "village",
+    "syn": [
+      "hamlet",
+      "community",
+      "town",
+      "settlement"
+    ],
+    "ant": [
+      "city"
+    ]
+  },
+  {
+    "word": "country",
+    "syn": [
+      "nation",
+      "state",
+      "land",
+      "countryside"
+    ],
+    "ant": [
+      "city"
+    ]
+  },
+  {
+    "word": "fire",
+    "syn": [
+      "flame",
+      "blaze",
+      "inferno",
+      "heat"
+    ],
+    "ant": [
+      "ice",
+      "water"
+    ]
+  },
+  {
+    "word": "ice",
+    "syn": [
+      "frost",
+      "glacier",
+      "freeze",
+      "hail"
+    ],
+    "ant": [
+      "fire",
+      "heat"
+    ]
+  },
+  {
+    "word": "rain",
+    "syn": [
+      "drizzle",
+      "shower",
+      "downpour",
+      "rainfall"
+    ],
+    "ant": [
+      "drought",
+      "sunshine"
+    ]
+  },
+  {
+    "word": "wind",
+    "syn": [
+      "breeze",
+      "gust",
+      "draft",
+      "air"
+    ],
+    "ant": [
+      "calm"
+    ]
+  },
+  {
+    "word": "storm",
+    "syn": [
+      "tempest",
+      "gale",
+      "squall",
+      "disturbance"
+    ],
+    "ant": [
+      "calm",
+      "peace"
+    ]
+  },
+  {
+    "word": "sunshine",
+    "syn": [
+      "sunlight",
+      "sun",
+      "daylight",
+      "warmth"
+    ],
+    "ant": [
+      "darkness",
+      "shade"
+    ]
+  },
+  {
+    "word": "shadow",
+    "syn": [
+      "shade",
+      "darkness",
+      "silhouette"
+    ],
+    "ant": [
+      "light",
+      "sunshine"
+    ]
+  },
+  {
+    "word": "darkness",
+    "syn": [
+      "dark",
+      "night",
+      "gloom",
+      "shadow"
+    ],
+    "ant": [
+      "light",
+      "brightness",
+      "daylight"
+    ]
+  },
+  {
+    "word": "sound",
+    "syn": [
+      "noise",
+      "tone",
+      "echo",
+      "voice"
+    ],
+    "ant": [
+      "silence",
+      "quiet"
+    ]
+  },
+  {
+    "word": "noise",
+    "syn": [
+      "sound",
+      "racket",
+      "din",
+      "clamor"
+    ],
+    "ant": [
+      "silence",
+      "quiet",
+      "calm"
+    ]
+  },
+  {
+    "word": "silence",
+    "syn": [
+      "quiet",
+      "stillness",
+      "hush",
+      "calm"
+    ],
+    "ant": [
+      "noise",
+      "sound",
+      "uproar"
+    ]
+  },
+  {
+    "word": "music",
+    "syn": [
+      "melody",
+      "tune",
+      "song",
+      "harmony"
+    ],
+    "ant": [
+      "noise",
+      "silence"
+    ]
+  },
+  {
+    "word": "song",
+    "syn": [
+      "tune",
+      "melody",
+      "track",
+      "ballad"
+    ],
+    "ant": []
+  },
+  {
+    "word": "food",
+    "syn": [
+      "meal",
+      "nourishment",
+      "fare",
+      "diet"
+    ],
+    "ant": []
+  },
+  {
+    "word": "meal",
+    "syn": [
+      "food",
+      "dish",
+      "dinner"
+    ],
+    "ant": []
+  },
+  {
+    "word": "money",
+    "syn": [
+      "cash",
+      "funds",
+      "currency",
+      "wealth"
+    ],
+    "ant": []
+  },
+  {
+    "word": "wealth",
+    "syn": [
+      "riches",
+      "fortune",
+      "money",
+      "affluence"
+    ],
+    "ant": [
+      "poverty",
+      "debt"
+    ]
+  },
+  {
+    "word": "poverty",
+    "syn": [
+      "want",
+      "need",
+      "hardship",
+      "destitution"
+    ],
+    "ant": [
+      "wealth",
+      "riches",
+      "plenty"
+    ]
+  },
+  {
+    "word": "power",
+    "syn": [
+      "strength",
+      "force",
+      "might",
+      "authority"
+    ],
+    "ant": [
+      "weakness",
+      "powerlessness"
+    ]
+  },
+  {
+    "word": "strength",
+    "syn": [
+      "power",
+      "force",
+      "might",
+      "muscle"
+    ],
+    "ant": [
+      "weakness",
+      "frailty"
+    ]
+  },
+  {
+    "word": "weakness",
+    "syn": [
+      "frailty",
+      "fault",
+      "flaw"
+    ],
+    "ant": [
+      "strength",
+      "power"
+    ]
+  },
+  {
+    "word": "health",
+    "syn": [
+      "fitness",
+      "wellness",
+      "strength",
+      "vitality"
+    ],
+    "ant": [
+      "illness",
+      "sickness",
+      "disease"
+    ]
+  },
+  {
+    "word": "illness",
+    "syn": [
+      "sickness",
+      "disease",
+      "ailment",
+      "disorder"
+    ],
+    "ant": [
+      "health",
+      "wellness"
+    ]
+  },
+  {
+    "word": "life",
+    "syn": [
+      "existence",
+      "living",
+      "being",
+      "lifetime"
+    ],
+    "ant": [
+      "death",
+      "dying"
+    ]
+  },
+  {
+    "word": "death",
+    "syn": [
+      "dying",
+      "demise",
+      "end",
+      "passing"
+    ],
+    "ant": [
+      "life",
+      "birth"
+    ]
+  },
+  {
+    "word": "birth",
+    "syn": [
+      "arrival",
+      "beginning",
+      "delivery",
+      "origin"
+    ],
+    "ant": [
+      "death"
+    ]
+  },
+  {
+    "word": "beginning",
+    "syn": [
+      "start",
+      "origin",
+      "opening",
+      "dawn"
+    ],
+    "ant": [
+      "end",
+      "finish",
+      "conclusion"
+    ]
+  },
+  {
+    "word": "dream",
+    "syn": [
+      "vision",
+      "fantasy",
+      "ambition",
+      "aspiration"
+    ],
+    "ant": [
+      "reality"
+    ]
+  },
+  {
+    "word": "reality",
+    "syn": [
+      "truth",
+      "fact",
+      "actuality"
+    ],
+    "ant": [
+      "dream",
+      "fantasy",
+      "illusion"
+    ]
+  },
+  {
+    "word": "fantasy",
+    "syn": [
+      "dream",
+      "illusion",
+      "fiction",
+      "imagination"
+    ],
+    "ant": [
+      "reality",
+      "fact",
+      "truth"
+    ]
+  },
+  {
+    "word": "problem",
+    "syn": [
+      "issue",
+      "trouble",
+      "difficulty",
+      "snag"
+    ],
+    "ant": [
+      "solution",
+      "answer"
+    ]
+  },
+  {
+    "word": "solution",
+    "syn": [
+      "answer",
+      "fix",
+      "remedy",
+      "resolution"
+    ],
+    "ant": [
+      "problem",
+      "trouble"
+    ]
+  },
+  {
+    "word": "question",
+    "syn": [
+      "query",
+      "inquiry",
+      "doubt",
+      "issue"
+    ],
+    "ant": [
+      "answer",
+      "reply",
+      "response"
+    ]
+  },
+  {
+    "word": "result",
+    "syn": [
+      "outcome",
+      "effect",
+      "consequence",
+      "product"
+    ],
+    "ant": [
+      "cause"
+    ]
+  },
+  {
+    "word": "cause",
+    "syn": [
+      "reason",
+      "source",
+      "origin",
+      "basis"
+    ],
+    "ant": [
+      "effect",
+      "result"
+    ]
+  },
+  {
+    "word": "effect",
+    "syn": [
+      "result",
+      "outcome",
+      "impact",
+      "consequence"
+    ],
+    "ant": [
+      "cause"
+    ]
+  },
+  {
+    "word": "mistake",
+    "syn": [
+      "error",
+      "fault",
+      "blunder",
+      "slip"
+    ],
+    "ant": [
+      "accuracy",
+      "correctness"
+    ]
+  },
+  {
+    "word": "error",
+    "syn": [
+      "mistake",
+      "fault",
+      "blunder",
+      "flaw"
+    ],
+    "ant": [
+      "accuracy",
+      "correctness"
+    ]
+  },
+  {
+    "word": "success",
+    "syn": [
+      "achievement",
+      "victory",
+      "triumph",
+      "win"
+    ],
+    "ant": [
+      "failure",
+      "defeat",
+      "loss"
+    ]
+  },
+  {
+    "word": "failure",
+    "syn": [
+      "defeat",
+      "loss",
+      "fiasco",
+      "collapse"
+    ],
+    "ant": [
+      "success",
+      "victory",
+      "triumph"
+    ]
+  },
+  {
+    "word": "victory",
+    "syn": [
+      "win",
+      "triumph",
+      "success",
+      "conquest"
+    ],
+    "ant": [
+      "defeat",
+      "loss",
+      "failure"
+    ]
+  },
+  {
+    "word": "defeat",
+    "syn": [
+      "loss",
+      "failure",
+      "beating",
+      "rout"
+    ],
+    "ant": [
+      "victory",
+      "win",
+      "triumph"
+    ]
+  },
+  {
+    "word": "gift",
+    "syn": [
+      "present",
+      "donation",
+      "offering",
+      "favor"
+    ],
+    "ant": []
+  },
+  {
+    "word": "prize",
+    "syn": [
+      "award",
+      "reward",
+      "trophy",
+      "medal"
+    ],
+    "ant": []
+  },
+  {
+    "word": "reward",
+    "syn": [
+      "prize",
+      "award",
+      "benefit",
+      "payment"
+    ],
+    "ant": [
+      "punishment",
+      "penalty"
+    ]
+  },
+  {
+    "word": "punishment",
+    "syn": [
+      "penalty",
+      "discipline",
+      "correction",
+      "sentence"
+    ],
+    "ant": [
+      "reward",
+      "prize"
+    ]
+  },
+  {
+    "word": "crime",
+    "syn": [
+      "offense",
+      "wrongdoing",
+      "violation",
+      "felony"
+    ],
+    "ant": []
+  },
+  {
+    "word": "law",
+    "syn": [
+      "rule",
+      "statute",
+      "act",
+      "regulation"
+    ],
+    "ant": []
+  },
+  {
+    "word": "rule",
+    "syn": [
+      "regulation",
+      "law",
+      "guideline",
+      "standard"
+    ],
+    "ant": []
+  },
+  {
+    "word": "job",
+    "syn": [
+      "work",
+      "task",
+      "position",
+      "career",
+      "role"
+    ],
+    "ant": []
+  },
+  {
+    "word": "game",
+    "syn": [
+      "sport",
+      "match",
+      "contest",
+      "competition"
+    ],
+    "ant": []
+  },
+  {
+    "word": "team",
+    "syn": [
+      "group",
+      "squad",
+      "crew",
+      "side"
+    ],
+    "ant": []
+  },
+  {
+    "word": "family",
+    "syn": [
+      "kin",
+      "household",
+      "clan"
+    ],
+    "ant": []
+  },
+  {
+    "word": "child",
+    "syn": [
+      "kid",
+      "youngster",
+      "youth",
+      "minor"
+    ],
+    "ant": [
+      "adult",
+      "parent"
+    ]
+  },
+  {
+    "word": "adult",
+    "syn": [
+      "grownup",
+      "mature",
+      "elder"
+    ],
+    "ant": [
+      "child",
+      "kid",
+      "minor"
+    ]
+  },
+  {
+    "word": "parent",
+    "syn": [
+      "mother",
+      "father",
+      "guardian"
+    ],
+    "ant": [
+      "child"
+    ]
+  },
+  {
+    "word": "teacher",
+    "syn": [
+      "instructor",
+      "educator",
+      "tutor",
+      "mentor"
+    ],
+    "ant": [
+      "student",
+      "pupil"
+    ]
+  },
+  {
+    "word": "student",
+    "syn": [
+      "pupil",
+      "learner",
+      "scholar"
+    ],
+    "ant": [
+      "teacher",
+      "instructor"
+    ]
+  },
+  {
+    "word": "leader",
+    "syn": [
+      "chief",
+      "head",
+      "boss",
+      "commander"
+    ],
+    "ant": [
+      "follower",
+      "subordinate"
+    ]
+  },
+  {
+    "word": "follower",
+    "syn": [
+      "supporter",
+      "disciple",
+      "fan",
+      "admirer"
+    ],
+    "ant": [
+      "leader"
+    ]
+  },
+  {
+    "word": "boss",
+    "syn": [
+      "manager",
+      "chief",
+      "supervisor",
+      "employer"
+    ],
+    "ant": [
+      "worker",
+      "employee"
+    ]
+  },
+  {
+    "word": "worker",
+    "syn": [
+      "employee",
+      "laborer",
+      "staff",
+      "hand"
+    ],
+    "ant": [
+      "boss",
+      "employer",
+      "manager"
+    ]
+  },
+  {
+    "word": "customer",
+    "syn": [
+      "buyer",
+      "client",
+      "shopper",
+      "patron"
+    ],
+    "ant": [
+      "seller",
+      "vendor"
+    ]
+  },
+  {
+    "word": "seller",
+    "syn": [
+      "vendor",
+      "merchant",
+      "dealer",
+      "trader"
+    ],
+    "ant": [
+      "buyer",
+      "customer"
+    ]
+  },
+  {
+    "word": "buyer",
+    "syn": [
+      "customer",
+      "purchaser",
+      "shopper",
+      "client"
+    ],
+    "ant": [
+      "seller",
+      "vendor"
+    ]
+  },
+  {
+    "word": "guest",
+    "syn": [
+      "visitor",
+      "caller",
+      "company"
+    ],
+    "ant": [
+      "host"
+    ]
+  },
+  {
+    "word": "host",
+    "syn": [
+      "presenter",
+      "owner",
+      "master",
+      "entertainer"
+    ],
+    "ant": [
+      "guest",
+      "visitor"
+    ]
+  },
+  {
+    "word": "visitor",
+    "syn": [
+      "guest",
+      "caller",
+      "tourist",
+      "traveler"
+    ],
+    "ant": [
+      "host",
+      "resident"
+    ]
+  },
+  {
+    "word": "stranger",
+    "syn": [
+      "outsider",
+      "foreigner",
+      "newcomer"
+    ],
+    "ant": [
+      "friend",
+      "local"
+    ]
+  },
+  {
+    "word": "owner",
+    "syn": [
+      "proprietor",
+      "possessor",
+      "holder",
+      "landlord"
+    ],
+    "ant": [
+      "tenant",
+      "renter"
+    ]
+  },
+  {
+    "word": "tenant",
+    "syn": [
+      "renter",
+      "occupant",
+      "leaseholder"
+    ],
+    "ant": [
+      "owner",
+      "landlord"
+    ]
+  },
+  {
+    "word": "dawn",
+    "syn": [
+      "sunrise",
+      "daybreak",
+      "morning",
+      "beginning"
+    ],
+    "ant": [
+      "dusk",
+      "sunset",
+      "evening"
+    ]
+  },
+  {
+    "word": "dusk",
+    "syn": [
+      "twilight",
+      "evening",
+      "nightfall",
+      "sundown"
+    ],
+    "ant": [
+      "dawn",
+      "sunrise",
+      "morning"
+    ]
+  },
+  {
+    "word": "always",
+    "syn": [
+      "forever",
+      "constantly",
+      "continually",
+      "invariably"
+    ],
+    "ant": [
+      "never",
+      "rarely",
+      "sometimes"
+    ]
+  },
+  {
+    "word": "never",
+    "syn": [
+      "nevermore"
+    ],
+    "ant": [
+      "always",
+      "ever",
+      "often"
+    ]
+  },
+  {
+    "word": "often",
+    "syn": [
+      "frequently",
+      "regularly",
+      "commonly",
+      "repeatedly"
+    ],
+    "ant": [
+      "seldom",
+      "rarely",
+      "never"
+    ]
+  },
+  {
+    "word": "sometimes",
+    "syn": [
+      "occasionally",
+      "periodically",
+      "sporadically"
+    ],
+    "ant": [
+      "always",
+      "never"
+    ]
+  },
+  {
+    "word": "rarely",
+    "syn": [
+      "seldom",
+      "infrequently",
+      "barely"
+    ],
+    "ant": [
+      "often",
+      "always",
+      "frequently"
+    ]
+  },
+  {
+    "word": "quickly",
+    "syn": [
+      "fast",
+      "rapidly",
+      "swiftly",
+      "speedily"
+    ],
+    "ant": [
+      "slowly",
+      "gradually",
+      "leisurely"
+    ]
+  },
+  {
+    "word": "slowly",
+    "syn": [
+      "gradually",
+      "leisurely",
+      "sluggishly",
+      "steadily"
+    ],
+    "ant": [
+      "quickly",
+      "rapidly",
+      "fast"
+    ]
+  },
+  {
+    "word": "easily",
+    "syn": [
+      "simply",
+      "readily",
+      "effortlessly",
+      "smoothly"
+    ],
+    "ant": [
+      "hard"
+    ]
+  },
+  {
+    "word": "quietly",
+    "syn": [
+      "softly",
+      "silently",
+      "gently",
+      "calmly"
+    ],
+    "ant": [
+      "loudly",
+      "noisily"
+    ]
+  },
+  {
+    "word": "loudly",
+    "syn": [
+      "noisily",
+      "boisterously",
+      "fiercely"
+    ],
+    "ant": [
+      "quietly",
+      "softly",
+      "silently"
+    ]
+  },
+  {
+    "word": "bravely",
+    "syn": [
+      "courageously",
+      "boldly",
+      "fearlessly",
+      "valiantly"
+    ],
+    "ant": [
+      "fearfully",
+      "timidly"
+    ]
+  },
+  {
+    "word": "happily",
+    "syn": [
+      "gladly",
+      "joyfully",
+      "cheerfully",
+      "merrily"
+    ],
+    "ant": [
+      "sadly",
+      "unhappily",
+      "miserably"
+    ]
+  },
+  {
+    "word": "sadly",
+    "syn": [
+      "unhappily",
+      "sorrowfully",
+      "gloomily"
+    ],
+    "ant": [
+      "happily",
+      "joyfully",
+      "gladly"
+    ]
+  },
+  {
+    "word": "well",
+    "syn": [
+      "nicely",
+      "properly",
+      "skillfully",
+      "thoroughly"
+    ],
+    "ant": [
+      "badly",
+      "poorly"
+    ]
+  },
+  {
+    "word": "badly",
+    "syn": [
+      "poorly",
+      "terribly",
+      "awfully",
+      "wrongly"
+    ],
+    "ant": [
+      "well",
+      "nicely",
+      "properly"
+    ]
+  },
+  {
+    "word": "here",
+    "syn": [
+      "nearby",
+      "present",
+      "close",
+      "near"
+    ],
+    "ant": [
+      "there",
+      "away",
+      "elsewhere"
+    ]
+  },
+  {
+    "word": "near",
+    "syn": [
+      "close",
+      "nearby",
+      "beside",
+      "around"
+    ],
+    "ant": [
+      "far",
+      "distant",
+      "away"
+    ]
+  },
+  {
+    "word": "far",
+    "syn": [
+      "distant",
+      "remotely",
+      "afar"
+    ],
+    "ant": [
+      "near",
+      "close",
+      "nearby"
+    ]
+  },
+  {
+    "word": "together",
+    "syn": [
+      "jointly",
+      "collectively",
+      "mutually",
+      "closely"
+    ],
+    "ant": [
+      "apart",
+      "separately",
+      "individually"
+    ]
+  },
+  {
+    "word": "apart",
+    "syn": [
+      "separately",
+      "aside",
+      "alone",
+      "individually"
+    ],
+    "ant": [
+      "together",
+      "jointly"
+    ]
+  },
+  {
+    "word": "inside",
+    "syn": [
+      "within",
+      "indoors",
+      "inward"
+    ],
+    "ant": [
+      "outside",
+      "outdoors"
+    ]
+  },
+  {
+    "word": "outside",
+    "syn": [
+      "outdoors",
+      "outward",
+      "externally"
+    ],
+    "ant": [
+      "inside",
+      "indoors",
+      "within"
+    ]
+  },
+  {
+    "word": "above",
+    "syn": [
+      "over",
+      "overhead",
+      "upstairs",
+      "higher"
+    ],
+    "ant": [
+      "below",
+      "under",
+      "beneath"
+    ]
+  },
+  {
+    "word": "below",
+    "syn": [
+      "under",
+      "beneath",
+      "underneath",
+      "downstairs"
+    ],
+    "ant": [
+      "above",
+      "over"
+    ]
+  },
+  {
+    "word": "over",
+    "syn": [
+      "above",
+      "across",
+      "beyond"
+    ],
+    "ant": [
+      "under",
+      "below"
+    ]
+  },
+  {
+    "word": "under",
+    "syn": [
+      "below",
+      "beneath",
+      "underneath"
+    ],
+    "ant": [
+      "over",
+      "above"
+    ]
+  },
+  {
+    "word": "before",
+    "syn": [
+      "earlier",
+      "previously",
+      "ahead",
+      "formerly"
+    ],
+    "ant": [
+      "after",
+      "later",
+      "behind"
+    ]
+  },
+  {
+    "word": "after",
+    "syn": [
+      "later",
+      "afterward",
+      "behind",
+      "following"
+    ],
+    "ant": [
+      "before",
+      "earlier",
+      "ahead"
+    ]
+  },
+  {
+    "word": "now",
+    "syn": [
+      "today",
+      "currently",
+      "presently",
+      "immediately"
+    ],
+    "ant": [
+      "then",
+      "later",
+      "formerly"
+    ]
+  },
+  {
+    "word": "then",
+    "syn": [
+      "later",
+      "afterward",
+      "next",
+      "subsequently"
+    ],
+    "ant": [
+      "now",
+      "formerly"
+    ]
+  },
+  {
+    "word": "today",
+    "syn": [
+      "now",
+      "currently",
+      "nowadays"
+    ],
+    "ant": [
+      "yesterday",
+      "tomorrow"
+    ]
+  },
+  {
+    "word": "soon",
+    "syn": [
+      "shortly",
+      "presently",
+      "promptly"
+    ],
+    "ant": [
+      "later"
+    ]
+  },
+  {
+    "word": "later",
+    "syn": [
+      "afterward",
+      "subsequently",
+      "eventually",
+      "next"
+    ],
+    "ant": [
+      "earlier",
+      "before",
+      "now"
+    ]
+  },
+  {
+    "word": "already",
+    "syn": [
+      "before",
+      "previously",
+      "earlier",
+      "beforehand"
+    ],
+    "ant": [
+      "yet",
+      "later"
+    ]
+  },
+  {
+    "word": "almost",
+    "syn": [
+      "nearly",
+      "about",
+      "roughly",
+      "practically"
+    ],
+    "ant": [
+      "exactly",
+      "fully",
+      "completely"
+    ]
+  },
+  {
+    "word": "nearly",
+    "syn": [
+      "almost",
+      "about",
+      "roughly",
+      "virtually"
+    ],
+    "ant": [
+      "exactly",
+      "fully",
+      "completely"
+    ]
+  },
+  {
+    "word": "exactly",
+    "syn": [
+      "precisely",
+      "accurately",
+      "just",
+      "strictly"
+    ],
+    "ant": [
+      "roughly",
+      "approximately",
+      "almost"
+    ]
+  },
+  {
+    "word": "maybe",
+    "syn": [
+      "perhaps",
+      "possibly",
+      "conceivably"
+    ],
+    "ant": [
+      "definitely",
+      "certainly",
+      "surely"
+    ]
+  },
+  {
+    "word": "perhaps",
+    "syn": [
+      "maybe",
+      "possibly",
+      "conceivably"
+    ],
+    "ant": [
+      "certainly",
+      "definitely",
+      "surely"
+    ]
+  },
+  {
+    "word": "definitely",
+    "syn": [
+      "certainly",
+      "surely",
+      "absolutely",
+      "clearly"
+    ],
+    "ant": [
+      "maybe",
+      "perhaps",
+      "possibly"
+    ]
+  },
+  {
+    "word": "certainly",
+    "syn": [
+      "surely",
+      "definitely",
+      "absolutely",
+      "clearly"
+    ],
+    "ant": [
+      "maybe",
+      "perhaps",
+      "possibly"
+    ]
+  },
+  {
+    "word": "yes",
+    "syn": [
+      "yeah",
+      "certainly",
+      "surely",
+      "indeed"
+    ],
+    "ant": [
+      "no",
+      "never",
+      "nay"
+    ]
+  },
+  {
+    "word": "no",
+    "syn": [
+      "nope",
+      "nay",
+      "negative"
+    ],
+    "ant": [
+      "yes",
+      "yeah",
+      "certainly"
+    ]
+  }
+]

@@ -15,11 +15,13 @@ const crypto = require('crypto');
 const wordnet = require('wordnet-db');
 const cmu = require('cmu-pronouncing-dictionary').dictionary;
 const { IRREGULAR } = require('../src/lib/lexicon');
+const { loadCuratedRelations, filterEntryRelations } = require('./lib/relations');
 
 const ROOT = path.resolve(__dirname, '..');
 const DICT_DIR = wordnet.path;
 const OUT_FILE = path.join(ROOT, 'data', 'lexicon.json');
 const EXTRAS_FILE = path.join(ROOT, 'data', 'extras.json');
+const RELATIONS_FILE = path.join(ROOT, 'data', 'relations.json');
 const VENDOR_FILE = path.join(ROOT, 'scripts', 'vendor', 'dictionary-extras.jsonl.gz');
 // SHA-256 of the pinned open dictionary extract (see scripts/vendor/README).
 const VENDOR_SHA256 = '688939ede847d453bdfa3579f77f359923723b6b76f18af4bb6ddafbe7759554';
@@ -713,11 +715,15 @@ if (fs.existsSync(EXTRAS_FILE)) {
       entry.firstPos.add(item.pos);
     }
     if (!entry.groups.has(item.pos)) entry.groups.set(item.pos, []);
+    const extraSyn = Array.isArray(item.syn) ? item.syn.filter(Boolean) : [];
+    const extraAnt = Array.isArray(item.ant) ? item.ant.filter(Boolean) : [];
+    addLimited(entry.rel.syn, extraSyn, 30);
+    addLimited(entry.rel.ant, extraAnt, 14);
     const extraSense = {
       def: item.def,
       ex: Array.isArray(item.ex) ? item.ex.filter(Boolean) : [],
-      syn: Array.isArray(item.syn) ? item.syn.filter(Boolean) : [],
-      ant: [],
+      syn: extraSyn,
+      ant: extraAnt,
       _offset: '',
       _extra: true,
     };
@@ -745,7 +751,7 @@ const VENDOR_POS = new Set([
 ]);
 // Reference-only rows ("pl. of Child.", "imp. of Run.", "a. & n. from
 // Preside.") point at another headword and add no meaning of their own.
-const VENDOR_REFERENCE_DEF = /^(?:see\s|see also\s|alt\.\s+of\s|same as\s|variant of\s|cf\.\s|pl\.?\s+of\s|sing\.\s|imp\.|p\.\s*p\.|p\.\s*pr\.|pret\.|pres\.|part\.|pass\.|vb\.|obs\.|a\.\s*(?:&|and)|n\.\s+sing\.|of\s+[A-Z][\w'-]*\.?$|from\s+[A-Z][\w-]*\.?$)/i;
+const VENDOR_REFERENCE_DEF = /^(?:see\s|see also\s|alt\.\s+of\s|same as\s|variant of\s|cf\.\s|(?:pl|sing|pret|pres|imp|part|pass|vb|obs)\.\s|p\.\s*p\.|p\.\s*pr\.|a\.\s*(?:&|and)|n\.\s+sing\.|of\s+[A-Z][\w'-]*\.?$|from\s+[A-Z][\w-]*\.?$)/i;
 
 function cleanVendorDefinition(raw) {
   let text = String(raw ?? '')
@@ -866,6 +872,9 @@ if (fs.existsSync(VENDOR_FILE)) {
   }
 }
 
+// Curated thesaurus relations for common headwords (data/relations.json).
+const { curated: curatedRelations, applied: relationsApplied } = loadCuratedRelations(RELATIONS_FILE, entries, normalize);
+
 // ---------------------------------------------------------------------------
 // Finalize entries: order groups, attach pronunciations, sanitize relations
 // ---------------------------------------------------------------------------
@@ -921,12 +930,15 @@ for (const [key, entry] of entries) {
   if (!groups.length) continue;
 
   const rel = {};
+  const curated = curatedRelations.get(key) || {};
   for (const relKey of ['syn', 'ant', 'broader', 'narrower', 'similar', 'related']) {
     const set = entry.rel[relKey];
-    const values = dedupe([...set], key);
+    // Curated thesaurus links lead so the best everyday words show first.
+    const lead = Array.isArray(curated[relKey]) ? curated[relKey] : [];
+    const values = dedupe([...lead, ...set], key);
     // Narrower/broader targets were added as single words; keep the full set
     // but bound it so the UI stays tidy.
-    const cap = relKey === 'syn' ? 20 : relKey === 'narrower' ? 14 : relKey === 'ant' ? 10 : 10;
+    const cap = relKey === 'syn' ? 24 : relKey === 'ant' ? 12 : relKey === 'narrower' ? 14 : 10;
     if (values.length) rel[relKey] = values.slice(0, cap);
   }
 
@@ -951,6 +963,10 @@ for (const [key, entry] of entries) {
   finalEntries[key] = out;
   allWords.push(key);
 }
+
+// Keep every relation and tag chip clickable: drop targets that are not real
+// entries in the finished bundle. This runs after extras and vendor words.
+filterEntryRelations(finalEntries, allWords, normalize);
 
 allWords.sort();
 // Curated everyday words (the, and, hello, until...) have no WordNet sense
@@ -1040,6 +1056,7 @@ const meta = {
   featured: featuredUnique.slice(0, 12),
   extrasAdded,
   extrasSkipped,
+  relationsApplied,
   vendorAdded,
   vendorSkipped,
   vendorSenses,
@@ -1050,6 +1067,7 @@ const meta = {
     "Webster's Revised Unabridged Dictionary (1913, public domain)",
     'Open English WordNet 2025+ (CC BY 4.0)',
     'Lexicon curated additions',
+    'Lexicon curated thesaurus',
   ],
 };
 
@@ -1063,6 +1081,7 @@ console.log('  entries:     ', meta.wordCount.toLocaleString('en-US'));
 console.log('  senses:      ', meta.senseCount.toLocaleString('en-US'));
 console.log('  synsets:     ', meta.synsetCount.toLocaleString('en-US'));
 console.log('  extras added:', extrasAdded, '(skipped', extrasSkipped + ')');
+console.log('  thesaurus:   ', relationsApplied, 'entries with curated synonyms/antonyms');
 console.log('  open adds:   ', vendorAdded, 'words /', vendorSenses, 'senses (skipped', vendorSkipped + ')');
 console.log('  ranked words:', frequency.filter((n) => n > 0).length.toLocaleString('en-US'));
 console.log('  discover pool:', discoverPool.length, discoverPool.slice(0, 8).join(', '));
@@ -1074,11 +1093,15 @@ if (meta.wordCount < 200000) {
   console.error('ERROR: expected at least 200,000 entries.');
   process.exit(1);
 }
-for (const must of ['dictionary', 'serendipity', 'run', 'good', 'hello', 'the', 'i', 'petrichor', 'crowdfunding', 'affluenza']) {
+for (const must of ['dictionary', 'serendipity', 'run', 'good', 'hello', 'the', 'i', 'petrichor', 'crowdfunding', 'affluenza', 'ghostlighting', 'soft launch']) {
   if (!finalEntries[must]) {
     console.error(`ERROR: required entry missing: ${must}`);
     process.exit(1);
   }
+}
+if (relationsApplied < 300) {
+  console.error(`ERROR: expected at least 300 curated thesaurus entries, got ${relationsApplied}.`);
+  process.exit(1);
 }
 
 function dedupe(items, selfKey) {

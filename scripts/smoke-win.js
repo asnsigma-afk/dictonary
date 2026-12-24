@@ -9,10 +9,10 @@
 const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const { openCdpPage } = require('./lib/cdp');
 
 const exePath = path.resolve(process.argv[2] || path.join('release', 'Lexicon', 'Lexicon.exe'));
 const port = Number(process.env.LEXICON_SMOKE_PORT) || 9333;
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 if (process.platform !== 'win32' && !process.env.LEXICON_SMOKE_ALLOW_ANY) {
   console.error('This smoke test is for Windows. Set LEXICON_SMOKE_ALLOW_ANY=1 to try it elsewhere.');
@@ -21,68 +21,6 @@ if (process.platform !== 'win32' && !process.env.LEXICON_SMOKE_ALLOW_ANY) {
 if (!fs.existsSync(exePath)) {
   console.error(`Missing executable: ${exePath}`);
   process.exit(2);
-}
-
-function connect(url) {
-  return new Promise((resolve, reject) => {
-    const socket = new WebSocket(url);
-    let nextId = 0;
-    const pending = new Map();
-    const listeners = new Map();
-    const timer = setTimeout(() => reject(new Error('DevTools connection timed out')), 10000);
-
-    socket.addEventListener('open', () => {
-      clearTimeout(timer);
-      resolve({
-        send(method, params = {}) {
-          const id = ++nextId;
-          return new Promise((res, rej) => {
-            pending.set(id, { res, rej });
-            socket.send(JSON.stringify({ id, method, params }));
-          });
-        },
-        on(method, handler) {
-          if (!listeners.has(method)) listeners.set(method, []);
-          listeners.get(method).push(handler);
-        },
-        close() {
-          try { socket.close(); } catch { /* ignore */ }
-        },
-      });
-    });
-    socket.addEventListener('error', () => {
-      clearTimeout(timer);
-      reject(new Error('Could not connect to the DevTools socket'));
-    });
-    socket.addEventListener('message', (event) => {
-      let message;
-      try { message = JSON.parse(event.data); } catch { return; }
-      if (message.id && pending.has(message.id)) {
-        const { res, rej } = pending.get(message.id);
-        pending.delete(message.id);
-        if (message.error) rej(new Error(message.error.message || 'DevTools error'));
-        else res(message.result);
-      } else if (message.method && listeners.has(message.method)) {
-        for (const handler of listeners.get(message.method)) handler(message.params);
-      }
-    });
-  });
-}
-
-async function findPageTarget() {
-  const deadline = Date.now() + 45000;
-  while (Date.now() < deadline) {
-    try {
-      const response = await fetch(`http://127.0.0.1:${port}/json`);
-      if (response.ok) {
-        const targets = await response.json();
-        const page = targets.find((item) => item.type === 'page' && /index\.html/i.test(item.url));
-        if (page && page.webSocketDebuggerUrl) return page;
-      }
-    } catch { /* app is still starting */ }
-    await sleep(400);
-  }
-  throw new Error('The Lexicon window did not open a DevTools page in time.');
 }
 
 async function main() {
@@ -95,10 +33,9 @@ async function main() {
   let cdp = null;
   const pageErrors = [];
   try {
-    const target = await findPageTarget();
-    cdp = await connect(target.webSocketDebuggerUrl);
-    await cdp.send('Runtime.enable');
-    await cdp.send('Page.enable');
+    const page = await openCdpPage(port, { timeoutMs: 45000 });
+    cdp = page.cdp;
+    const { evaluate, waitForApp, reload } = page;
     cdp.on('Runtime.exceptionThrown', (params) => {
       pageErrors.push(params.exceptionDetails && params.exceptionDetails.text ? params.exceptionDetails.text : 'exception');
     });
@@ -107,43 +44,6 @@ async function main() {
       const text = (params.args || []).map((arg) => arg.value || arg.description || '').join(' ');
       if (text && !/Failed to load resource|net::ERR/.test(text)) pageErrors.push(`console: ${text}`);
     });
-
-    async function evaluate(expression) {
-      const result = await cdp.send('Runtime.evaluate', {
-        expression,
-        awaitPromise: true,
-        returnByValue: true,
-      });
-      if (result.exceptionDetails) {
-        const detail = result.exceptionDetails.exception && result.exceptionDetails.exception.description
-          ? result.exceptionDetails.exception.description
-          : result.exceptionDetails.text;
-        throw new Error(`Evaluation failed: ${detail}`);
-      }
-      return result.result.value;
-    }
-
-    async function waitForApp() {
-      const deadline = Date.now() + 30000;
-      let lastError = null;
-      while (Date.now() < deadline) {
-        try {
-          const ready = await evaluate(`(async () => {
-            const deadline = Date.now() + 2000;
-            while (Date.now() < deadline) {
-              if (document.querySelector('.hero-word')) return true;
-              await new Promise((resolve) => setTimeout(resolve, 100));
-            }
-            return false;
-          })()`);
-          if (ready) return;
-        } catch (error) {
-          lastError = error;
-        }
-        await sleep(300);
-      }
-      throw lastError || new Error('The app did not render its home view.');
-    }
 
     await waitForApp();
 
@@ -230,6 +130,36 @@ async function main() {
       };
     })()`);
 
+    const relations = await evaluate(`(async () => {
+      const waitFor = async (fn, ms = 10000) => {
+        const started = Date.now();
+        while (Date.now() - started < ms) {
+          const value = fn();
+          if (value) return value;
+          await new Promise((resolve) => setTimeout(resolve, 80));
+        }
+        throw new Error('Timed out while opening happy');
+      };
+      const input = document.querySelector('#search-input');
+      input.focus();
+      input.value = 'happy';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      document.querySelector('#search-form').requestSubmit();
+      await waitFor(() => {
+        const node = document.querySelector('.entry-word');
+        return node && node.textContent.trim() === 'happy';
+      });
+      const panel = document.querySelector('.word-relations');
+      const group = document.querySelector('.pos-group');
+      return {
+        panel: Boolean(panel),
+        title: panel ? panel.querySelector('.relations-title').textContent.trim() : '',
+        syn: [...document.querySelectorAll('.word-relations .rel-chip--syn')].map((node) => node.textContent.trim()),
+        ant: [...document.querySelectorAll('.word-relations .rel-chip--ant')].map((node) => node.textContent.trim()),
+        beforeGroups: Boolean(panel && group && (panel.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      };
+    })()`);
+
     const theme = await evaluate(`(async () => {
       const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       const btn = document.querySelector('#theme-toggle');
@@ -258,9 +188,7 @@ async function main() {
       };
     })()`);
 
-    await cdp.send('Page.reload', { ignoreCache: true });
-    await sleep(500);
-    await waitForApp();
+    await reload();
 
     const persisted = await evaluate(`(async () => {
       const waitFor = async (fn, ms = 8000) => {
@@ -294,8 +222,9 @@ async function main() {
     const checks = [
       ['window opens and title is set', /Lexicon/.test(home.title)],
       ['hero word renders', home.hero.length > 0],
-      ['word count is complete', home.count === '202,009 words'],
+      ['word count is complete', home.count === '202,386 words'],
       ['theme toggle is present', (home.theme === 'light' || home.theme === 'dark') && home.hasThemeToggle === true],
+      ['synonyms and antonyms panel leads with curated words', relations.panel === true && relations.title === 'Synonyms & antonyms' && relations.beforeGroups === true && relations.syn.includes('glad') && relations.ant.includes('sad')],
       ['IPC bridge is exposed', home.bridge === 'function'],
       ['shared API exposes 7 methods', home.apiMethods.length === 7],
       ['prefix typo suggestion returns perfume first', search.suggestion === 'perfume'],
@@ -320,7 +249,7 @@ async function main() {
       console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}`);
       if (!pass) failed += 1;
     }
-    console.log(JSON.stringify({ home, search, missing, theme, persisted, pageErrors }, null, 2));
+    console.log(JSON.stringify({ home, search, missing, relations, theme, persisted, pageErrors }, null, 2));
     console.log(failed === 0 ? 'Windows smoke test passed.' : `Windows smoke test failed: ${failed} problem(s).`);
     process.exitCode = failed === 0 ? 0 : 1;
   } finally {

@@ -21634,5 +21634,4800 @@
     "ex": [
       "Space tourism is still limited to a few wealthy travelers."
     ]
+  },
+  {
+    "word": "ghostlighting",
+    "pos": "noun",
+    "lead": true,
+    "def": "The practice of disappearing on someone and then returning as if nothing happened, often to keep them confused and interested.",
+    "ex": [
+      "After two weeks of silence, his sudden friendly message felt like classic ghostlighting."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "soft launch",
+    "pos": "noun",
+    "lead": true,
+    "def": "A quiet first share of a new relationship, project, or product with a small hint instead of a big announcement.",
+    "ex": [
+      "Their soft launch was just a photo of two coffee cups and a shared playlist."
+    ],
+    "syn": [
+      "preview"
+    ],
+    "ant": [
+      "hard launch"
+    ]
+  },
+  {
+    "word": "hard launch",
+    "pos": "noun",
+    "lead": true,
+    "def": "A clear and public announcement of a new relationship, project, or product, usually with a full reveal.",
+    "ex": [
+      "She chose a hard launch and posted a photo of the couple on their trip."
+    ],
+    "syn": [
+      "launch",
+      "debut"
+    ],
+    "ant": [
+      "soft launch"
+    ]
+  },
+  {
+    "word": "hot take",
+    "pos": "noun",
+    "lead": true,
+    "def": "A strong or surprising opinion shared to start discussion, often on a topic people care about online.",
+    "ex": [
+      "My hot take is that Friday meetings should be banned for everyone."
+    ],
+    "syn": [
+      "opinion",
+      "view"
+    ],
+    "ant": [
+      "cold take"
+    ]
+  },
+  {
+    "word": "touch grass",
+    "pos": "phrase",
+    "lead": true,
+    "def": "A rude or joking way to tell someone to leave the internet and spend time in the real world.",
+    "ex": [
+      "You have argued about this game for six hours; go touch grass."
+    ],
+    "syn": [
+      "unplug",
+      "disconnect"
+    ],
+    "ant": []
+  },
+  {
+    "word": "love bombing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Giving someone intense attention, gifts, and praise very early to gain control over them.",
+    "ex": [
+      "The constant gifts and messages in the first week looked like love bombing."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "situationship",
+    "pos": "noun",
+    "lead": true,
+    "def": "A romantic connection that has no clear label or commitment, usually with unclear rules.",
+    "ex": [
+      "They spent every weekend together, but their situationship stayed off the record."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "breadcrumbing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Sending small bits of attention to keep someone interested without offering a real relationship.",
+    "ex": [
+      "His occasional likes and late-night texts were just breadcrumbing."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "orbiting",
+    "pos": "noun",
+    "lead": true,
+    "def": "Staying connected on social media through likes and views after someone has stopped talking to you.",
+    "ex": [
+      "He never replied, but his story views showed he was orbiting me."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "zombieing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Contacting someone again after a long silence as if the relationship had never paused.",
+    "ex": [
+      "Her message after six quiet months was a clear case of zombieing."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "stan",
+    "pos": "verb",
+    "lead": true,
+    "def": "To support or admire a person, group, or thing very strongly and openly.",
+    "ex": [
+      "I stan this small bakery because their cinnamon rolls are perfect."
+    ],
+    "syn": [
+      "adore",
+      "idolize",
+      "support"
+    ],
+    "ant": [
+      "hate",
+      "dislike"
+    ]
+  },
+  {
+    "word": "soft block",
+    "pos": "noun",
+    "lead": true,
+    "def": "To remove someone from your followers and stop following them so that no one notices the break.",
+    "ex": [
+      "She soft blocked him to keep her feed calm without starting a fight."
+    ],
+    "syn": [
+      "unfollow"
+    ],
+    "ant": [
+      "hard block"
+    ]
+  },
+  {
+    "word": "hard block",
+    "pos": "noun",
+    "lead": true,
+    "def": "To block someone fully so that they can no longer see your posts or contact you.",
+    "ex": [
+      "After the threats started, a hard block was the safest choice."
+    ],
+    "syn": [
+      "block",
+      "ban"
+    ],
+    "ant": [
+      "unblock",
+      "soft block"
+    ]
+  },
+  {
+    "word": "finsta",
+    "pos": "noun",
+    "lead": true,
+    "def": "A second, usually private social media account where someone shares casual posts with close friends.",
+    "ex": [
+      "Her finsta has silly photos that never make it to her main page."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "spam account",
+    "pos": "noun",
+    "lead": true,
+    "def": "A social media account that sends many unwanted posts, messages, or repeated comments.",
+    "ex": [
+      "I reported the spam account that kept posting the same link."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "lurking",
+    "pos": "noun",
+    "lead": true,
+    "def": "Reading or watching posts in an online group without posting or commenting yourself.",
+    "ex": [
+      "I spent months lurking in the forum before I wrote my first post."
+    ],
+    "syn": [
+      "observing",
+      "watching"
+    ],
+    "ant": [
+      "posting",
+      "participating"
+    ]
+  },
+  {
+    "word": "screen time",
+    "pos": "noun",
+    "lead": true,
+    "def": "The total time a person spends looking at a phone, computer, or other screen.",
+    "ex": [
+      "My screen time report showed seven hours on my phone yesterday."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "rage-bait",
+    "pos": "noun",
+    "lead": true,
+    "def": "Content made on purpose to make people angry so that they comment, share, and boost it.",
+    "ex": [
+      "That video was obvious rage-bait, so I refused to leave a comment."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "rage-farming",
+    "pos": "noun",
+    "lead": true,
+    "def": "Repeatedly posting angering content to grow an audience through strong emotional reactions.",
+    "ex": [
+      "The creator admitted that rage-farming paid better than honest reviews."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "engagement bait",
+    "pos": "noun",
+    "lead": true,
+    "def": "A post that asks for likes, comments, or shares in a pushy way to raise its reach.",
+    "ex": [
+      "The caption was pure engagement bait with its empty question and emoji."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "click farm",
+    "pos": "noun",
+    "lead": true,
+    "def": "A group of low-paid workers who create fake clicks, views, or reviews for money.",
+    "ex": [
+      "The sudden flood of five-star reviews came from a click farm."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "bot farm",
+    "pos": "noun",
+    "lead": true,
+    "def": "A collection of automated accounts run together to spread messages, spam, or fake popularity.",
+    "ex": [
+      "Investigators traced the fake posts to a bot farm overseas."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "astroturfing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Making a planned campaign look like a natural, grassroots movement of ordinary people.",
+    "ex": [
+      "The company was caught astroturfing with dozens of fake local reviews."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "sockpuppet",
+    "pos": "noun",
+    "lead": true,
+    "def": "A fake online identity used to praise, defend, or attack someone while hiding the real person behind it.",
+    "ex": [
+      "The forum banned the sockpuppet that always praised one seller."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "catfishing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Luring someone into a relationship online by pretending to be a different person.",
+    "ex": [
+      "She discovered the catfishing when the photos matched a model's page."
+    ],
+    "syn": [
+      "impersonation",
+      "deception",
+      "fraud"
+    ],
+    "ant": [
+      "honesty"
+    ]
+  },
+  {
+    "word": "delulu",
+    "pos": "adjective",
+    "lead": true,
+    "def": "So hopeful or unrealistic about a situation that other people see it as a cheerful fantasy.",
+    "ex": [
+      "It is delulu to think I will finish this essay in one night."
+    ],
+    "syn": [
+      "unrealistic",
+      "wishful",
+      "fanciful"
+    ],
+    "ant": [
+      "realistic",
+      "sensible"
+    ]
+  },
+  {
+    "word": "yapping",
+    "pos": "noun",
+    "lead": true,
+    "def": "Talking at length about something, often in a playful way and without much purpose.",
+    "ex": [
+      "Our walk turned into an hour of happy yapping about old movies."
+    ],
+    "syn": [
+      "chattering",
+      "rambling",
+      "talking"
+    ],
+    "ant": [
+      "silence"
+    ]
+  },
+  {
+    "word": "yapper",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who talks a lot, especially about topics they love, usually in a joking tone.",
+    "ex": [
+      "I am a yapper when it comes to space missions and old maps."
+    ],
+    "syn": [
+      "talker",
+      "chatterbox",
+      "rambler"
+    ],
+    "ant": [
+      "listener"
+    ]
+  },
+  {
+    "word": "crash out",
+    "pos": "phrase",
+    "lead": true,
+    "def": "To lose control of your emotions or behavior suddenly, often after too much stress or pressure.",
+    "ex": [
+      "He looked calm until the last deadline and then began to crash out."
+    ],
+    "syn": [
+      "break down",
+      "lose it",
+      "melt down"
+    ],
+    "ant": []
+  },
+  {
+    "word": "let him cook",
+    "pos": "phrase",
+    "lead": true,
+    "def": "A request to give someone space and time to show what they can do before judging them.",
+    "ex": [
+      "The new captain had a slow start, but the fans said to let him cook."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "bussin",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Extremely good, often used to describe food in a playful way.",
+    "ex": [
+      "The spicy noodles at that small stall are bussin."
+    ],
+    "syn": [
+      "delicious",
+      "excellent",
+      "amazing"
+    ],
+    "ant": [
+      "terrible",
+      "awful"
+    ]
+  },
+  {
+    "word": "no cap",
+    "pos": "phrase",
+    "lead": true,
+    "def": "A phrase that means a statement is honest and not exaggerated.",
+    "ex": [
+      "That sunrise over the river was unreal, no cap."
+    ],
+    "syn": [
+      "honestly",
+      "truthfully"
+    ],
+    "ant": []
+  },
+  {
+    "word": "spill the tea",
+    "pos": "phrase",
+    "lead": true,
+    "def": "To share interesting gossip or secret news with other people.",
+    "ex": [
+      "We sat down with iced tea and asked her to spill the tea about the trip."
+    ],
+    "syn": [
+      "gossip",
+      "divulge"
+    ],
+    "ant": [
+      "conceal",
+      "hide"
+    ]
+  },
+  {
+    "word": "periodt",
+    "pos": "interjection",
+    "lead": true,
+    "def": "A playful way to say that your statement is final and needs no more discussion.",
+    "ex": [
+      "The plan is simple: we leave at seven, periodt."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "highkey",
+    "pos": "adverb",
+    "lead": true,
+    "def": "Openly or strongly, without hiding a feeling or opinion.",
+    "ex": [
+      "I highkey want to skip the party and watch a film."
+    ],
+    "syn": [
+      "openly",
+      "honestly"
+    ],
+    "ant": [
+      "lowkey",
+      "secretly"
+    ]
+  },
+  {
+    "word": "humblebrag",
+    "pos": "noun",
+    "lead": true,
+    "def": "A comment that sounds modest but is really meant to show off an achievement or possession.",
+    "ex": [
+      "His note about being too busy with awards was a classic humblebrag."
+    ],
+    "syn": [
+      "boast",
+      "brag"
+    ],
+    "ant": []
+  },
+  {
+    "word": "clapback",
+    "pos": "noun",
+    "lead": true,
+    "def": "A quick, sharp reply to an insult or criticism, often shared widely online.",
+    "ex": [
+      "Her calm clapback to the rude comment earned thousands of likes."
+    ],
+    "syn": [
+      "comeback",
+      "retort",
+      "reply"
+    ],
+    "ant": []
+  },
+  {
+    "word": "flop era",
+    "pos": "noun",
+    "lead": true,
+    "def": "A period in someone's life or career when things go badly or receive little success.",
+    "ex": [
+      "After three cancelled shows, the singer joked about being in her flop era."
+    ],
+    "syn": [
+      "slump",
+      "downturn"
+    ],
+    "ant": [
+      "winning streak"
+    ]
+  },
+  {
+    "word": "glow-up",
+    "pos": "noun",
+    "lead": true,
+    "def": "A clear improvement in someone's appearance, confidence, or situation over time.",
+    "ex": [
+      "Her new short hair and bright colors show a real glow-up."
+    ],
+    "syn": [
+      "transformation",
+      "makeover",
+      "upgrade"
+    ],
+    "ant": [
+      "decline"
+    ]
+  },
+  {
+    "word": "main character",
+    "pos": "noun",
+    "lead": true,
+    "def": "Someone who acts as if they are the center of a story, sometimes in a confident or dramatic way.",
+    "ex": [
+      "On the train he looked like the main character of a spy film."
+    ],
+    "syn": [
+      "lead",
+      "hero",
+      "star"
+    ],
+    "ant": []
+  },
+  {
+    "word": "side quest",
+    "pos": "noun",
+    "lead": true,
+    "def": "A small task or adventure that is not part of your main goal but is fun or useful.",
+    "ex": [
+      "Buying fresh bread became a pleasant side quest on my way home."
+    ],
+    "syn": [
+      "detour",
+      "task"
+    ],
+    "ant": []
+  },
+  {
+    "word": "ratioed",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Having more critical replies than likes on a social media post, showing that people disagree.",
+    "ex": [
+      "The company was ratioed within minutes of posting the price increase."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "quote tweet",
+    "pos": "noun",
+    "lead": true,
+    "def": "A social media post that shares another person's post together with your own comment.",
+    "ex": [
+      "She wrote a quote tweet to add context to the viral chart."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "subtweet",
+    "pos": "noun",
+    "lead": true,
+    "def": "A post that refers to someone without naming them, usually to criticize or tease them.",
+    "ex": [
+      "Everyone knew the subtweet about slow trains was aimed at the mayor."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "cold take",
+    "pos": "noun",
+    "lead": true,
+    "def": "An opinion that is cautious, common, or already accepted by most people.",
+    "ex": [
+      "That is a cold take; almost everyone agrees the library should stay open."
+    ],
+    "syn": [
+      "opinion"
+    ],
+    "ant": [
+      "hot take"
+    ]
+  },
+  {
+    "word": "unpopular opinion",
+    "pos": "noun",
+    "lead": true,
+    "def": "A statement that the speaker expects most people to disagree with.",
+    "ex": [
+      "Unpopular opinion: winter is the best season for long walks."
+    ],
+    "syn": [],
+    "ant": [
+      "popular opinion"
+    ]
+  },
+  {
+    "word": "brain rot",
+    "pos": "noun",
+    "lead": true,
+    "def": "The feeling that too much low-quality online content has made your mind slow or scattered.",
+    "ex": [
+      "Short videos all evening gave me a serious case of brain rot."
+    ],
+    "syn": [
+      "brainrot"
+    ],
+    "ant": []
+  },
+  {
+    "word": "brainrot",
+    "pos": "noun",
+    "lead": true,
+    "def": "A slang spelling of brain rot, meaning mental tiredness from too much shallow online content.",
+    "ex": [
+      "The endless clips left me with total brainrot by midnight."
+    ],
+    "syn": [
+      "brain rot"
+    ],
+    "ant": []
+  },
+  {
+    "word": "digital detox",
+    "pos": "noun",
+    "lead": true,
+    "def": "A planned period away from phones, social media, and other screens to reset your habits.",
+    "ex": [
+      "A weekend digital detox helped her sleep and read more."
+    ],
+    "syn": [
+      "detox"
+    ],
+    "ant": []
+  },
+  {
+    "word": "screen fatigue",
+    "pos": "noun",
+    "lead": true,
+    "def": "Tired eyes, headaches, or low focus caused by looking at screens for a long time.",
+    "ex": [
+      "After the long video call, my screen fatigue made it hard to read."
+    ],
+    "syn": [
+      "fatigue",
+      "tiredness"
+    ],
+    "ant": []
+  },
+  {
+    "word": "chronically online",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Spending so much time online that internet jokes and arguments shape your daily life.",
+    "ex": [
+      "He is chronically online and thinks every small event needs a hashtag."
+    ],
+    "syn": [
+      "terminally online"
+    ],
+    "ant": [
+      "offline"
+    ]
+  },
+  {
+    "word": "terminally online",
+    "pos": "adjective",
+    "lead": true,
+    "def": "So absorbed in internet culture that it seems to affect almost everything you say or do.",
+    "ex": [
+      "The argument sounded terminally online and far from real life."
+    ],
+    "syn": [
+      "chronically online"
+    ],
+    "ant": [
+      "offline"
+    ]
+  },
+  {
+    "word": "tab hoarding",
+    "pos": "noun",
+    "lead": true,
+    "def": "Keeping many browser tabs open for a long time because you do not want to lose them.",
+    "ex": [
+      "My tab hoarding reached forty pages before the laptop began to slow."
+    ],
+    "syn": [
+      "hoarding"
+    ],
+    "ant": []
+  },
+  {
+    "word": "digital hoarding",
+    "pos": "noun",
+    "lead": true,
+    "def": "Saving far too many files, photos, or messages because you cannot decide what to delete.",
+    "ex": [
+      "Her phone was full because digital hoarding kept every blurry photo."
+    ],
+    "syn": [
+      "hoarding"
+    ],
+    "ant": [
+      "minimalism"
+    ]
+  },
+  {
+    "word": "airplane mode",
+    "pos": "noun",
+    "lead": true,
+    "def": "A phone setting that turns off wireless connections so the device cannot send or receive signals.",
+    "ex": [
+      "I turned on airplane mode during the flight and read a whole book."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "read receipt",
+    "pos": "noun",
+    "lead": true,
+    "def": "A notice that tells the sender when a message has been opened or seen.",
+    "ex": [
+      "The read receipt showed that he had seen my question at noon."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "left on read",
+    "pos": "phrase",
+    "lead": true,
+    "def": "Opened a message and did not answer, leaving the sender waiting for a reply.",
+    "ex": [
+      "I asked about the tickets and got left on read for three days."
+    ],
+    "syn": [
+      "ignored",
+      "unanswered"
+    ],
+    "ant": [
+      "reply",
+      "response"
+    ]
+  },
+  {
+    "word": "the ick",
+    "pos": "noun",
+    "lead": true,
+    "def": "A sudden feeling of dislike or awkwardness toward someone you were interested in.",
+    "ex": [
+      "He ate the soup with a loud slurp and gave me the ick."
+    ],
+    "syn": [
+      "repulsion",
+      "disgust"
+    ],
+    "ant": [
+      "attraction"
+    ]
+  },
+  {
+    "word": "green flag",
+    "pos": "noun",
+    "lead": true,
+    "def": "A sign that a person, relationship, or plan is healthy and likely to be good.",
+    "ex": [
+      "He remembers small details and always listens; that is a green flag."
+    ],
+    "syn": [],
+    "ant": [
+      "red flag"
+    ]
+  },
+  {
+    "word": "beige flag",
+    "pos": "noun",
+    "lead": true,
+    "def": "A harmless but odd or boring trait in a partner that is neither good nor bad.",
+    "ex": [
+      "He only orders plain toast at every cafe; it is a funny beige flag."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "talking stage",
+    "pos": "noun",
+    "lead": true,
+    "def": "The early period when two people chat and get to know each other before a relationship starts.",
+    "ex": [
+      "We are still in the talking stage and have not planned a real date."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "cuffing season",
+    "pos": "noun",
+    "lead": true,
+    "def": "The autumn and winter months when people look for a partner to spend the colder days with.",
+    "ex": [
+      "By November, half our friend group was busy with cuffing season."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "friendship breakup",
+    "pos": "noun",
+    "lead": true,
+    "def": "The end of a close friendship, often as painful as the end of a romantic relationship.",
+    "ex": [
+      "Their friendship breakup happened quietly after years of moving apart."
+    ],
+    "syn": [
+      "falling out",
+      "rift"
+    ],
+    "ant": [
+      "reconciliation"
+    ]
+  },
+  {
+    "word": "soft quitting",
+    "pos": "noun",
+    "lead": true,
+    "def": "Cutting back on extra effort and ambition at work without formally leaving the job.",
+    "ex": [
+      "After the missed promotion, he tried soft quitting and left at six."
+    ],
+    "syn": [
+      "quiet quitting",
+      "slowdown"
+    ],
+    "ant": [
+      "overworking"
+    ]
+  },
+  {
+    "word": "financial literacy",
+    "pos": "noun",
+    "lead": true,
+    "def": "The knowledge and skills needed to manage money, budgets, credit, and savings well.",
+    "ex": [
+      "A short class in financial literacy taught us how credit scores work."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "quiet quitting",
+    "pos": "noun",
+    "lead": true,
+    "def": "Staying in a job but doing only the duties you are paid for, with no extra effort or hours.",
+    "ex": [
+      "Her quiet quitting began when the promised raise never arrived."
+    ],
+    "syn": [
+      "soft quitting",
+      "slowdown"
+    ],
+    "ant": [
+      "overworking"
+    ]
+  },
+  {
+    "word": "quiet quit",
+    "pos": "verb",
+    "lead": true,
+    "def": "To stop giving extra effort at work while keeping the job and doing only what is required.",
+    "ex": [
+      "He decided to quiet quit until the team hired more staff."
+    ],
+    "syn": [
+      "work to rule",
+      "slow down"
+    ],
+    "ant": [
+      "overachieve"
+    ]
+  },
+  {
+    "word": "coffee badging",
+    "pos": "noun",
+    "lead": true,
+    "def": "Going into the office briefly to show your face and get coffee, then returning home to work.",
+    "ex": [
+      "Coffee badging lets her meet the office rule and still work from home."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "bare minimum Monday",
+    "pos": "noun",
+    "lead": true,
+    "def": "A work habit of doing only the basic tasks on Monday to ease into the week gently.",
+    "ex": [
+      "Bare minimum Monday meant no new projects and a short lunch break."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "lazy girl job",
+    "pos": "noun",
+    "lead": true,
+    "def": "A job with steady pay, low stress, and clear hours that leaves energy for life outside work.",
+    "ex": [
+      "She left the agency for a lazy girl job with no weekend messages."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "career cushioning",
+    "pos": "noun",
+    "lead": true,
+    "def": "Preparing other job options and skills before you need them, while keeping your current job.",
+    "ex": [
+      "Career cushioning gave him a safety net before the company cuts began."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "resenteeism",
+    "pos": "noun",
+    "lead": true,
+    "def": "Staying in a job you dislike only because you feel you cannot leave.",
+    "ex": [
+      "The pay kept her there, but resenteeism made every morning harder."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "polyworking",
+    "pos": "noun",
+    "lead": true,
+    "def": "Holding several jobs or paid projects at the same time, often on mixed schedules.",
+    "ex": [
+      "Polyworking let her pay the rent through two part-time roles."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "overemployed",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Holding more than one full-time job at the same time without telling the employers.",
+    "ex": [
+      "He was overemployed for a year and saved most of the extra income."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "quiet firing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Making a worker so unhappy or sidelined that they choose to leave on their own.",
+    "ex": [
+      "Removing her projects was quiet firing dressed up as a restructure."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "loud quitting",
+    "pos": "noun",
+    "lead": true,
+    "def": "Leaving a job in a very public or dramatic way, often with a bold online post.",
+    "ex": [
+      "His loud quitting video about the toxic office went viral overnight."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "act your wage",
+    "pos": "phrase",
+    "lead": true,
+    "def": "To do only the amount of work that matches what you are paid, without unpaid extras.",
+    "ex": [
+      "If the raise never comes, I will act your wage and skip the overtime."
+    ],
+    "syn": [
+      "work to rule",
+      "quiet quit"
+    ],
+    "ant": [
+      "overwork"
+    ]
+  },
+  {
+    "word": "RTO",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short for return to office, a policy that asks or requires staff to work on site again.",
+    "ex": [
+      "The new RTO rule means three days a week at the downtown office."
+    ],
+    "syn": [
+      "return-to-office"
+    ],
+    "ant": [
+      "WFH",
+      "remote work"
+    ]
+  },
+  {
+    "word": "WFH",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short for work from home, the practice of doing your job from your home instead of an office.",
+    "ex": [
+      "WFH days saved her a long train ride twice a week."
+    ],
+    "syn": [
+      "remote work"
+    ],
+    "ant": [
+      "RTO"
+    ]
+  },
+  {
+    "word": "return-to-office",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Describing a policy or rule that brings workers back to a shared office building.",
+    "ex": [
+      "The return-to-office plan started with two shared days each week."
+    ],
+    "syn": [
+      "RTO"
+    ],
+    "ant": [
+      "remote work"
+    ]
+  },
+  {
+    "word": "mouse jiggler",
+    "pos": "noun",
+    "lead": true,
+    "def": "A small device or program that moves a computer mouse to make it look like someone is working.",
+    "ex": [
+      "A mouse jiggler kept his status green while he made lunch."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "productivity theater",
+    "pos": "noun",
+    "lead": true,
+    "def": "Actions that look busy or impressive to others but do not really help the work get done.",
+    "ex": [
+      "The long status meetings were productivity theater rather than useful planning."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "desk bombing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Sitting at a colleague's desk or work area without booking it, often in a hot-desking office.",
+    "ex": [
+      "Someone desk bombing his usual spot left a sticky note on the monitor."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "hot desking",
+    "pos": "noun",
+    "lead": true,
+    "def": "A workplace system where workers do not have fixed desks and choose any free place each day.",
+    "ex": [
+      "Hot desking meant she packed her laptop and headphones every morning."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "hot desk",
+    "pos": "noun",
+    "lead": true,
+    "def": "A shared desk that any worker can use for a while instead of having a permanent one.",
+    "ex": [
+      "I booked a hot desk near the window for the morning."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "coworking",
+    "pos": "noun",
+    "lead": true,
+    "def": "Working in a shared space with other people, often from different companies or projects.",
+    "ex": [
+      "Coworking at the library gave him quiet company and faster Wi-Fi."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "coworking space",
+    "pos": "noun",
+    "lead": true,
+    "def": "A paid shared workplace where people from different jobs can sit, meet, and use the internet.",
+    "ex": [
+      "The new coworking space has quiet rooms and free coffee for members."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "passion project",
+    "pos": "noun",
+    "lead": true,
+    "def": "Work or a creative activity that you do because you love it, not mainly for money.",
+    "ex": [
+      "Her podcast about old bridges began as a weekend passion project."
+    ],
+    "syn": [
+      "labor of love",
+      "hobby"
+    ],
+    "ant": []
+  },
+  {
+    "word": "personal brand",
+    "pos": "noun",
+    "lead": true,
+    "def": "The public image and reputation you build around your name, skills, and values.",
+    "ex": [
+      "She built a personal brand by sharing simple design lessons online."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "thought leader",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person known for sharing new ideas and guiding others in a field or industry.",
+    "ex": [
+      "The thought leader gave a talk on how teams can share decisions."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "thought leadership",
+    "pos": "noun",
+    "lead": true,
+    "def": "Sharing expert ideas and insights to guide a field and build trust with readers.",
+    "ex": [
+      "The report mixed honest research with a little thought leadership."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "growth hacker",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who uses quick experiments and clever tactics to grow users or sales fast.",
+    "ex": [
+      "The growth hacker tested ten email ideas in a single week."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "growth hacking",
+    "pos": "noun",
+    "lead": true,
+    "def": "The practice of using fast, low-cost experiments to find what brings more users or customers.",
+    "ex": [
+      "Their growth hacking plan focused on referrals and a free starter tool."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "workation",
+    "pos": "noun",
+    "lead": true,
+    "def": "A trip where you work remotely while staying in another place for a change of scene.",
+    "ex": [
+      "A two-week workation by the sea helped the whole team reset."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "bleisure",
+    "pos": "noun",
+    "lead": true,
+    "def": "A business trip that you extend with personal days for sightseeing or rest.",
+    "ex": [
+      "His bleisure trip to Berlin added two free days of museum visits."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "daycation",
+    "pos": "noun",
+    "lead": true,
+    "def": "A short day trip or hotel day pass that feels like a vacation without an overnight stay.",
+    "ex": [
+      "A daycation at the lakeside pool felt like a full weekend away."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "nanobreak",
+    "pos": "noun",
+    "lead": true,
+    "def": "A very short break, often just a few minutes or a single free evening, to rest and reset.",
+    "ex": [
+      "A ten-minute nanobreak with tea helped her finish the report."
+    ],
+    "syn": [
+      "microbreak",
+      "break",
+      "pause"
+    ],
+    "ant": []
+  },
+  {
+    "word": "digital nomad",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who works online and can live in different places while keeping the same job.",
+    "ex": [
+      "As a digital nomad, he runs his design work from four cities a year."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "digital nomad visa",
+    "pos": "noun",
+    "lead": true,
+    "def": "A special permit that lets remote workers live in a country for a set time while working for foreign employers.",
+    "ex": [
+      "The digital nomad visa allowed her to stay in Portugal for a full year."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "coliving",
+    "pos": "noun",
+    "lead": true,
+    "def": "Living in a shared house or building with private rooms and common spaces, often for remote workers.",
+    "ex": [
+      "Coliving in the city gave him new friends and a shared kitchen."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "dropshipping",
+    "pos": "noun",
+    "lead": true,
+    "def": "Selling goods online where a supplier stores and ships each product directly to the buyer.",
+    "ex": [
+      "He started dropshipping phone cases and let the factory handle every parcel."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "affiliate marketing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Earning money by sharing links to products and getting paid when people buy through them.",
+    "ex": [
+      "Her review blog earns money through affiliate marketing links."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "micro-influencer",
+    "pos": "noun",
+    "lead": true,
+    "def": "A social media creator with a smaller but loyal audience who works with brands.",
+    "ex": [
+      "The small bakery chose a micro-influencer from the neighborhood."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "nano-influencer",
+    "pos": "noun",
+    "lead": true,
+    "def": "A creator with a very small following, often a few thousand people, who works with local brands.",
+    "ex": [
+      "The tea shop paid a nano-influencer for one honest video."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "de-influencing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Telling followers not to buy popular products, often to show that they are overpriced or unnecessary.",
+    "ex": [
+      "Her de-influencing videos saved me from buying three expensive creams."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "unboxing",
+    "pos": "noun",
+    "lead": true,
+    "def": "A video or post that shows a new product being opened and reviewed for the first time.",
+    "ex": [
+      "The unboxing video showed every cable and card in the box."
+    ],
+    "syn": [
+      "opening"
+    ],
+    "ant": []
+  },
+  {
+    "word": "try-on haul",
+    "pos": "noun",
+    "lead": true,
+    "def": "A post where someone shows several new clothes or products they bought on camera.",
+    "ex": [
+      "Her autumn try-on haul covered five coats and two pairs of boots."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "sponsored content",
+    "pos": "noun",
+    "lead": true,
+    "def": "A post or video that a brand pays a creator to make, clearly marked as an advertisement.",
+    "ex": [
+      "The review was honest even though it was marked as sponsored content."
+    ],
+    "syn": [
+      "advertorial",
+      "advertisement"
+    ],
+    "ant": []
+  },
+  {
+    "word": "brand deal",
+    "pos": "noun",
+    "lead": true,
+    "def": "An agreement where a company pays a creator or public figure to promote its product.",
+    "ex": [
+      "She signed a brand deal with a stationery company she already liked."
+    ],
+    "syn": [
+      "sponsorship",
+      "partnership"
+    ],
+    "ant": []
+  },
+  {
+    "word": "collab",
+    "pos": "noun",
+    "lead": true,
+    "def": "A joint project or post made by two or more creators, brands, or artists working together.",
+    "ex": [
+      "The collab between the two chefs produced a sold-out dinner."
+    ],
+    "syn": [
+      "collaboration",
+      "partnership"
+    ],
+    "ant": []
+  },
+  {
+    "word": "link in bio",
+    "pos": "phrase",
+    "lead": true,
+    "def": "A short phrase that points readers to the links stored in a social media profile.",
+    "ex": [
+      "The recipe is on the blog, with the full link in bio."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "creator economy",
+    "pos": "noun",
+    "lead": true,
+    "def": "The business system built around people making money from their own videos, writing, art, or courses.",
+    "ex": [
+      "The creator economy has made small audio shows into real careers."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "faceless channel",
+    "pos": "noun",
+    "lead": true,
+    "def": "A video or social account where the creator does not show their face or name.",
+    "ex": [
+      "Her faceless channel explains finance with drawings instead of a camera."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "going viral",
+    "pos": "noun",
+    "lead": true,
+    "def": "The moment a post or video spreads very fast to a huge number of people online.",
+    "ex": [
+      "Going viral brought the tiny bookshop visitors from three countries."
+    ],
+    "syn": [
+      "blowing up",
+      "spreading"
+    ],
+    "ant": []
+  },
+  {
+    "word": "viral moment",
+    "pos": "noun",
+    "lead": true,
+    "def": "A short, widely shared event or clip that catches public attention online.",
+    "ex": [
+      "The dog's jump into the lake became a viral moment for the town."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "main character energy",
+    "pos": "noun",
+    "lead": true,
+    "def": "Confident behavior that treats your own life as an important story worth enjoying.",
+    "ex": [
+      "She walked into the party with main character energy and a red coat."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "rage quit",
+    "pos": "verb",
+    "lead": true,
+    "def": "To leave a game or online activity suddenly because you are angry or frustrated.",
+    "ex": [
+      "He rage quit after the third loss and closed the game for the night."
+    ],
+    "syn": [
+      "resign",
+      "leave"
+    ],
+    "ant": []
+  },
+  {
+    "word": "rage-quit",
+    "pos": "verb",
+    "lead": true,
+    "def": "To quit a game or activity in a sudden burst of anger, usually with a hyphen.",
+    "ex": [
+      "She rage-quit the match and made a cup of tea instead."
+    ],
+    "syn": [
+      "rage quit"
+    ],
+    "ant": []
+  },
+  {
+    "word": "speedrun",
+    "pos": "noun",
+    "lead": true,
+    "def": "A fast run through a game or task to finish it in the shortest possible time.",
+    "ex": [
+      "His speedrun of the old platform game now takes under twenty minutes."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "speedrunner",
+    "pos": "noun",
+    "lead": true,
+    "def": "A player who tries to finish games as fast as possible and studies every shortcut.",
+    "ex": [
+      "The speedrunner found a new trick that shaved four seconds off the record."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "glitchless",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Describing a game run or playthrough that does not use errors or tricks in the game code.",
+    "ex": [
+      "The glitchless category forces players to finish the game the intended way."
+    ],
+    "syn": [
+      "flawless",
+      "clean"
+    ],
+    "ant": [
+      "buggy"
+    ]
+  },
+  {
+    "word": "nerf",
+    "pos": "verb",
+    "lead": true,
+    "def": "To make a character, weapon, or item weaker in a game update.",
+    "ex": [
+      "The studio nerfed the strongest rifle after players complained in every match."
+    ],
+    "syn": [
+      "weaken",
+      "tone down"
+    ],
+    "ant": [
+      "buff",
+      "strengthen"
+    ]
+  },
+  {
+    "word": "meta",
+    "pos": "noun",
+    "lead": true,
+    "def": "The most effective characters, cards, or tactics in a game at a given time.",
+    "ex": [
+      "The new patch changed the meta and made support heroes popular."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "tier list",
+    "pos": "noun",
+    "lead": true,
+    "def": "A ranked chart that sorts games, characters, or other items from best to worst.",
+    "ex": [
+      "The group argued for an hour over the tier list for every racing game."
+    ],
+    "syn": [
+      "ranking"
+    ],
+    "ant": []
+  },
+  {
+    "word": "DLC",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short for downloadable content, extra game material that players can buy or download after release.",
+    "ex": [
+      "The new DLC adds two snowy maps and a long story chapter."
+    ],
+    "syn": [
+      "add-on",
+      "expansion"
+    ],
+    "ant": []
+  },
+  {
+    "word": "expansion pack",
+    "pos": "noun",
+    "lead": true,
+    "def": "A large add-on that gives a game new areas, items, or story content.",
+    "ex": [
+      "The expansion pack lets players build ships and sail to new islands."
+    ],
+    "syn": [
+      "expansion",
+      "add-on"
+    ],
+    "ant": []
+  },
+  {
+    "word": "battle pass",
+    "pos": "noun",
+    "lead": true,
+    "def": "A paid seasonal progress track in a game that rewards players with items as they play.",
+    "ex": [
+      "The battle pass took months of matches to finish before the season ended."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "loot box",
+    "pos": "noun",
+    "lead": true,
+    "def": "A paid virtual container that gives a player random items, often with rare rewards.",
+    "ex": [
+      "He spent his game credit on a loot box and got a common hat."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "gacha",
+    "pos": "noun",
+    "lead": true,
+    "def": "A game system that gives random characters or items in exchange for in-game currency or real money.",
+    "ex": [
+      "The gacha gave her a rare character on the first pull."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "pay-to-win",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Describing a game where players can gain a real advantage by spending money.",
+    "ex": [
+      "The new sword made the game feel pay-to-win for free players."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "free-to-play",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Describing a game that costs nothing to download and can be played without paying.",
+    "ex": [
+      "The free-to-play puzzle game makes money from optional skins."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "early access",
+    "pos": "noun",
+    "lead": true,
+    "def": "A stage when a game is sold or shown before it is fully finished so players can test it.",
+    "ex": [
+      "The game is in early access, so some quests are still unfinished."
+    ],
+    "syn": [
+      "beta",
+      "preview"
+    ],
+    "ant": []
+  },
+  {
+    "word": "stream sniping",
+    "pos": "noun",
+    "lead": true,
+    "def": "Watching a live stream to find the streamer's position in a game and gain an unfair edge.",
+    "ex": [
+      "The shooter blocked his map after he was caught stream sniping."
+    ],
+    "syn": [
+      "cheating",
+      "spying"
+    ],
+    "ant": []
+  },
+  {
+    "word": "emotes",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short animated actions or expressions that players use to show feelings in a game.",
+    "ex": [
+      "The winners used silly emotes while the crowd cheered."
+    ],
+    "syn": [
+      "emoji"
+    ],
+    "ant": []
+  },
+  {
+    "word": "modder",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who changes a game's files to add new features, fixes, or content.",
+    "ex": [
+      "A modder added a camera mode and a map of the whole city."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "modding",
+    "pos": "noun",
+    "lead": true,
+    "def": "Changing a game's code or files to add new features, items, or fixes.",
+    "ex": [
+      "Modding kept the old racing game alive for another ten years."
+    ],
+    "syn": [
+      "modification",
+      "tinkering"
+    ],
+    "ant": []
+  },
+  {
+    "word": "fan game",
+    "pos": "noun",
+    "lead": true,
+    "def": "A game made by fans that uses another company's characters or world without an official license.",
+    "ex": [
+      "The fan game recreated the old castle in a modern engine."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "roguelike",
+    "pos": "noun",
+    "lead": true,
+    "def": "A game with random levels, tough fights, and permanent loss after a failed run.",
+    "ex": [
+      "Each roguelike run gives a new set of rooms and strange items."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "roguelite",
+    "pos": "noun",
+    "lead": true,
+    "def": "A game with random runs like a roguelike, but some progress carries over after you fail.",
+    "ex": [
+      "The roguelite lets you keep new weapons after each failure."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "metroidvania",
+    "pos": "noun",
+    "lead": true,
+    "def": "A side-scrolling action game with a connected map and new abilities that unlock more areas.",
+    "ex": [
+      "This metroidvania hides secret rooms behind walls you can break."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "soulslike",
+    "pos": "noun",
+    "lead": true,
+    "def": "A difficult action game with careful combat, harsh penalties, and checkpoints that refill enemies.",
+    "ex": [
+      "The soulslike boss took her twenty tries before the final hit."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "cozy game",
+    "pos": "noun",
+    "lead": true,
+    "def": "A gentle game with low pressure, friendly tasks, and a calm setting such as farming or decorating.",
+    "ex": [
+      "She plays a cozy game with warm music after a long workday."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "idle game",
+    "pos": "noun",
+    "lead": true,
+    "def": "A game that keeps earning resources while you are away and needs only short check-ins.",
+    "ex": [
+      "His idle game collected coins all night while he slept."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "open world",
+    "pos": "noun",
+    "lead": true,
+    "def": "A game design that lets players explore a large connected area in any order they choose.",
+    "ex": [
+      "The open world hides small villages along every mountain path."
+    ],
+    "syn": [],
+    "ant": [
+      "linear"
+    ]
+  },
+  {
+    "word": "battle royale",
+    "pos": "noun",
+    "lead": true,
+    "def": "A game mode where many players fight until one person or team is left standing.",
+    "ex": [
+      "The battle royale starts with sixty players and one shrinking safe zone."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "extraction shooter",
+    "pos": "noun",
+    "lead": true,
+    "def": "A shooter where players enter a map, grab loot, and try to escape before losing it all.",
+    "ex": [
+      "In the extraction shooter, one wrong step can cost the whole haul."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "hero shooter",
+    "pos": "noun",
+    "lead": true,
+    "def": "A team shooter with distinct characters, each with their own abilities and roles.",
+    "ex": [
+      "The hero shooter adds a new healer with a shield and slow beam."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "looter shooter",
+    "pos": "noun",
+    "lead": true,
+    "def": "A shooter focused on collecting many weapons and gear pieces from defeated enemies.",
+    "ex": [
+      "The looter shooter gives rare rifles only after long boss fights."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "fast travel",
+    "pos": "noun",
+    "lead": true,
+    "def": "A game feature that lets players jump quickly to a place they have already visited.",
+    "ex": [
+      "Fast travel saved us from riding the same road back to town."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "respawn",
+    "pos": "noun",
+    "lead": true,
+    "def": "The moment a defeated player or character returns to the game, usually at a set point.",
+    "ex": [
+      "After the respawn, she ran straight back to help her team."
+    ],
+    "syn": [
+      "revival",
+      "rebirth"
+    ],
+    "ant": []
+  },
+  {
+    "word": "cooldown",
+    "pos": "noun",
+    "lead": true,
+    "def": "A short wait before a player can use the same strong ability or item again.",
+    "ex": [
+      "The shield has a long cooldown, so use it only for the final wave."
+    ],
+    "syn": [
+      "delay"
+    ],
+    "ant": []
+  },
+  {
+    "word": "hitbox",
+    "pos": "noun",
+    "lead": true,
+    "def": "The invisible shape around a character or object that the game uses to detect hits.",
+    "ex": [
+      "The hitbox around the boss was bigger than it looked."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "lag spike",
+    "pos": "noun",
+    "lead": true,
+    "def": "A sudden short freeze or delay in an online game caused by a slow connection.",
+    "ex": [
+      "A lag spike hit just as I tried to jump over the gap."
+    ],
+    "syn": [
+      "freeze",
+      "stutter"
+    ],
+    "ant": []
+  },
+  {
+    "word": "rubber-banding",
+    "pos": "noun",
+    "lead": true,
+    "def": "A game behavior that slows the leader or speeds up the trailing player to keep races close.",
+    "ex": [
+      "Rubber-banding helped me catch the leader but made the win feel cheap."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "desync",
+    "pos": "noun",
+    "lead": true,
+    "def": "A failure where players see slightly different game states because their data is out of step.",
+    "ex": [
+      "The desync made the door look open on my screen but closed for others."
+    ],
+    "syn": [
+      "mismatch"
+    ],
+    "ant": [
+      "sync"
+    ]
+  },
+  {
+    "word": "netcode",
+    "pos": "noun",
+    "lead": true,
+    "def": "The code and systems that keep an online game's actions and timing in step for all players.",
+    "ex": [
+      "Good netcode makes a shot land at the moment you press the button."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "smurf",
+    "pos": "noun",
+    "lead": true,
+    "def": "An experienced player who uses a new low-level account to beat weaker opponents.",
+    "ex": [
+      "The other team had a smurf who won every round alone."
+    ],
+    "syn": [
+      "sandbagger"
+    ],
+    "ant": []
+  },
+  {
+    "word": "smurfing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Playing on a low-level account to face much weaker opponents and win easily.",
+    "ex": [
+      "Smurfing ruins matches for new players who are still learning the game."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "griefing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Deliberately annoying or blocking teammates and ruining their game for fun.",
+    "ex": [
+      "He was reported for griefing after trapping his own team."
+    ],
+    "syn": [
+      "trolling",
+      "harassment"
+    ],
+    "ant": []
+  },
+  {
+    "word": "AFK",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Short for away from keyboard, meaning a player has left the game or is not at their device.",
+    "ex": [
+      "The player went AFK and left the squad one short."
+    ],
+    "syn": [
+      "away",
+      "inactive",
+      "idle"
+    ],
+    "ant": [
+      "active"
+    ]
+  },
+  {
+    "word": "pentakill",
+    "pos": "noun",
+    "lead": true,
+    "def": "A single player's five rapid defeats of the enemy team in a team game.",
+    "ex": [
+      "His pentakill in the final minute won the match for everyone."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "patch notes",
+    "pos": "noun",
+    "lead": true,
+    "def": "The official list that explains what a game update changes, adds, or fixes.",
+    "ex": [
+      "The patch notes show that the sniper damage is now lower."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "hotfix",
+    "pos": "noun",
+    "lead": true,
+    "def": "A small, fast update that fixes a serious bug or exploit outside the normal release schedule.",
+    "ex": [
+      "The hotfix removed the item duplication bug within an hour."
+    ],
+    "syn": [
+      "quick fix",
+      "patch"
+    ],
+    "ant": []
+  },
+  {
+    "word": "prompt engineer",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person whose job is to write and improve instructions that guide an AI tool to useful results.",
+    "ex": [
+      "The company hired a prompt engineer to improve its support chatbot."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "prompt engineering",
+    "pos": "noun",
+    "lead": true,
+    "def": "The skill of writing clear instructions and examples so that an AI model gives reliable results.",
+    "ex": [
+      "Prompt engineering cut the number of bad summaries by half."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "generative AI",
+    "pos": "noun",
+    "lead": true,
+    "def": "Artificial intelligence that creates new text, images, audio, or code in response to a request.",
+    "ex": [
+      "Generative AI wrote the first draft of the poster text in seconds."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "large language model",
+    "pos": "noun",
+    "lead": true,
+    "def": "A computer model trained on huge amounts of text to understand and produce human language.",
+    "ex": [
+      "The large language model can answer questions and rewrite short reports."
+    ],
+    "syn": [
+      "LLM"
+    ],
+    "ant": []
+  },
+  {
+    "word": "AI slop",
+    "pos": "noun",
+    "lead": true,
+    "def": "Low-quality content made quickly by AI that fills the internet with generic or wrong material.",
+    "ex": [
+      "The search results were full of AI slop with copied facts and strange pictures."
+    ],
+    "syn": [
+      "spam",
+      "junk"
+    ],
+    "ant": []
+  },
+  {
+    "word": "model collapse",
+    "pos": "noun",
+    "lead": true,
+    "def": "The loss of quality that happens when an AI model is trained mainly on content made by other AI models.",
+    "ex": [
+      "Repeated training on synthetic text led to model collapse and dull answers."
+    ],
+    "syn": [
+      "degradation",
+      "decline"
+    ],
+    "ant": []
+  },
+  {
+    "word": "fine-tuning",
+    "pos": "noun",
+    "lead": true,
+    "def": "The process of training an existing AI model on a small, focused set of examples to improve a task.",
+    "ex": [
+      "Fine-tuning on the clinic's own notes made the summary tool more accurate."
+    ],
+    "syn": [
+      "tuning",
+      "adjustment"
+    ],
+    "ant": []
+  },
+  {
+    "word": "embeddings",
+    "pos": "noun",
+    "lead": true,
+    "def": "Number lists that represent the meaning of words or items so software can compare them by similarity.",
+    "ex": [
+      "The search uses embeddings to find notes with related ideas."
+    ],
+    "syn": [
+      "vector",
+      "representation"
+    ],
+    "ant": []
+  },
+  {
+    "word": "context window",
+    "pos": "noun",
+    "lead": true,
+    "def": "The amount of text an AI model can keep in view when it reads a request and writes a reply.",
+    "ex": [
+      "The document was longer than the model's context window, so we split it."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "multimodal",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Able to work with more than one kind of input, such as text, pictures, and sound together.",
+    "ex": [
+      "The multimodal assistant can read a photo and describe the chart inside."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "agentic AI",
+    "pos": "noun",
+    "lead": true,
+    "def": "AI systems that can plan steps and use tools on their own to complete a larger task.",
+    "ex": [
+      "Agentic AI booked the meeting, checked the calendar, and sent the invites."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "AI agent",
+    "pos": "noun",
+    "lead": true,
+    "def": "An AI program that can take actions and use other tools to reach a goal with little help from a person.",
+    "ex": [
+      "The AI agent searched the files and found the missing invoice."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "range anxiety",
+    "pos": "noun",
+    "lead": true,
+    "def": "The worry that an electric car or device will run out of power before you reach a charger.",
+    "ex": [
+      "Range anxiety made him plan every stop on the long winter drive."
+    ],
+    "syn": [
+      "anxiety",
+      "worry"
+    ],
+    "ant": []
+  },
+  {
+    "word": "fast charging",
+    "pos": "noun",
+    "lead": true,
+    "def": "A technology that fills a battery quickly using a high-power charger, often for electric vehicles.",
+    "ex": [
+      "Fast charging added enough range for the trip in twenty minutes."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "wireless charging",
+    "pos": "noun",
+    "lead": true,
+    "def": "Sending power to a device through a pad or field instead of a cable.",
+    "ex": [
+      "Wireless charging on the bedside table keeps her phone ready overnight."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "biometric",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Using body features such as a fingerprint, face, or voice to identify a person or unlock a device.",
+    "ex": [
+      "The passport gate uses biometric checks to confirm each traveler's identity."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "2FA",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short for two-factor authentication, a login step that asks for a second proof besides your password.",
+    "ex": [
+      "Turn on 2FA so a stolen password alone cannot open your account."
+    ],
+    "syn": [
+      "two-factor authentication"
+    ],
+    "ant": []
+  },
+  {
+    "word": "end-to-end encryption",
+    "pos": "noun",
+    "lead": true,
+    "def": "A secure message system where only the sender and receiver can read the content.",
+    "ex": [
+      "End-to-end encryption keeps the chat private from everyone in between."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "zero-day",
+    "pos": "noun",
+    "lead": true,
+    "def": "A software security hole that the maker does not know about yet and that attackers can use first.",
+    "ex": [
+      "The team fixed the zero-day before any customer data was stolen."
+    ],
+    "syn": [
+      "vulnerability",
+      "exploit"
+    ],
+    "ant": []
+  },
+  {
+    "word": "smishing",
+    "pos": "noun",
+    "lead": true,
+    "def": "A scam that sends fake text messages to trick people into sharing money or personal details.",
+    "ex": [
+      "The bank warning about the fake delivery text was really smishing."
+    ],
+    "syn": [
+      "phishing",
+      "fraud"
+    ],
+    "ant": []
+  },
+  {
+    "word": "vishing",
+    "pos": "noun",
+    "lead": true,
+    "def": "A phone scam that uses a fake caller or voice message to steal money or private information.",
+    "ex": [
+      "She hung up on the vishing call that claimed to be her bank."
+    ],
+    "syn": [
+      "phishing",
+      "fraud"
+    ],
+    "ant": []
+  },
+  {
+    "word": "stalkerware",
+    "pos": "noun",
+    "lead": true,
+    "def": "Software installed secretly on a person's phone to track their location, messages, or activity.",
+    "ex": [
+      "The shelter helps people find and remove stalkerware from their phones."
+    ],
+    "syn": [
+      "spyware",
+      "malware"
+    ],
+    "ant": []
+  },
+  {
+    "word": "adware",
+    "pos": "noun",
+    "lead": true,
+    "def": "Software that shows unwanted ads or changes your browser settings, often installed by mistake.",
+    "ex": [
+      "The free tool installed adware that opened pop-up pages every morning."
+    ],
+    "syn": [
+      "malware"
+    ],
+    "ant": []
+  },
+  {
+    "word": "keylogger",
+    "pos": "noun",
+    "lead": true,
+    "def": "A hidden program that records what you type, often to steal passwords or bank details.",
+    "ex": [
+      "The security scan found a keylogger hiding inside a fake game download."
+    ],
+    "syn": [
+      "spyware",
+      "malware"
+    ],
+    "ant": []
+  },
+  {
+    "word": "botnet",
+    "pos": "noun",
+    "lead": true,
+    "def": "A network of hacked computers or devices controlled together to send attacks or spam.",
+    "ex": [
+      "The infected cameras were turned into a botnet that flooded a website."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "DDoS",
+    "pos": "noun",
+    "lead": true,
+    "def": "A distributed denial-of-service attack that floods a service with traffic until it stops responding.",
+    "ex": [
+      "A DDoS attack took the ticket site offline just as sales opened."
+    ],
+    "syn": [
+      "attack"
+    ],
+    "ant": []
+  },
+  {
+    "word": "credential stuffing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Trying stolen usernames and passwords on many other websites to break into accounts.",
+    "ex": [
+      "Credential stuffing failed because the bank asked for a one-time code."
+    ],
+    "syn": [
+      "attack",
+      "fraud"
+    ],
+    "ant": []
+  },
+  {
+    "word": "doxxing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Publishing or sharing someone's private details online to expose or harass them.",
+    "ex": [
+      "After the doxxing, the family changed their phone number and address."
+    ],
+    "syn": [
+      "doxing",
+      "exposure"
+    ],
+    "ant": [
+      "anonymity"
+    ]
+  },
+  {
+    "word": "swatting",
+    "pos": "noun",
+    "lead": true,
+    "def": "Making a fake emergency call so that armed police go to someone else's address.",
+    "ex": [
+      "The streamer was a victim of swatting after a viewer called the police."
+    ],
+    "syn": [
+      "hoax",
+      "harassment"
+    ],
+    "ant": []
+  },
+  {
+    "word": "synthetic media",
+    "pos": "noun",
+    "lead": true,
+    "def": "Images, video, or audio created or changed by software and often designed to look real.",
+    "ex": [
+      "Synthetic media made the fake speech sound like the real mayor."
+    ],
+    "syn": [
+      "deepfake"
+    ],
+    "ant": []
+  },
+  {
+    "word": "voice clone",
+    "pos": "noun",
+    "lead": true,
+    "def": "A copy of a person's voice made by software from audio samples of them speaking.",
+    "ex": [
+      "The voice clone read the script in a tone close to hers."
+    ],
+    "syn": [
+      "clone",
+      "imitation"
+    ],
+    "ant": []
+  },
+  {
+    "word": "face swap",
+    "pos": "noun",
+    "lead": true,
+    "def": "Replacing one person's face with another in a photo or video using software.",
+    "ex": [
+      "The face swap video was clearly fake to anyone who knew him."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "AI-generated",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Created by artificial intelligence software rather than by a person directly.",
+    "ex": [
+      "The article was AI-generated and repeated the same point three times."
+    ],
+    "syn": [
+      "machine-made",
+      "synthetic"
+    ],
+    "ant": []
+  },
+  {
+    "word": "AI art",
+    "pos": "noun",
+    "lead": true,
+    "def": "Pictures, music, or other creative work produced by an artificial intelligence tool.",
+    "ex": [
+      "The gallery marked each AI art piece so visitors knew its source."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "prompt injection",
+    "pos": "noun",
+    "lead": true,
+    "def": "An attack that hides instructions in content an AI reads, hoping to change its behavior or leak data.",
+    "ex": [
+      "The webpage used prompt injection to trick the assistant into ignoring its rules."
+    ],
+    "syn": [
+      "attack",
+      "exploit"
+    ],
+    "ant": []
+  },
+  {
+    "word": "red teaming",
+    "pos": "noun",
+    "lead": true,
+    "def": "Testing a system or AI model as an attacker to find weak points before bad actors do.",
+    "ex": [
+      "Red teaming found that the chatbot would reveal private notes."
+    ],
+    "syn": [
+      "testing"
+    ],
+    "ant": []
+  },
+  {
+    "word": "serverless",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Describing cloud computing where the provider manages the servers and you pay only for the work done.",
+    "ex": [
+      "Serverless functions ran the image resize only when someone uploaded a photo."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "edge computing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Processing data close to where it is created, such as on a device or local network, to reduce delay.",
+    "ex": [
+      "Edge computing let the factory camera spot defects without sending video to the cloud."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "IoT",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short for Internet of Things, everyday objects connected to the internet so they can send data or be controlled.",
+    "ex": [
+      "The IoT sensors in the greenhouse report soil moisture every hour."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "smart home",
+    "pos": "noun",
+    "lead": true,
+    "def": "A home with connected devices such as lights, locks, and heating that can be controlled by phone or voice.",
+    "ex": [
+      "Their smart home turns off the lights when everyone leaves."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "smart speaker",
+    "pos": "noun",
+    "lead": true,
+    "def": "A small connected speaker that answers questions, plays music, and controls other devices by voice.",
+    "ex": [
+      "The smart speaker read the weather forecast while I made coffee."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "smart ring",
+    "pos": "noun",
+    "lead": true,
+    "def": "A small wearable ring with sensors that track sleep, heart rate, and activity.",
+    "ex": [
+      "Her smart ring showed that she slept badly for three nights."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "VR",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short for virtual reality, a computer-made world viewed through a headset that fills your sight and hearing.",
+    "ex": [
+      "The VR lesson let students walk through an ancient Roman street."
+    ],
+    "syn": [
+      "virtual reality"
+    ],
+    "ant": []
+  },
+  {
+    "word": "XR",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short for extended reality, a term for virtual, augmented, and mixed reality technologies together.",
+    "ex": [
+      "The XR demo blends digital labels with real machines on the factory floor."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "mixed reality",
+    "pos": "noun",
+    "lead": true,
+    "def": "A technology that places computer-made objects into the real world so you can see and interact with both.",
+    "ex": [
+      "Mixed reality showed a virtual map on top of the real kitchen table."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "spatial computing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Using computers through objects and gestures placed in the space around you, often with a headset.",
+    "ex": [
+      "Spatial computing let the designer drag charts into the room."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "digital twin",
+    "pos": "noun",
+    "lead": true,
+    "def": "A computer model of a real object, building, or system that is updated with live data.",
+    "ex": [
+      "The digital twin of the bridge warned engineers about a weak joint."
+    ],
+    "syn": [
+      "model"
+    ],
+    "ant": []
+  },
+  {
+    "word": "crypto wallet",
+    "pos": "noun",
+    "lead": true,
+    "def": "Software or a device that stores the secret keys needed to send and receive cryptocurrency.",
+    "ex": [
+      "He moved the coins to a crypto wallet that he controls."
+    ],
+    "syn": [
+      "wallet"
+    ],
+    "ant": []
+  },
+  {
+    "word": "cold wallet",
+    "pos": "noun",
+    "lead": true,
+    "def": "A cryptocurrency wallet kept offline, such as on a device or paper, to protect coins from online theft.",
+    "ex": [
+      "A cold wallet kept most of the savings away from the internet."
+    ],
+    "syn": [],
+    "ant": [
+      "hot wallet"
+    ]
+  },
+  {
+    "word": "hot wallet",
+    "pos": "noun",
+    "lead": true,
+    "def": "A cryptocurrency wallet connected to the internet for quick spending or trading, with more risk.",
+    "ex": [
+      "A hot wallet is handy for small amounts but risky for savings."
+    ],
+    "syn": [],
+    "ant": [
+      "cold wallet"
+    ]
+  },
+  {
+    "word": "stablecoin",
+    "pos": "noun",
+    "lead": true,
+    "def": "A cryptocurrency designed to keep a steady value by linking it to a currency such as the US dollar.",
+    "ex": [
+      "The shop accepts a stablecoin that is tied to one US dollar."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "meme coin",
+    "pos": "noun",
+    "lead": true,
+    "def": "A cryptocurrency based on an internet joke or popular figure, often with fast and wild price changes.",
+    "ex": [
+      "The meme coin rose sharply after one famous post and fell just as fast."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "DeFi",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short for decentralized finance, financial services run by software on public blockchains instead of banks.",
+    "ex": [
+      "The DeFi app lets users trade coins without a bank account."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "staking",
+    "pos": "noun",
+    "lead": true,
+    "def": "Locking up cryptocurrency to help run a network and earn rewards in return.",
+    "ex": [
+      "Staking gave her a small return while her coins stayed locked."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "yield farming",
+    "pos": "noun",
+    "lead": true,
+    "def": "Moving cryptocurrency between money apps to chase the highest interest or reward rates, often with high risk.",
+    "ex": [
+      "Yield farming promised high returns, but the new platform vanished in a week."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "rug pull",
+    "pos": "noun",
+    "lead": true,
+    "def": "A crypto scam where the creators take investors' money and suddenly abandon the project.",
+    "ex": [
+      "The token looked popular until the rug pull drained the whole pool."
+    ],
+    "syn": [
+      "scam",
+      "fraud"
+    ],
+    "ant": []
+  },
+  {
+    "word": "HODL",
+    "pos": "verb",
+    "lead": true,
+    "def": "To hold on to cryptocurrency through price drops instead of selling in a panic.",
+    "ex": [
+      "The community told new buyers to HODL through the sharp fall."
+    ],
+    "syn": [
+      "hold",
+      "hold on"
+    ],
+    "ant": []
+  },
+  {
+    "word": "diamond hands",
+    "pos": "noun",
+    "lead": true,
+    "def": "Slang for an investor who keeps holding an asset even when its price drops sharply.",
+    "ex": [
+      "His diamond hands kept him in the coin through the worst month."
+    ],
+    "syn": [],
+    "ant": [
+      "paper hands"
+    ]
+  },
+  {
+    "word": "paper hands",
+    "pos": "noun",
+    "lead": true,
+    "def": "Slang for an investor who sells quickly at the first sign of a price drop.",
+    "ex": [
+      "Paper hands sold the token right before the price turned up again."
+    ],
+    "syn": [],
+    "ant": [
+      "diamond hands"
+    ]
+  },
+  {
+    "word": "to the moon",
+    "pos": "phrase",
+    "lead": true,
+    "def": "A hopeful crypto and stock phrase meaning that a price will rise very high.",
+    "ex": [
+      "The fans shouted to the moon when the coin jumped twenty percent."
+    ],
+    "syn": [
+      "skyrocket",
+      "soar",
+      "shoot up"
+    ],
+    "ant": [
+      "plunge",
+      "crash"
+    ]
+  },
+  {
+    "word": "gas fee",
+    "pos": "noun",
+    "lead": true,
+    "def": "A small payment made to process a transaction on a blockchain network.",
+    "ex": [
+      "The gas fee was higher than the cost of the small transfer itself."
+    ],
+    "syn": [
+      "fee"
+    ],
+    "ant": []
+  },
+  {
+    "word": "tokenomics",
+    "pos": "noun",
+    "lead": true,
+    "def": "The design and rules of a cryptocurrency, including how many coins exist and how they are shared.",
+    "ex": [
+      "The tokenomics gave half the supply to the founding team."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "mocktail",
+    "pos": "noun",
+    "lead": true,
+    "def": "A mixed drink with no alcohol that is made and served like a cocktail.",
+    "ex": [
+      "The bar makes a bright mocktail with lime, mint, and soda."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "zero-proof",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Describing a drink that contains no alcohol, often made to taste like a spirit-based drink.",
+    "ex": [
+      "The cafe now has a zero-proof menu with warm spiced drinks."
+    ],
+    "syn": [
+      "nonalcoholic"
+    ],
+    "ant": [
+      "alcoholic"
+    ]
+  },
+  {
+    "word": "sober curious",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Interested in drinking less alcohol or stopping to see how it affects your health and life.",
+    "ex": [
+      "She is sober curious and tries alcohol-free weeks every month."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "reducetarian",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who tries to eat less meat and animal products without cutting them out fully.",
+    "ex": [
+      "As a reducetarian, he cooks vegetarian meals four days a week."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "climatarian",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who chooses food with a low climate impact, often eating less meat and more plants.",
+    "ex": [
+      "The climatarian menu puts beans and local greens at the center."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "locavore",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who prefers food grown or made close to where they live.",
+    "ex": [
+      "The locavore bought apples and cheese from farms within thirty miles."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "oat milk",
+    "pos": "noun",
+    "lead": true,
+    "def": "A drink made from oats and water, used instead of cow's milk in coffee and cooking.",
+    "ex": [
+      "I switched to oat milk because it foams well in coffee."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "alt milk",
+    "pos": "noun",
+    "lead": true,
+    "def": "Short for alternative milk, a plant-based drink used in place of dairy milk.",
+    "ex": [
+      "The shelf was full of alt milk made from soy, oats, and almonds."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "lab-grown meat",
+    "pos": "noun",
+    "lead": true,
+    "def": "Meat grown from animal cells in a lab instead of taken from a farmed animal.",
+    "ex": [
+      "The restaurant served lab-grown meat in a small tasting portion."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "plant-based meat",
+    "pos": "noun",
+    "lead": true,
+    "def": "A food made from plants that is shaped and flavored to replace meat.",
+    "ex": [
+      "The burger uses plant-based meat that cooks like beef."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "air fryer",
+    "pos": "noun",
+    "lead": true,
+    "def": "A small countertop cooker that uses fast-moving hot air to crisp food with little oil.",
+    "ex": [
+      "The air fryer made crisp chickpeas in twelve minutes."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "meal prep",
+    "pos": "noun",
+    "lead": true,
+    "def": "Preparing several meals or ingredients ahead of time so cooking is easier during a busy week.",
+    "ex": [
+      "Sunday meal prep filled five boxes with rice, beans, and greens."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "poke bowl",
+    "pos": "noun",
+    "lead": true,
+    "def": "A bowl of rice topped with cubed raw fish, vegetables, and a light sauce.",
+    "ex": [
+      "The poke bowl had fresh tuna, cucumber, and a sesame dressing."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "avocado toast",
+    "pos": "noun",
+    "lead": true,
+    "def": "Mashed avocado on toasted bread, often topped with seasonings, egg, or vegetables.",
+    "ex": [
+      "Breakfast was avocado toast with lemon, chili flakes, and a soft egg."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "keto",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Describing a very low-carbohydrate diet that aims to make the body burn fat for fuel.",
+    "ex": [
+      "He tried a keto diet and replaced bread with eggs and greens."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "intermittent fasting",
+    "pos": "noun",
+    "lead": true,
+    "def": "An eating pattern that limits food to set hours or days, with regular periods without eating.",
+    "ex": [
+      "Her intermittent fasting plan allows meals only between noon and eight."
+    ],
+    "syn": [
+      "fasting"
+    ],
+    "ant": []
+  },
+  {
+    "word": "cold brew",
+    "pos": "noun",
+    "lead": true,
+    "def": "Coffee made by soaking ground beans in cold water for many hours, giving a smooth, less acidic drink.",
+    "ex": [
+      "The cafe's cold brew is smooth enough to drink without milk."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "girl dinner",
+    "pos": "noun",
+    "lead": true,
+    "def": "A casual meal of small snacks or bits of food eaten together instead of a full cooked dinner.",
+    "ex": [
+      "Girl dinner was cheese, grapes, crackers, and pickles on one plate."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "girl math",
+    "pos": "noun",
+    "lead": true,
+    "def": "A joking way of reasoning about spending that makes a purchase feel free or cheaper than it is.",
+    "ex": [
+      "By girl math, the dress was free because I paid with a gift card."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "biohacking",
+    "pos": "noun",
+    "lead": true,
+    "def": "Using food, devices, sleep habits, or supplements to try to improve the body and mind.",
+    "ex": [
+      "His biohacking routine includes morning light, cold water, and a sleep tracker."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "nootropic",
+    "pos": "noun",
+    "lead": true,
+    "def": "A supplement or substance taken to try to improve memory, focus, or mental energy.",
+    "ex": [
+      "She read the warnings before trying a nootropic for study days."
+    ],
+    "syn": [
+      "supplement"
+    ],
+    "ant": []
+  },
+  {
+    "word": "sleep hygiene",
+    "pos": "noun",
+    "lead": true,
+    "def": "Habits and conditions that help you sleep well, such as a dark room and a regular bedtime.",
+    "ex": [
+      "Good sleep hygiene means no bright screens right before bed."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "dopamine detox",
+    "pos": "noun",
+    "lead": true,
+    "def": "A short break from exciting habits such as social media and games to reset your focus.",
+    "ex": [
+      "A weekend dopamine detox left him calmer and ready to read again."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "bed rotting",
+    "pos": "noun",
+    "lead": true,
+    "def": "Spending a long time resting in bed, often with snacks and screens, to recover from stress.",
+    "ex": [
+      "After the exams, one day of bed rotting felt like a real reset."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "toxic positivity",
+    "pos": "noun",
+    "lead": true,
+    "def": "Forcing cheerful talk or refusing to allow bad feelings when someone is having a hard time.",
+    "ex": [
+      "Telling her to smile at the funeral was toxic positivity, not kindness."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "trauma dumping",
+    "pos": "noun",
+    "lead": true,
+    "def": "Sharing heavy personal trauma with someone suddenly, often without their agreement or warning.",
+    "ex": [
+      "She set a boundary about trauma dumping after the first group call."
+    ],
+    "syn": [
+      "venting"
+    ],
+    "ant": []
+  },
+  {
+    "word": "therapy speak",
+    "pos": "noun",
+    "lead": true,
+    "def": "Using counseling words and phrases in everyday talk, sometimes in a way that sounds cold or formal.",
+    "ex": [
+      "His message was full of therapy speak instead of a plain apology."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "attachment style",
+    "pos": "noun",
+    "lead": true,
+    "def": "A pattern of how a person relates closely to others, such as feeling secure, anxious, or avoidant.",
+    "ex": [
+      "The book explains how an attachment style can shape a relationship."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "shadow work",
+    "pos": "noun",
+    "lead": true,
+    "def": "The practice of looking at hidden or uncomfortable parts of yourself to understand and accept them.",
+    "ex": [
+      "Her journal helps with shadow work by naming fears she usually hides."
+    ],
+    "syn": [
+      "self-examination",
+      "reflection"
+    ],
+    "ant": [
+      "avoidance",
+      "denial"
+    ]
+  },
+  {
+    "word": "mental health day",
+    "pos": "noun",
+    "lead": true,
+    "def": "A day off work or school to rest and recover your emotional health.",
+    "ex": [
+      "He took a mental health day and spent it walking by the river."
+    ],
+    "syn": [
+      "rest day",
+      "break"
+    ],
+    "ant": []
+  },
+  {
+    "word": "microplastics",
+    "pos": "noun",
+    "lead": true,
+    "def": "Very small pieces of plastic, often from bottles, clothes, and packaging, that spread through water, soil, and food.",
+    "ex": [
+      "The study found microplastics in the river water and in the fish."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "PFAS",
+    "pos": "noun",
+    "lead": true,
+    "def": "A large group of human-made chemicals used in waterproof and non-stick products that break down very slowly.",
+    "ex": [
+      "The town tested its wells for PFAS after the firefighting foam spill."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "fast fashion",
+    "pos": "noun",
+    "lead": true,
+    "def": "Cheap clothing made quickly in large amounts to copy new trends and sold for a short time.",
+    "ex": [
+      "Fast fashion makes a new style affordable but can cost the planet."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "upcycling",
+    "pos": "noun",
+    "lead": true,
+    "def": "Turning old or waste materials into something useful and often more valuable.",
+    "ex": [
+      "Her upcycling project turned old curtains into sturdy tote bags."
+    ],
+    "syn": [
+      "reuse",
+      "recycling"
+    ],
+    "ant": []
+  },
+  {
+    "word": "heat dome",
+    "pos": "noun",
+    "lead": true,
+    "def": "A large area of trapped hot air that stays over a region for many days and raises temperatures sharply.",
+    "ex": [
+      "A heat dome kept the city above forty degrees for a week."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "hepeating",
+    "pos": "noun",
+    "lead": true,
+    "def": "The practice of a man repeating a woman's idea in a meeting as if it were his own.",
+    "ex": [
+      "Her suggestion only gained support after her manager repeated it as hepeating."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "work spouse",
+    "pos": "noun",
+    "lead": true,
+    "def": "A close coworker who shares daily trust, humor, and support much like a partner at home.",
+    "ex": [
+      "They joke that his work spouse knows his schedule better than his family does."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "rage applying",
+    "pos": "noun",
+    "lead": true,
+    "def": "The act of sending many job applications at once out of anger or frustration with a current job.",
+    "ex": [
+      "After the sudden schedule change, her rage applying filled three pages of job leads."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "boomerang employee",
+    "pos": "noun",
+    "lead": true,
+    "def": "A worker who leaves a company and later returns to work there again.",
+    "ex": [
+      "The team welcomed back a boomerang employee who already knew every project."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "hush trip",
+    "pos": "noun",
+    "lead": true,
+    "def": "A trip taken while working remotely without telling coworkers or the employer.",
+    "ex": [
+      "He joined the video call from a beach town during a quiet hush trip."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "meeting fatigue",
+    "pos": "noun",
+    "lead": true,
+    "def": "A feeling of tiredness and low focus caused by too many meetings.",
+    "ex": [
+      "The team moved updates to written notes to ease meeting fatigue."
+    ],
+    "syn": [
+      "exhaustion",
+      "tiredness",
+      "burnout"
+    ],
+    "ant": []
+  },
+  {
+    "word": "zoom fatigue",
+    "pos": "noun",
+    "lead": true,
+    "def": "Tiredness and strain caused by long or frequent video calls.",
+    "ex": [
+      "Short breaks between calls helped the staff reduce zoom fatigue."
+    ],
+    "syn": [
+      "exhaustion",
+      "tiredness",
+      "strain"
+    ],
+    "ant": []
+  },
+  {
+    "word": "context switching",
+    "pos": "noun",
+    "lead": true,
+    "def": "The mental cost of moving quickly from one task or topic to another.",
+    "ex": [
+      "Frequent context switching made it hard to finish the report."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "deep work",
+    "pos": "noun",
+    "lead": true,
+    "def": "Focused, distraction-free work that requires strong concentration and skill.",
+    "ex": [
+      "She blocks two morning hours for deep work with notifications turned off."
+    ],
+    "syn": [
+      "concentration",
+      "focus"
+    ],
+    "ant": []
+  },
+  {
+    "word": "microbreak",
+    "pos": "noun",
+    "lead": true,
+    "def": "A very short pause from work, usually lasting only a few minutes.",
+    "ex": [
+      "A microbreak to stretch your shoulders can ease desk strain."
+    ],
+    "syn": [
+      "break",
+      "pause",
+      "rest"
+    ],
+    "ant": []
+  },
+  {
+    "word": "digital minimalism",
+    "pos": "noun",
+    "lead": true,
+    "def": "A deliberate approach to using only the digital tools and accounts that truly matter.",
+    "ex": [
+      "Digital minimalism led her to delete five apps and keep one calendar."
+    ],
+    "syn": [
+      "simplicity",
+      "restraint",
+      "moderation"
+    ],
+    "ant": [
+      "clutter",
+      "excess"
+    ]
+  },
+  {
+    "word": "digital declutter",
+    "pos": "noun",
+    "lead": true,
+    "def": "The process of cleaning up files, apps, photos, and accounts stored on devices.",
+    "ex": [
+      "A weekend digital declutter cleared old photos and unused downloads."
+    ],
+    "syn": [
+      "cleanup",
+      "clearing",
+      "sweep"
+    ],
+    "ant": [
+      "clutter",
+      "hoarding"
+    ]
+  },
+  {
+    "word": "phubbing",
+    "pos": "noun",
+    "lead": true,
+    "def": "The habit of ignoring people nearby by looking at a phone instead.",
+    "ex": [
+      "His constant phubbing at dinner made the conversation feel empty."
+    ],
+    "syn": [
+      "snub",
+      "neglect"
+    ],
+    "ant": [
+      "attention",
+      "attentiveness"
+    ]
+  },
+  {
+    "word": "nomophobia",
+    "pos": "noun",
+    "lead": true,
+    "def": "The fear or anxiety of being without a mobile phone or unable to use it.",
+    "ex": [
+      "A dead battery on a long trip triggers nomophobia for many travelers."
+    ],
+    "syn": [
+      "anxiety",
+      "fear"
+    ],
+    "ant": []
+  },
+  {
+    "word": "smombie",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who walks through public spaces while staring at a phone and ignoring the street.",
+    "ex": [
+      "A smombie stepped into the bike lane without looking up from the screen."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "text neck",
+    "pos": "noun",
+    "lead": true,
+    "def": "Neck pain and strain caused by looking down at a phone or screen for long periods.",
+    "ex": [
+      "Raising the monitor to eye level helped her avoid text neck."
+    ],
+    "syn": [
+      "strain",
+      "pain",
+      "ache"
+    ],
+    "ant": []
+  },
+  {
+    "word": "doom spending",
+    "pos": "noun",
+    "lead": true,
+    "def": "Spending money freely to cope with stress or worry about the future.",
+    "ex": [
+      "A hard news week led to doom spending on clothes she did not need."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "revenge travel",
+    "pos": "noun",
+    "lead": true,
+    "def": "A strong urge to travel after a long period when travel was blocked or limited.",
+    "ex": [
+      "After years of staying home, revenge travel filled every holiday flight."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "sleepcation",
+    "pos": "noun",
+    "lead": true,
+    "def": "A vacation planned mainly around rest, sleep, and quiet recovery.",
+    "ex": [
+      "She booked a quiet cabin for a sleepcation with no alarms or tours."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "voluntourism",
+    "pos": "noun",
+    "lead": true,
+    "def": "Travel that combines sightseeing with short volunteer work in a local community.",
+    "ex": [
+      "The guide warned that voluntourism can help only when local groups lead it."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "cultural appropriation",
+    "pos": "noun",
+    "lead": true,
+    "def": "The adoption of a culture's symbols, style, or practice without respect or understanding.",
+    "ex": [
+      "Critics called the costume a clear case of cultural appropriation."
+    ],
+    "syn": [
+      "appropriation"
+    ],
+    "ant": []
+  },
+  {
+    "word": "callout culture",
+    "pos": "noun",
+    "lead": true,
+    "def": "A social habit of publicly naming and criticizing someone for a perceived wrong.",
+    "ex": [
+      "The forum tried to balance callout culture with careful and fair discussion."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "stan culture",
+    "pos": "noun",
+    "lead": true,
+    "def": "The intense, highly organized fan culture around a celebrity, band, or creator.",
+    "ex": [
+      "Stan culture can turn a small release into a worldwide trending topic."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "parasocial",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Describing a one-sided relationship in which a viewer feels close to a media figure.",
+    "ex": [
+      "Many listeners form a parasocial bond with the late-night host."
+    ],
+    "syn": [
+      "one-sided"
+    ],
+    "ant": [
+      "mutual",
+      "reciprocal"
+    ]
+  },
+  {
+    "word": "influencer marketing",
+    "pos": "noun",
+    "lead": true,
+    "def": "Promotion of products through trusted online creators and their followers.",
+    "ex": [
+      "The small brand grew fast through influencer marketing on short videos."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "sponsored post",
+    "pos": "noun",
+    "lead": true,
+    "def": "A social media post paid for by a brand and marked as an advertisement.",
+    "ex": [
+      "The creator labeled the video clearly as a sponsored post."
+    ],
+    "syn": [
+      "advertisement",
+      "advertorial",
+      "promotion"
+    ],
+    "ant": []
+  },
+  {
+    "word": "masterclass",
+    "pos": "noun",
+    "lead": true,
+    "def": "An advanced lesson or online course taught by a leading expert.",
+    "ex": [
+      "She signed up for a masterclass on writing short stories."
+    ],
+    "syn": [
+      "course",
+      "seminar",
+      "workshop",
+      "class"
+    ],
+    "ant": []
+  },
+  {
+    "word": "pitch deck",
+    "pos": "noun",
+    "lead": true,
+    "def": "A short set of slides used to present a business idea to investors or partners.",
+    "ex": [
+      "The founders cut their pitch deck from twenty slides to ten."
+    ],
+    "syn": [
+      "presentation"
+    ],
+    "ant": []
+  },
+  {
+    "word": "minimum viable product",
+    "pos": "noun",
+    "lead": true,
+    "def": "The simplest working version of a product that lets a team test an idea with users.",
+    "ex": [
+      "They launched a minimum viable product to learn what customers really needed."
+    ],
+    "syn": [
+      "prototype"
+    ],
+    "ant": []
+  },
+  {
+    "word": "product-market fit",
+    "pos": "noun",
+    "lead": true,
+    "def": "The point at which a product clearly meets a strong demand in its market.",
+    "ex": [
+      "Repeat customers showed the team had finally reached product-market fit."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "pain point",
+    "pos": "noun",
+    "lead": true,
+    "def": "A specific problem or frustration that a customer or user wants solved.",
+    "ex": [
+      "The survey showed that slow checkout was the biggest pain point for shoppers."
+    ],
+    "syn": [
+      "problem",
+      "difficulty",
+      "issue",
+      "frustration"
+    ],
+    "ant": [
+      "solution"
+    ]
+  },
+  {
+    "word": "user journey",
+    "pos": "noun",
+    "lead": true,
+    "def": "The full path a person follows while using a product or service.",
+    "ex": [
+      "The designer drew the user journey from first visit to final purchase."
+    ],
+    "syn": [
+      "path"
+    ],
+    "ant": []
+  },
+  {
+    "word": "landing page",
+    "pos": "noun",
+    "lead": true,
+    "def": "A single web page that a visitor reaches after clicking a link or advertisement.",
+    "ex": [
+      "The new landing page made the sign-up offer clear in one screen."
+    ],
+    "syn": [
+      "webpage"
+    ],
+    "ant": []
+  },
+  {
+    "word": "conversion rate",
+    "pos": "noun",
+    "lead": true,
+    "def": "The share of visitors or leads who complete a desired action such as buying or signing up.",
+    "ex": [
+      "A clearer button raised the conversion rate of the online shop."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "churn rate",
+    "pos": "noun",
+    "lead": true,
+    "def": "The share of customers who stop using a service over a set period.",
+    "ex": [
+      "Better support helped the company lower its monthly churn rate."
+    ],
+    "syn": [
+      "attrition",
+      "turnover"
+    ],
+    "ant": [
+      "retention"
+    ]
+  },
+  {
+    "word": "upsell",
+    "pos": "verb",
+    "lead": true,
+    "def": "To persuade a customer to buy a more expensive item or add extra features.",
+    "ex": [
+      "The clerk tried to upsell the basic plan with extra storage and support."
+    ],
+    "syn": [
+      "upgrade"
+    ],
+    "ant": [
+      "downsell"
+    ]
+  },
+  {
+    "word": "downsell",
+    "pos": "verb",
+    "lead": true,
+    "def": "To offer a customer a cheaper or smaller option after a larger offer is refused.",
+    "ex": [
+      "When the premium plan felt too costly, the sales team chose to downsell."
+    ],
+    "syn": [
+      "downgrade"
+    ],
+    "ant": [
+      "upsell"
+    ]
+  },
+  {
+    "word": "freemium",
+    "pos": "noun",
+    "lead": true,
+    "def": "A business model that gives a basic service free while charging for extra features.",
+    "ex": [
+      "The notes app uses a freemium model with paid themes and cloud storage."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "gig economy",
+    "pos": "noun",
+    "lead": true,
+    "def": "A labor market built on short-term jobs and freelance work rather than full-time jobs.",
+    "ex": [
+      "Drivers and couriers are among the most visible workers in the gig economy."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "passive income",
+    "pos": "noun",
+    "lead": true,
+    "def": "Money earned from an asset or project with little ongoing active work.",
+    "ex": [
+      "Rental income from the small flat became his first source of passive income."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "boreout",
+    "pos": "noun",
+    "lead": true,
+    "def": "A state of low motivation and stress caused by work that is too dull or simple.",
+    "ex": [
+      "Months of data entry left the new hire in a state of boreout."
+    ],
+    "syn": [
+      "boredom",
+      "apathy",
+      "disengagement"
+    ],
+    "ant": [
+      "engagement",
+      "interest"
+    ]
+  },
+  {
+    "word": "impostor syndrome",
+    "pos": "noun",
+    "lead": true,
+    "def": "The persistent feeling that your success is not deserved and that others will find you out.",
+    "ex": [
+      "Even after the award, she struggled with impostor syndrome before each talk."
+    ],
+    "syn": [
+      "doubt",
+      "insecurity",
+      "anxiety"
+    ],
+    "ant": [
+      "confidence"
+    ]
+  },
+  {
+    "word": "analysis paralysis",
+    "pos": "noun",
+    "lead": true,
+    "def": "The inability to make a decision because of too much thinking or too many choices.",
+    "ex": [
+      "Analysis paralysis kept the team comparing tools instead of testing one."
+    ],
+    "syn": [
+      "indecision",
+      "hesitation",
+      "doubt"
+    ],
+    "ant": [
+      "decisiveness",
+      "action"
+    ]
+  },
+  {
+    "word": "decision fatigue",
+    "pos": "noun",
+    "lead": true,
+    "def": "The tiredness that builds after making many choices in a short time.",
+    "ex": [
+      "Choosing dinner after a long workday showed how decision fatigue can hit."
+    ],
+    "syn": [
+      "exhaustion",
+      "tiredness",
+      "strain"
+    ],
+    "ant": []
+  },
+  {
+    "word": "feature creep",
+    "pos": "noun",
+    "lead": true,
+    "def": "The slow addition of too many features to a product until it becomes hard to use.",
+    "ex": [
+      "Feature creep turned a simple timer into an app with twenty confusing menus."
+    ],
+    "syn": [
+      "bloat",
+      "excess",
+      "complexity"
+    ],
+    "ant": [
+      "simplicity",
+      "restraint"
+    ]
+  },
+  {
+    "word": "scope creep",
+    "pos": "noun",
+    "lead": true,
+    "def": "The gradual growth of a project beyond its original goals, time, or budget.",
+    "ex": [
+      "Scope creep added three new pages after the design was already approved."
+    ],
+    "syn": [
+      "expansion",
+      "bloat",
+      "overreach"
+    ],
+    "ant": [
+      "restraint",
+      "focus"
+    ]
+  },
+  {
+    "word": "technical debt",
+    "pos": "noun",
+    "lead": true,
+    "def": "The extra work that builds up when code is written quickly and needs to be cleaned later.",
+    "ex": [
+      "The rushed release left technical debt that slowed every new feature."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "code review",
+    "pos": "noun",
+    "lead": true,
+    "def": "The careful reading of computer code by another person to find mistakes and improve quality.",
+    "ex": [
+      "A friendly code review caught a login bug before the update shipped."
+    ],
+    "syn": [
+      "inspection",
+      "audit",
+      "check"
+    ],
+    "ant": []
+  },
+  {
+    "word": "pair programming",
+    "pos": "noun",
+    "lead": true,
+    "def": "A way of writing software in which two people work on the same code together.",
+    "ex": [
+      "Pair programming helped the junior developer learn the testing tools quickly."
+    ],
+    "syn": [
+      "collaboration",
+      "teamwork",
+      "cooperation"
+    ],
+    "ant": []
+  },
+  {
+    "word": "rubber duck debugging",
+    "pos": "noun",
+    "lead": true,
+    "def": "A method of finding a bug by explaining the code aloud to a patient listener or toy duck.",
+    "ex": [
+      "Rubber duck debugging solved the error before he asked a teammate for help."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "algorithmic bias",
+    "pos": "noun",
+    "lead": true,
+    "def": "Unfair or unequal results that come from the design or data of a computer system.",
+    "ex": [
+      "The audit found algorithmic bias in how the tool ranked job applicants."
+    ],
+    "syn": [
+      "prejudice",
+      "bias",
+      "discrimination"
+    ],
+    "ant": [
+      "fairness",
+      "objectivity",
+      "neutrality"
+    ]
+  },
+  {
+    "word": "zero trust",
+    "pos": "noun",
+    "lead": true,
+    "def": "A security model that checks every person and device before granting access to systems.",
+    "ex": [
+      "The bank adopted zero trust after a stolen password exposed a test server."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "spear phishing",
+    "pos": "noun",
+    "lead": true,
+    "def": "A targeted online scam that sends a fake message to a specific person or team.",
+    "ex": [
+      "The fake invoice looked real, but it was a spear phishing attack."
+    ],
+    "syn": [
+      "phishing"
+    ],
+    "ant": []
+  },
+  {
+    "word": "social engineering",
+    "pos": "noun",
+    "lead": true,
+    "def": "The use of lies or pressure to trick people into sharing private information or access.",
+    "ex": [
+      "The caller used social engineering to learn the office door code."
+    ],
+    "syn": [
+      "manipulation",
+      "deception",
+      "trickery"
+    ],
+    "ant": []
+  },
+  {
+    "word": "dark web",
+    "pos": "noun",
+    "lead": true,
+    "def": "Hidden parts of the internet that require special software and are often linked to crime.",
+    "ex": [
+      "Investigators found the stolen accounts advertised on the dark web."
+    ],
+    "syn": [],
+    "ant": [
+      "clearnet"
+    ]
+  },
+  {
+    "word": "clearnet",
+    "pos": "noun",
+    "lead": true,
+    "def": "The ordinary, public part of the internet that anyone can reach with a normal browser.",
+    "ex": [
+      "The shop sells its products on the clearnet rather than a hidden site."
+    ],
+    "syn": [],
+    "ant": [
+      "dark web"
+    ]
+  },
+  {
+    "word": "deep web",
+    "pos": "noun",
+    "lead": true,
+    "def": "Parts of the internet that search engines do not index, such as private databases.",
+    "ex": [
+      "Library records and medical files sit in the deep web behind login screens."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "pump and dump",
+    "pos": "noun",
+    "lead": true,
+    "def": "A market scam that pushes up a price with false talk and then sells quickly.",
+    "ex": [
+      "Regulators warned that the sudden coin spike looked like a pump and dump."
+    ],
+    "syn": [
+      "fraud",
+      "scam",
+      "scheme"
+    ],
+    "ant": []
+  },
+  {
+    "word": "jomo",
+    "pos": "noun",
+    "lead": true,
+    "def": "The joy of missing out: a calm and happy choice to skip events or online trends.",
+    "ex": [
+      "She turned off alerts for the weekend and felt a quiet jomo."
+    ],
+    "syn": [],
+    "ant": [
+      "fomo"
+    ]
+  },
+  {
+    "word": "subreddit",
+    "pos": "noun",
+    "lead": true,
+    "def": "A topic-based community page inside the Reddit website.",
+    "ex": [
+      "The gardening subreddit shared a simple guide for growing tomatoes."
+    ],
+    "syn": [
+      "forum",
+      "community",
+      "board"
+    ],
+    "ant": []
+  },
+  {
+    "word": "downvote",
+    "pos": "verb",
+    "lead": true,
+    "def": "To click a button that shows you dislike or disagree with an online post or comment.",
+    "ex": [
+      "Readers chose to downvote the rude reply instead of answering it."
+    ],
+    "syn": [
+      "dislike",
+      "disapprove",
+      "object"
+    ],
+    "ant": [
+      "upvote",
+      "approve",
+      "support"
+    ]
+  },
+  {
+    "word": "flame war",
+    "pos": "noun",
+    "lead": true,
+    "def": "A long and heated online argument full of personal attacks.",
+    "ex": [
+      "A small comment about fonts started a flame war in the group."
+    ],
+    "syn": [
+      "argument",
+      "dispute",
+      "quarrel"
+    ],
+    "ant": [
+      "agreement",
+      "peace"
+    ]
+  },
+  {
+    "word": "copypasta",
+    "pos": "noun",
+    "lead": true,
+    "def": "A block of text or joke that internet users copy and paste across many posts.",
+    "ex": [
+      "The funny story became a copypasta that spread through every chat."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "doomposting",
+    "pos": "noun",
+    "lead": true,
+    "def": "The habit of posting constant pessimistic or hopeless messages online.",
+    "ex": [
+      "The group added a kind rule to balance doomposting with useful news."
+    ],
+    "syn": [
+      "pessimism",
+      "complaining",
+      "negativity"
+    ],
+    "ant": [
+      "hopeposting",
+      "optimism"
+    ]
+  },
+  {
+    "word": "hopeposting",
+    "pos": "noun",
+    "lead": true,
+    "def": "The habit of posting upbeat, encouraging messages online to lift other people.",
+    "ex": [
+      "Her daily hopeposting about small wins drew a warm and loyal audience."
+    ],
+    "syn": [
+      "optimism",
+      "encouragement",
+      "positivity"
+    ],
+    "ant": [
+      "doomposting",
+      "pessimism"
+    ]
+  },
+  {
+    "word": "hashtag challenge",
+    "pos": "noun",
+    "lead": true,
+    "def": "An online activity that asks people to post videos or photos with a shared tag.",
+    "ex": [
+      "The dance hashtag challenge spread to schools within a week."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "rage bait",
+    "pos": "noun",
+    "lead": true,
+    "def": "Content made on purpose to make people angry so they react and share it.",
+    "ex": [
+      "The clip was obvious rage bait, yet hundreds of people still commented."
+    ],
+    "syn": [
+      "provocation",
+      "trolling"
+    ],
+    "ant": []
+  },
+  {
+    "word": "engagement farming",
+    "pos": "noun",
+    "lead": true,
+    "def": "The practice of posting empty or shocking content only to get clicks and replies.",
+    "ex": [
+      "Account holders accused the page of engagement farming after ten vague polls."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "ghost kitchen",
+    "pos": "noun",
+    "lead": true,
+    "def": "A cooking space that prepares food for delivery only and has no dining room.",
+    "ex": [
+      "The burger shop runs from a ghost kitchen near the train station."
+    ],
+    "syn": [
+      "cloud kitchen"
+    ],
+    "ant": []
+  },
+  {
+    "word": "cloud kitchen",
+    "pos": "noun",
+    "lead": true,
+    "def": "A delivery-only kitchen that may host several restaurant brands in one space.",
+    "ex": [
+      "Three different menus are cooked in the same cloud kitchen each night."
+    ],
+    "syn": [
+      "ghost kitchen"
+    ],
+    "ant": []
+  },
+  {
+    "word": "food truck",
+    "pos": "noun",
+    "lead": true,
+    "def": "A motor vehicle fitted with a kitchen that sells cooked meals to customers.",
+    "ex": [
+      "The taco food truck parks by the library every Friday at noon."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "pop-up restaurant",
+    "pos": "noun",
+    "lead": true,
+    "def": "A temporary restaurant that opens for a short time in an unusual place.",
+    "ex": [
+      "The chef ran a pop-up restaurant in an old bookshop for one month."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "farm-to-table",
+    "pos": "adjective",
+    "lead": true,
+    "def": "Describing food that travels directly from local farms to the place where it is eaten.",
+    "ex": [
+      "The farm-to-table menu lists the nearby growers of each vegetable."
+    ],
+    "syn": [
+      "local",
+      "fresh"
+    ],
+    "ant": []
+  },
+  {
+    "word": "veganuary",
+    "pos": "noun",
+    "lead": true,
+    "def": "A January challenge in which people try a vegan diet and lifestyle for the month.",
+    "ex": [
+      "She joined veganuary and learned to cook three new bean dishes."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "pescatarian",
+    "pos": "noun",
+    "lead": true,
+    "def": "A person who eats fish and seafood but avoids all other meat.",
+    "ex": [
+      "As a pescatarian, he orders the salmon sandwich instead of the burger."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "carnivore diet",
+    "pos": "noun",
+    "lead": true,
+    "def": "A strict eating plan that includes only animal products such as meat, fish, and eggs.",
+    "ex": [
+      "His doctor warned that the carnivore diet lacks fiber and variety."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "gut health",
+    "pos": "noun",
+    "lead": true,
+    "def": "The condition of the digestive system and the helpful germs that live in it.",
+    "ex": [
+      "Fiber and fermented foods are often linked to better gut health."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "microbiome",
+    "pos": "noun",
+    "lead": true,
+    "def": "The collection of tiny living things that live in and on the human body or another place.",
+    "ex": [
+      "The study compared the gut microbiome of city and farm children."
+    ],
+    "syn": [
+      "flora"
+    ],
+    "ant": []
+  },
+  {
+    "word": "prebiotic",
+    "pos": "noun",
+    "lead": true,
+    "def": "A type of fiber or food that feeds helpful bacteria in the digestive system.",
+    "ex": [
+      "Bananas and oats are simple sources of prebiotic fiber for breakfast."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "adaptogen",
+    "pos": "noun",
+    "lead": true,
+    "def": "A plant or herb said to help the body cope with stress and tiredness.",
+    "ex": [
+      "The tea lists ashwagandha as an adaptogen for calm evenings."
+    ],
+    "syn": [
+      "herb"
+    ],
+    "ant": []
+  },
+  {
+    "word": "functional food",
+    "pos": "noun",
+    "lead": true,
+    "def": "A food or drink that adds health benefits beyond basic nutrition.",
+    "ex": [
+      "The label markets the yogurt as a functional food with extra protein."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "cold plunge",
+    "pos": "noun",
+    "lead": true,
+    "def": "A short soak in very cold water, often used for recovery after exercise.",
+    "ex": [
+      "The athlete takes a cold plunge after long training runs to reduce soreness."
+    ],
+    "syn": [
+      "immersion",
+      "dip"
+    ],
+    "ant": []
+  },
+  {
+    "word": "breathwork",
+    "pos": "noun",
+    "lead": true,
+    "def": "The practice of controlled breathing to calm the body or improve focus.",
+    "ex": [
+      "Five minutes of breathwork helped her settle before the interview."
+    ],
+    "syn": [
+      "breathing",
+      "meditation"
+    ],
+    "ant": []
+  },
+  {
+    "word": "mobility work",
+    "pos": "noun",
+    "lead": true,
+    "def": "Gentle exercise that improves how freely a joint or muscle can move.",
+    "ex": [
+      "He adds ten minutes of mobility work before lifting weights."
+    ],
+    "syn": [
+      "stretching",
+      "exercise",
+      "movement"
+    ],
+    "ant": [
+      "stiffness",
+      "inactivity"
+    ]
+  },
+  {
+    "word": "zone 2 training",
+    "pos": "noun",
+    "lead": true,
+    "def": "Steady exercise at a gentle pace where a person can still hold a conversation.",
+    "ex": [
+      "Her zone 2 training is a slow hour on the bike twice a week."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "body recomposition",
+    "pos": "noun",
+    "lead": true,
+    "def": "The goal of gaining muscle and losing fat at the same time.",
+    "ex": [
+      "Strength work and protein meals supported her body recomposition over a year."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "progressive overload",
+    "pos": "noun",
+    "lead": true,
+    "def": "The training method of slowly adding weight, reps, or effort over time.",
+    "ex": [
+      "Progressive overload means lifting a little more each week, not every day."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "active recovery",
+    "pos": "noun",
+    "lead": true,
+    "def": "Light movement such as walking or swimming that helps the body heal between hard workouts.",
+    "ex": [
+      "A slow swim is her favorite kind of active recovery on rest days."
+    ],
+    "syn": [
+      "recovery",
+      "rest"
+    ],
+    "ant": []
+  },
+  {
+    "word": "blue light glasses",
+    "pos": "noun",
+    "lead": true,
+    "def": "Eyeglasses with lenses that filter some blue light from screens.",
+    "ex": [
+      "She wears blue light glasses during late shifts at the computer."
+    ],
+    "syn": [
+      "glasses",
+      "spectacles"
+    ],
+    "ant": []
+  },
+  {
+    "word": "weighted blanket",
+    "pos": "noun",
+    "lead": true,
+    "def": "A heavy quilt or blanket used to create gentle pressure that some people find calming.",
+    "ex": [
+      "The weighted blanket helps him settle down before sleep on busy days."
+    ],
+    "syn": [
+      "blanket",
+      "quilt"
+    ],
+    "ant": []
+  },
+  {
+    "word": "white noise machine",
+    "pos": "noun",
+    "lead": true,
+    "def": "A device that plays steady soft sound to cover noise and help sleep or focus.",
+    "ex": [
+      "A white noise machine masks the street traffic outside the bedroom."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "sound bath",
+    "pos": "noun",
+    "lead": true,
+    "def": "A group session in which people rest while listening to calming instruments and voices.",
+    "ex": [
+      "The studio holds a sound bath with singing bowls every Sunday evening."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "forest bathing",
+    "pos": "noun",
+    "lead": true,
+    "def": "The practice of walking slowly in a forest to relax and notice nature.",
+    "ex": [
+      "Forest bathing helped the office team slow down after a hard week."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "flotation tank",
+    "pos": "noun",
+    "lead": true,
+    "def": "A large closed tub filled with warm salt water in which a person floats in the dark.",
+    "ex": [
+      "An hour in the flotation tank left her muscles loose and her mind quiet."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "sauna blanket",
+    "pos": "noun",
+    "lead": true,
+    "def": "A heated wrap that a person lies inside to sweat and relax like a sauna.",
+    "ex": [
+      "He uses a sauna blanket after swimming to warm up and unwind."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "red light therapy",
+    "pos": "noun",
+    "lead": true,
+    "def": "Treatment with low levels of red or near-infrared light aimed at the skin or muscles.",
+    "ex": [
+      "The clinic offers red light therapy for sore joints and skin care."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "cryotherapy",
+    "pos": "noun",
+    "lead": true,
+    "def": "The use of extreme cold for a short time to treat pain or help recovery.",
+    "ex": [
+      "The sports center added cryotherapy for runners with sore legs."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "compression therapy",
+    "pos": "noun",
+    "lead": true,
+    "def": "Treatment that applies steady pressure to the legs or arms to improve blood flow.",
+    "ex": [
+      "The nurse explained how compression therapy can ease swollen ankles."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "deep tissue massage",
+    "pos": "noun",
+    "lead": true,
+    "def": "A strong massage that works on deeper layers of muscle and connective tissue.",
+    "ex": [
+      "A deep tissue massage released the knot in his shoulder after weeks of typing."
+    ],
+    "syn": [
+      "massage"
+    ],
+    "ant": []
+  },
+  {
+    "word": "reiki",
+    "pos": "noun",
+    "lead": true,
+    "def": "A gentle healing practice in which a practitioner places hands lightly on or near the body.",
+    "ex": [
+      "She tried reiki for relaxation and found the quiet room restful."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "adaptogenic tea",
+    "pos": "noun",
+    "lead": true,
+    "def": "A hot drink made with herbs that are said to help the body handle stress.",
+    "ex": [
+      "He drinks adaptogenic tea after work instead of a second coffee."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "golden milk",
+    "pos": "noun",
+    "lead": true,
+    "def": "A warm drink of milk, turmeric, and spices, often served as a caffeine-free latte.",
+    "ex": [
+      "A cup of golden milk with cinnamon became her evening ritual."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "matcha latte",
+    "pos": "noun",
+    "lead": true,
+    "def": "A drink made from whisked green matcha powder and milk or a milk substitute.",
+    "ex": [
+      "She ordered a matcha latte with oat milk at the small cafe."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "nitro cold brew",
+    "pos": "noun",
+    "lead": true,
+    "def": "Cold coffee served from a tap with nitrogen gas for a smooth, foamy texture.",
+    "ex": [
+      "The cafe pours nitro cold brew on tap and serves it without ice."
+    ],
+    "syn": [
+      "cold brew"
+    ],
+    "ant": []
+  },
+  {
+    "word": "almond milk",
+    "pos": "noun",
+    "lead": true,
+    "def": "A white drink made by blending almonds with water, used like dairy milk.",
+    "ex": [
+      "He switched to almond milk in his porridge and coffee."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "soy milk",
+    "pos": "noun",
+    "lead": true,
+    "def": "A plant-based drink made from soybeans and water, used as a milk substitute.",
+    "ex": [
+      "Soy milk gives the smoothie enough protein without any dairy."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "cashew milk",
+    "pos": "noun",
+    "lead": true,
+    "def": "A creamy drink made from soaked cashews and water, used like milk.",
+    "ex": [
+      "Cashew milk makes the soup rich without adding cream."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "pea milk",
+    "pos": "noun",
+    "lead": true,
+    "def": "A plant-based milk made from yellow peas, often chosen for its protein content.",
+    "ex": [
+      "Pea milk works well in coffee because it does not split easily."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "hemp milk",
+    "pos": "noun",
+    "lead": true,
+    "def": "A plant-based drink made from hemp seeds and water, used as a milk substitute.",
+    "ex": [
+      "Hemp milk has a mild nutty taste that suits cereal and smoothies."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "barista blend",
+    "pos": "noun",
+    "lead": true,
+    "def": "A plant-based milk made to froth well in coffee and other hot drinks.",
+    "ex": [
+      "The barista blend foams nicely for a cappuccino without dairy."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "third wave coffee",
+    "pos": "noun",
+    "lead": true,
+    "def": "A movement that treats coffee like fine wine, focusing on origin, flavor, and careful brewing.",
+    "ex": [
+      "The small roaster explains the farm behind every bag in third wave coffee."
+    ],
+    "syn": [
+      "specialty coffee"
+    ],
+    "ant": []
+  },
+  {
+    "word": "specialty coffee",
+    "pos": "noun",
+    "lead": true,
+    "def": "High-quality coffee judged for its clear flavor and careful growing and roasting.",
+    "ex": [
+      "The menu describes each specialty coffee by its farm and tasting notes."
+    ],
+    "syn": [
+      "third wave coffee"
+    ],
+    "ant": []
+  },
+  {
+    "word": "pour-over",
+    "pos": "noun",
+    "lead": true,
+    "def": "A method of making coffee by slowly pouring hot water over grounds in a filter.",
+    "ex": [
+      "A pour-over takes three minutes and gives a clean, bright cup."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "aeropress",
+    "pos": "noun",
+    "lead": true,
+    "def": "A small portable device that uses air pressure to brew a strong cup of coffee.",
+    "ex": [
+      "He packs the aeropress for camping trips and makes coffee at dawn."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "french press",
+    "pos": "noun",
+    "lead": true,
+    "def": "A glass or metal pot with a mesh plunger used to steep and strain coffee grounds.",
+    "ex": [
+      "The french press on the counter is big enough for four mugs."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "espresso martini",
+    "pos": "noun",
+    "lead": true,
+    "def": "A cocktail made with espresso, coffee liqueur, and vodka, usually served with a foamy top.",
+    "ex": [
+      "The bar lists an espresso martini as its most ordered dessert drink."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "dry january",
+    "pos": "noun",
+    "lead": true,
+    "def": "A public health campaign in which people give up alcohol for the month of January.",
+    "ex": [
+      "Friends joined dry january and planned a walk instead of a pub night."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "sober october",
+    "pos": "noun",
+    "lead": true,
+    "def": "A challenge in which people avoid alcohol for the whole month of October.",
+    "ex": [
+      "He tried sober october last year and slept better within two weeks."
+    ],
+    "syn": [],
+    "ant": []
+  },
+  {
+    "word": "non-alcoholic beer",
+    "pos": "noun",
+    "lead": true,
+    "def": "Beer made with little or no alcohol, often brewed to keep the malt flavor.",
+    "ex": [
+      "The pub now serves non-alcoholic beer alongside its regular taps."
+    ],
+    "syn": [],
+    "ant": []
   }
 ]

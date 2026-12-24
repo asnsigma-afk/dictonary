@@ -8,10 +8,11 @@ Unzip the release, open the `Lexicon` folder, and run `Lexicon.exe`. The app is 
 
 ## What is inside
 
-- 202,009 words and 270,201 senses from WordNet 3.1, Webster's Revised Unabridged Dictionary (1913), Open English WordNet 2025+, and 2,264 curated entries for modern and common words. IPA pronunciations come from the CMU Pronouncing Dictionary.
+- 202,386 words and 270,578 senses from WordNet 3.1, Webster's Revised Unabridged Dictionary (1913), Open English WordNet 2025+, and 2,643 curated entries for modern and common words. IPA pronunciations come from the CMU Pronouncing Dictionary.
 - Clean first-sense definitions and examples for general vocabulary, including the top 5,000 frequency-ranked English words.
 - Instant search with prefix and typo suggestions, inflection handling, Browse A–Z, Word of the Day, Saved words, Recently viewed, Surprise me, copy definition, and OS speech.
 - Light and dark themes: a clear **Dark mode** toggle in the top bar switches theme. Your choice is saved on this computer and restored on the next launch; first start follows the system theme.
+- **Synonyms & antonyms** panel at the top of each entry, with clickable word chips. It leads with 417 curated thesaurus records for common words, plus 379 new modern entries; 158 of them have accurate synonyms and 67 have accurate antonyms. Every chip opens a real entry.
 - Keyboard focus handling, screen-reader announcements, reduced-motion support, high-contrast focus rings, and layouts checked at 1000 px and 1280 px in both themes.
 - Optional **online extras** in each entry: word origin, Wiktionary recordings, extra examples, homophones, and rhymes. Online extras stay off until you select **Explore online extras**.
 - **Look up online** for missing words: the no-results page offers definitions and examples from Open Dictionary API, plus rhymes from Datamuse. Nothing is sent until you click.
@@ -42,7 +43,7 @@ npm run package:win
 Outputs:
 
 - `release/Lexicon/Lexicon.exe`
-- `release/Lexicon-1.2.0-win-x64.zip`
+- `release/Lexicon-1.3.0-win-x64.zip`
 
 For local development:
 
@@ -54,10 +55,17 @@ npm run preview    # http://127.0.0.1:4173 browser preview
 
 ## Verification
 
-- Dictionary data checks pass for 202,009 words, 270,201 senses, inflection fallbacks, curated examples, and filtered reference-only entries.
-- Headless Electron checks pass for the light and dark themes at 1000 px and 1280 px, overflow, dark-theme contrast, theme toggle and persistence, online extras, missing-word lookup (mocked and live), and mocked API-key flows.
-- Packaged `app.asar` is exercised with Electron on Linux, and the Windows executable is built and smoke tested natively on a GitHub Actions Windows x64 runner, including the theme toggle, theme persistence, and online lookup opt-in.
-- The release zip is tested for integrity, and its `app.asar` hash matches the unpacked release.
+Run the permanent regression tests from the repository root:
+
+```bash
+npm run build:data   # rebuild data/lexicon.json first if data changed
+npm test             # data tests, then UI tests in Electron
+```
+
+- `npm run test:data` checks the dictionary count (202,386 words, 270,578 senses), metadata, pinned vendor checksum, clean definitions and headwords, required and modern words, curated examples, synonyms and antonyms, chip targets that exist, inflection fallbacks, suggestions, search, Browse, random word, and Word of the Day.
+- `npm run test:ui` starts Electron with a temporary profile and checks the app count, the Dark mode toggle, saved theme choice across reloads, system-theme fallback, the Synonyms & antonyms panel and chip navigation, no horizontal overflow at 1000 px and 1280 px in dark and light themes, and online lookup success, error, retry, and empty states with mocked network responses, with no page errors.
+- Both tests run automatically in the `Regression tests` workflow for pushes and pull requests, and `npm test` runs before packaging in the Windows release workflow.
+- `scripts/smoke-win.js` also checks the packaged Windows executable on a GitHub Actions Windows x64 runner, including the word count, theme toggle and persistence, online lookup opt-in, and the Synonyms & antonyms panel.
 
 ## Project layout
 
@@ -77,6 +85,11 @@ scripts/build-data.js    Offline bundle builder
 scripts/vendor/          Pinned open dictionary extract and attribution
 scripts/package-win.js   Windows packager, icon/version metadata, zip check
 scripts/smoke-win.js     Native Windows CDP smoke test
+data/extras.json         Curated modern and common words (2,643 records)
+data/relations.json      Curated thesaurus for 417 common headwords
+scripts/lib/cdp.js       Shared Chromium DevTools client for UI tests
+tests/data.test.js       Permanent dictionary data regression tests
+tests/ui.test.js         Permanent Electron UI regression tests
 ```
 
 ## Credits and license
