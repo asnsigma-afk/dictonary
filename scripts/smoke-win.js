@@ -10,9 +10,11 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { openCdpPage } = require('./lib/cdp');
+const counts = require('./lib/counts');
 
 const exePath = path.resolve(process.argv[2] || path.join('release', 'Lexicon', 'Lexicon.exe'));
 const port = Number(process.env.LEXICON_SMOKE_PORT) || 9333;
+const expectedCount = `${new Intl.NumberFormat('en-US').format(counts.wordCount)} words`;
 
 if (process.platform !== 'win32' && !process.env.LEXICON_SMOKE_ALLOW_ANY) {
   console.error('This smoke test is for Windows. Set LEXICON_SMOKE_ALLOW_ANY=1 to try it elsewhere.');
@@ -222,7 +224,7 @@ async function main() {
     const checks = [
       ['window opens and title is set', /Lexicon/.test(home.title)],
       ['hero word renders', home.hero.length > 0],
-      ['word count is complete', home.count === '202,386 words'],
+      ['word count is complete', home.count === expectedCount],
       ['theme toggle is present', (home.theme === 'light' || home.theme === 'dark') && home.hasThemeToggle === true],
       ['synonyms and antonyms panel leads with curated words', relations.panel === true && relations.title === 'Synonyms & antonyms' && relations.beforeGroups === true && relations.syn.includes('glad') && relations.ant.includes('sad')],
       ['IPC bridge is exposed', home.bridge === 'function'],

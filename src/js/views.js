@@ -196,6 +196,18 @@ function renderGroup(group) {
     </section>`;
 }
 
+function renderRelationChip(word, relKey, variant) {
+  if (variant === 'panel') {
+    return `<button class="rel-chip rel-chip--${relKey}" type="button" data-word="${esc(word)}"><span>${esc(word)}</span>${icon('arrow-up-right')}</button>`;
+  }
+  return `<button class="chip" type="button" data-word="${esc(word)}">${esc(word)}</button>`;
+}
+
+function renderRelationMore(relId, total, limit, expanded) {
+  if (total <= limit) return '';
+  return `<button class="show-more${expanded ? ' is-expanded' : ''}" type="button" data-action="toggle-rel" data-rel="${esc(relId)}" aria-expanded="${expanded}">${icon('chevron-down')}<span>${expanded ? 'Show fewer' : `Show all ${total}`}</span></button>`;
+}
+
 function renderRail(entry, key, total) {
   const stats = [];
   if (entry.syl) {
@@ -223,10 +235,8 @@ function renderRail(entry, key, total) {
     const limit = REL_PREVIEW_LIMITS[relKey] || 8;
     const expanded = state.expandedRels.has(relKey);
     const shown = expanded ? list : list.slice(0, limit);
-    const chips = shown.map((word) => `<button class="chip" type="button" data-word="${esc(word)}">${esc(word)}</button>`).join('');
-    const more = list.length > limit
-      ? `<button class="show-more${expanded ? ' is-expanded' : ''}" type="button" data-action="toggle-rel" data-rel="${esc(relKey)}" aria-expanded="${expanded}">${icon('chevron-down')}<span>${expanded ? 'Show fewer' : `Show all ${list.length}`}</span></button>`
-      : '';
+    const chips = shown.map((word) => renderRelationChip(word, relKey, 'rail')).join('');
+    const more = renderRelationMore(relKey, list.length, limit, expanded);
     return `
       <div class="rail-section">
         <p class="rail-label">${esc(label)}<span>${list.length}</span></p>
@@ -256,10 +266,8 @@ function renderWordRelations(entry) {
     const relId = `panel-${kind}`;
     const expanded = state.expandedRels.has(relId);
     const shown = expanded ? list : list.slice(0, limit);
-    const chips = shown.map((word) => `<button class="rel-chip rel-chip--${kind}" type="button" data-word="${esc(word)}"><span>${esc(word)}</span>${icon('arrow-up-right')}</button>`).join('');
-    const more = list.length > limit
-      ? `<button class="show-more rel-more${expanded ? ' is-expanded' : ''}" type="button" data-action="toggle-rel" data-rel="${relId}" aria-expanded="${expanded}">${icon('chevron-down')}<span>${expanded ? 'Show fewer' : `Show all ${list.length}`}</span></button>`
-      : '';
+    const chips = shown.map((word) => renderRelationChip(word, kind, 'panel')).join('');
+    const more = renderRelationMore(relId, list.length, limit, expanded);
     return `
       <div class="relations-col relations-col--${kind}">
         <p class="relations-label">${icon(kind === 'syn' ? 'sparkle' : 'opposite')}<span>${label}</span><strong>${list.length}</strong></p>
