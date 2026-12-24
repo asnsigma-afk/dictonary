@@ -21,13 +21,14 @@ if (!fs.existsSync(DATA_FILE)) {
   throw new Error('data/lexicon.json is missing. Run `npm run build:data` first.');
 }
 
-const EXPECTED_WORDS = 202386;
-const EXPECTED_SENSES = 270578;
-const EXPECTED_EXTRAS_RECORDS = 2643;
-const EXPECTED_EXTRAS_ADDED = 2455;
-const EXPECTED_RELATIONS = 417;
-const EXPECTED_VENDOR_ADDED = 54231;
-const EXPECTED_VENDOR_SENSES = 60895;
+const counts = require('../scripts/lib/counts');
+const EXPECTED_WORDS = counts.wordCount;
+const EXPECTED_SENSES = counts.senseCount;
+const EXPECTED_EXTRAS_RECORDS = counts.extrasRecords;
+const EXPECTED_EXTRAS_ADDED = counts.extrasAdded;
+const EXPECTED_RELATIONS = counts.curatedRelations;
+const EXPECTED_VENDOR_ADDED = counts.vendorAdded;
+const EXPECTED_VENDOR_SENSES = counts.vendorSenses;
 const VENDOR_SHA256 = '688939ede847d453bdfa3579f77f359923723b6b76f18af4bb6ddafbe7759554';
 
 const { Lexicon, normalize } = require('../src/lib/lexicon');
@@ -89,7 +90,7 @@ test('static counts and version copy match the built bundle', () => {
 
   assert.ok(indexHtml.includes(`${words} words`), 'src/index.html sidebar count is stale');
   assert.ok(indexHtml.includes(`Lexicon ${minor} · Offline first`), 'src/index.html version copy is stale');
-  assert.ok(smoke.includes(`${words} words`), 'scripts/smoke-win.js expected count is stale');
+  assert.ok(smoke.includes('counts.wordCount'), 'scripts/smoke-win.js should read the shared expected count');
   assert.ok(readme.includes(`${words} words`), 'README word count is stale');
   assert.ok(readme.includes(`${senses} senses`), 'README sense count is stale');
   assert.ok(readme.includes(`${extrasCount} curated entries`), 'README curated entry count is stale');
