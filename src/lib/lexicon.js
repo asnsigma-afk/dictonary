@@ -449,7 +449,10 @@ class Lexicon {
     const preferred = rawLower && PREFER_BASE[q] && this.entries[PREFER_BASE[q]] ? PREFER_BASE[q] : null;
     if (preferred) push(preferred);
     const exact = Boolean(this.entries[q]) && !preferred;
-    if (exact) push(q);
+    // Rare exact words (many new Wiktionary entries have no frequency rank)
+    // must not hide a common typo correction, for example helo -> hello.
+    const exactIsRare = exact && this.freqOf(q) < 5;
+    if (exact && !exactIsRare) push(q);
 
     // If typing an inflected form, offer its base word first (uses -> use).
     let inflected = Boolean(preferred);
@@ -477,7 +480,7 @@ class Lexicon {
     // or when the prefix matches are rare and a much more common correction
     // exists ("teh" -> the, "helo" -> hello, "gud" -> good).
     let fuzzyKeys = [];
-    if (!exact && !inflected) {
+    if ((!exact || exactIsRare) && !inflected) {
       const f = this.fuzzy(q, max);
       if (f.length) {
         const topPrefixFreq = matches.length ? this.freqOf(matches[0]) : 0;
@@ -492,13 +495,33 @@ class Lexicon {
     }
     // A close, known extension of what the user typed ("perfum" -> perfume)
     // should lead before typo corrections.
-    if (fuzzyKeys.length) {
-      for (const key of matches) {
+    const closeKeys = fuzzyKeys.length
+      ? matches.filter((key) => {
         const extra = key.length - q.length;
-        if (extra > 0 && extra <= 2 && this.freqOf(key) >= 3) push(key);
+        return extra > 0 && extra <= 2 && this.freqOf(key) >= 3;
+      })
+      : [];
+    if (exactIsRare) {
+      // Only a common correction may lead before a rare exact word. Other rare
+      // fuzzy neighbours must not push the exact word out, or hide it entirely.
+      const commonFuzzy = fuzzyKeys.length > 0
+        && this.freqOf(fuzzyKeys[0]) >= 30
+        && this.freqOf(fuzzyKeys[0]) > this.freqOf(q)
+        && editDistance(q, fuzzyKeys[0], 2) <= 1;
+      if (commonFuzzy) {
+        push(fuzzyKeys[0]);
+        push(q);
+        for (const key of closeKeys) push(key);
+        for (const key of fuzzyKeys.slice(1)) push(key);
+      } else {
+        push(q);
+        for (const key of closeKeys) push(key);
+        for (const key of fuzzyKeys) push(key);
       }
+    } else {
+      for (const key of closeKeys) push(key);
+      for (const key of fuzzyKeys) push(key);
     }
-    for (const key of fuzzyKeys) push(key);
     for (const key of matches) push(key);
     return out;
   }
@@ -683,12 +706,15 @@ class Lexicon {
     // matches exist ("teh" also starts Tehran; "helo" starts helot).
     let suggestions = [];
     const aliasKey = APOSTROPHE_FIXES[q] || PHRASE_FIXES[q];
-    const hasExactOrBase = Boolean(this.entries[q]) || Boolean(aliasKey && this.entries[aliasKey]) || this.inflectionBases(q).length > 0;
+    const exactEntry = this.entries[q];
+    const exactIsCommon = Boolean(exactEntry) && this.freqOf(q) >= 5;
+    const hasExactOrBase = exactIsCommon || Boolean(aliasKey && this.entries[aliasKey]) || this.inflectionBases(q).length > 0;
     if (!hasExactOrBase) {
       const f = this.fuzzy(q, 6);
       if (f.length) {
         const topPrefixFreq = keys.length ? this.freqOf(keys[0]) : 0;
-        if (!keys.length || (topPrefixFreq < 5 && this.freqOf(f[0]) >= 30)) {
+        const closeCorrection = !exactEntry || editDistance(q, f[0], 2) <= 1;
+        if (!keys.length || (closeCorrection && topPrefixFreq < 5 && this.freqOf(f[0]) >= 30)) {
           suggestions = f.map((k) => this.preview(k)).filter(Boolean);
         }
       }

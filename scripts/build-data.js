@@ -3,19 +3,19 @@
 
 /**
  * Builds the offline dictionary bundle from WordNet 3.1, the CMU Pronouncing
- * Dictionary, and a small curated set of modern and function words.
+ * Dictionary, an open dictionary extract, an English Wiktionary extract, and a
+ * curated set of modern and function words.
  *
  * Output: data/lexicon.json
  */
 
 const fs = require('fs');
 const path = require('path');
-const zlib = require('zlib');
-const crypto = require('crypto');
 const wordnet = require('wordnet-db');
 const cmu = require('cmu-pronouncing-dictionary').dictionary;
 const { IRREGULAR } = require('../src/lib/lexicon');
 const { loadCuratedRelations, filterEntryRelations } = require('./lib/relations');
+const { loadVendorSource } = require('./lib/vendor');
 
 const ROOT = path.resolve(__dirname, '..');
 const DICT_DIR = wordnet.path;
@@ -25,6 +25,10 @@ const RELATIONS_FILE = path.join(ROOT, 'data', 'relations.json');
 const VENDOR_FILE = path.join(ROOT, 'scripts', 'vendor', 'dictionary-extras.jsonl.gz');
 // SHA-256 of the pinned open dictionary extract (see scripts/vendor/README).
 const VENDOR_SHA256 = '688939ede847d453bdfa3579f77f359923723b6b76f18af4bb6ddafbe7759554';
+const WIKTIONARY_FILE = path.join(ROOT, 'scripts', 'vendor', 'wiktionary-extras.jsonl.gz');
+// SHA-256 of the compact English Wiktionary extract (see scripts/vendor/README).
+const WIKTIONARY_SHA256 = '3e8cb78969b0aab26704c822721c05ab1668f214b540f4aebe84f042bded9bd1';
+
 
 const POS_FILES = [
   { file: 'noun', pos: 'noun' },
@@ -741,136 +745,44 @@ if (fs.existsSync(EXTRAS_FILE)) {
 // are not already in the bundle are added. Reference-only rows are dropped.
 // ---------------------------------------------------------------------------
 
-let vendorAdded = 0;
-let vendorSkipped = 0;
-let vendorSenses = 0;
-const VENDOR_POS = new Set([
-  'noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition',
-  'conjunction', 'interjection', 'article', 'determiner', 'contraction',
-  'phrase', 'numeral', 'suffix', 'prefix',
-]);
-// Reference-only rows ("pl. of Child.", "imp. of Run.", "a. & n. from
-// Preside.") point at another headword and add no meaning of their own.
-const VENDOR_REFERENCE_DEF = /^(?:see\s|see also\s|alt\.\s+of\s|same as\s|variant of\s|cf\.\s|(?:pl|sing|pret|pres|imp|part|pass|vb|obs)\.\s|p\.\s*p\.|p\.\s*pr\.|a\.\s*(?:&|and)|n\.\s+sing\.|of\s+[A-Z][\w'-]*\.?$|from\s+[A-Z][\w-]*\.?$)/i;
+const vendorStats = loadVendorSource({
+  filePath: VENDOR_FILE,
+  sha256: VENDOR_SHA256,
+  label: 'Open dictionary extract',
+  entries,
+  ensureEntry,
+  normalize,
+  irregular: IRREGULAR,
+  sourceOrder: ['oewn', 'webster'],
+  sourceOf: (row) => (row.source === 'oewn' ? 'oewn' : 'webster'),
+  preferredDisplaySource: 'oewn',
+  firstPosSource: 'oewn',
+});
+const vendorAdded = vendorStats.added;
+const vendorSkipped = vendorStats.skipped;
+const vendorSenses = vendorStats.senses;
 
-function cleanVendorDefinition(raw) {
-  let text = String(raw ?? '')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&amp;/g, '&')
-    .replace(/\{\d+\}/g, '')
-    .replace(/&c\./gi, 'etc.')
-    .replace(/^[;,]+\s*/, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (text.length > 520) {
-    const cut = text.slice(0, 520);
-    const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
-    text = `${end > 260 ? cut.slice(0, end + 1) : cut.trim()} …`;
-  }
-  return text;
-}
+// ---------------------------------------------------------------------------
+// Add English Wiktionary extras (Kaikki.org extract, CC BY-SA 4.0). The pinned
+// compact file holds clean single-word and hyphenated senses. Reference-only
+// and rare rows are already filtered out by scripts/extract-wiktionary.js; the
+// shared vendor loader runs the same checksum, cleaning, and guard rules here.
+// ---------------------------------------------------------------------------
 
-function isUsableVendorWord(raw) {
-  if (!raw || raw.length > 60) return false;
-  if (raw.split(/\s+/).length > 6) return false;
-  if (/[<>{}[\]|,;:!?()"=+*#@\\/\t\r\n]/.test(raw)) return false;
-  if (!/\p{L}/u.test(raw)) return false;
-  if (/^[-.]|[-.]$/.test(raw) || /\.\s/.test(raw) || /^'+$/.test(raw)) return false;
-  return true;
-}
-
-if (fs.existsSync(VENDOR_FILE)) {
-  const compressed = fs.readFileSync(VENDOR_FILE);
-  const digest = crypto.createHash('sha256').update(compressed).digest('hex');
-  if (VENDOR_SHA256 && digest !== VENDOR_SHA256) {
-    console.error('ERROR: vendor dictionary checksum mismatch.');
-    console.error(`  expected ${VENDOR_SHA256}`);
-    console.error(`  got      ${digest}`);
-    process.exit(1);
-  }
-
-  const vendorEntries = new Map();
-  for (const line of zlib.gunzipSync(compressed).toString('utf8').split(/\r?\n/)) {
-    if (!line.trim()) continue;
-    let row;
-    try { row = JSON.parse(line); } catch { vendorSkipped += 1; continue; }
-    const rawWord = String(row.word ?? '').trim();
-    const key = normalize(rawWord);
-    if (!key || entries.has(key) || !isUsableVendorWord(rawWord)) {
-      vendorSkipped += 1;
-      continue;
-    }
-    // Keep the inflection fallback (children -> child, went -> go): an exact
-    // "pl. of" or "imp. of" vendor entry would hide the real base entry.
-    const irregularBases = IRREGULAR[key];
-    if (irregularBases && irregularBases.some((base) => entries.has(base))) {
-      vendorSkipped += 1;
-      continue;
-    }
-    const def = cleanVendorDefinition(row.definition);
-    if (def.length < 10 || VENDOR_REFERENCE_DEF.test(def)) {
-      vendorSkipped += 1;
-      continue;
-    }
-    let pos = typeof row.pos === 'string' ? row.pos.toLowerCase().trim() : '';
-    if (!pos) {
-      if (/contraction|abbreviat/i.test(def)) pos = 'contraction';
-      else if (/\s/.test(rawWord)) pos = 'phrase';
-      else { vendorSkipped += 1; continue; }
-    }
-    if (!VENDOR_POS.has(pos)) {
-      vendorSkipped += 1;
-      continue;
-    }
-    if (!vendorEntries.has(key)) {
-      vendorEntries.set(key, { display: rawWord, oewnDisplay: '', rows: [] });
-    }
-    const bucket = vendorEntries.get(key);
-    if (row.source === 'oewn' && !bucket.oewnDisplay) bucket.oewnDisplay = rawWord;
-    bucket.rows.push({
-      source: row.source === 'oewn' ? 'oewn' : 'webster',
-      pos,
-      def,
-      ex: (Array.isArray(row.examples) ? row.examples : [])
-        .map((x) => cleanVendorDefinition(typeof x === 'string' ? x : (x && x.text) || ''))
-        .filter((x) => x.length >= 6 && x.length <= 240)
-        .slice(0, 3),
-    });
-  }
-
-  for (const [key, item] of vendorEntries) {
-    const display = item.oewnDisplay || item.display;
-    const entry = ensureEntry(key, display);
-    entry.w = display;
-    // Open English WordNet rows lead, then Webster's 1913 rows.
-    const ordered = item.rows.slice().sort((a, b) => Number(b.source === 'oewn') - Number(a.source === 'oewn'));
-    let firstOewnPos = '';
-    for (const row of ordered) {
-      if (!firstOewnPos && row.source === 'oewn') firstOewnPos = row.pos;
-      if (!entry.groups.has(row.pos)) entry.groups.set(row.pos, []);
-      const senses = entry.groups.get(row.pos);
-      if (senses.length >= 8) continue;
-      if (senses.some((s) => s.def.toLowerCase() === row.def.toLowerCase())) continue;
-      senses.push({
-        def: row.def,
-        ex: row.ex,
-        syn: [],
-        ant: [],
-        _offset: '',
-        _extra: true,
-        _vendor: true,
-      });
-      vendorSenses += 1;
-    }
-    if (firstOewnPos) {
-      if (!entry.firstPos) entry.firstPos = new Set();
-      entry.firstPos.add(firstOewnPos);
-    }
-    vendorAdded += 1;
-  }
-}
+const wiktionaryStats = loadVendorSource({
+  filePath: WIKTIONARY_FILE,
+  sha256: WIKTIONARY_SHA256,
+  label: 'Wiktionary extract',
+  entries,
+  ensureEntry,
+  normalize,
+  irregular: IRREGULAR,
+  sourceOrder: ['wiktionary'],
+  sourceOf: () => 'wiktionary',
+});
+const wiktionaryAdded = wiktionaryStats.added;
+const wiktionarySkipped = wiktionaryStats.skipped;
+const wiktionarySenses = wiktionaryStats.senses;
 
 // Curated thesaurus relations for common headwords (data/relations.json).
 const { curated: curatedRelations, applied: relationsApplied } = loadCuratedRelations(RELATIONS_FILE, entries, normalize);
@@ -1060,12 +972,16 @@ const meta = {
   vendorAdded,
   vendorSkipped,
   vendorSenses,
+  wiktionaryAdded,
+  wiktionarySkipped,
+  wiktionarySenses,
   freq: frequency,
   sources: [
     'WordNet 3.1 (Princeton University)',
     'CMU Pronouncing Dictionary',
     "Webster's Revised Unabridged Dictionary (1913, public domain)",
     'Open English WordNet 2025+ (CC BY 4.0)',
+    'English Wiktionary (Kaikki.org extract, CC BY-SA 4.0)',
     'Lexicon curated additions',
     'Lexicon curated thesaurus',
   ],
@@ -1083,14 +999,15 @@ console.log('  synsets:     ', meta.synsetCount.toLocaleString('en-US'));
 console.log('  extras added:', extrasAdded, '(skipped', extrasSkipped + ')');
 console.log('  thesaurus:   ', relationsApplied, 'entries with curated synonyms/antonyms');
 console.log('  open adds:   ', vendorAdded, 'words /', vendorSenses, 'senses (skipped', vendorSkipped + ')');
+console.log('  wiktionary:  ', wiktionaryAdded, 'words /', wiktionarySenses, 'senses (skipped', wiktionarySkipped + ')');
 console.log('  ranked words:', frequency.filter((n) => n > 0).length.toLocaleString('en-US'));
 console.log('  discover pool:', discoverPool.length, discoverPool.slice(0, 8).join(', '));
 console.log('  featured:    ', featuredUnique.map((x) => x.w).join(', '));
 console.log('  output:      ', path.relative(ROOT, OUT_FILE), (bytes / 1024 / 1024).toFixed(1) + ' MB');
 
 // Fail loudly if something went badly wrong.
-if (meta.wordCount < 200000) {
-  console.error('ERROR: expected at least 200,000 entries.');
+if (meta.wordCount < 450000) {
+  console.error('ERROR: expected at least 450,000 entries.');
   process.exit(1);
 }
 for (const must of ['dictionary', 'serendipity', 'run', 'good', 'hello', 'the', 'i', 'petrichor', 'crowdfunding', 'affluenza', 'ghostlighting', 'soft launch']) {

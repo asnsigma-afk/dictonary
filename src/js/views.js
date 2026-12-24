@@ -318,7 +318,7 @@ function renderEntry() {
   const source = `
     <div class="entry-source">
       ${icon('info')}
-      <span>Definitions from WordNet 3.1, Webster’s 1913, Open English WordNet, and curated Lexicon additions. Pronunciations from the CMU Pronouncing Dictionary. Everything works offline.</span>
+      <span>Definitions from WordNet 3.1, Webster’s 1913, Open English WordNet, English Wiktionary, and curated Lexicon additions. Pronunciations from the CMU Pronouncing Dictionary. Everything works offline.</span>
     </div>`;
   const wordClass = entry.w.length > 40 ? ' is-xlong' : entry.w.length > 18 ? ' is-long' : '';
 

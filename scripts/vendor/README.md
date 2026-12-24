@@ -1,4 +1,6 @@
-# Vendor dictionary extract
+# Vendor dictionary extracts
+
+## Open dictionary extract
 
 `dictionary-extras.jsonl.gz` is the v2 data file from the open-source English
 Dictionary project by CloudBytes Academy:
@@ -16,3 +18,25 @@ Open English WordNet 2025+ (CC BY 4.0). Licenses and required notices are in
 are not already in the offline bundle, drops reference-only rows, and adds the
 remaining definitions. The file is used only at build time and is not shipped
 inside the app package.
+
+## English Wiktionary extract
+
+`wiktionary-extras.jsonl.gz` is a compact derived extract from the English
+dictionary JSONL file published by Kaikki.org:
+
+- Source: https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz
+- Source SHA-256: `4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99`
+- Source size: 534,186,395 bytes (1,499,161 rows)
+- Extract SHA-256: `3e8cb78969b0aab26704c822721c05ab1668f214b540f4aebe84f042bded9bd1`
+- Extract size: 16,444,572 bytes (409,552 rows)
+
+The extract is built by `scripts/extract-wiktionary.js` from English Wiktionary
+content by Wiktionary contributors, licensed under CC BY-SA 4.0. It keeps only
+standard single-word and hyphenated senses with a real definition, drops
+form-of and reference-only rows, proper names, phrases, and rare or obsolete
+senses. The extract does not depend on the current bundle; `scripts/build-data.js`
+skips words already in the other Lexicon sources. The notice is in
+`assets/LICENSE-wiktionary.md`.
+
+`scripts/build-data.js` verifies the extract checksum and adds the entries at
+build time. The file is not shipped inside the app package.

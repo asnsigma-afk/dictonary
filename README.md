@@ -8,7 +8,7 @@ Unzip the release, open the `Lexicon` folder, and run `Lexicon.exe`. The app is 
 
 ## What is inside
 
-- 202,386 words and 270,578 senses from WordNet 3.1, Webster's Revised Unabridged Dictionary (1913), Open English WordNet 2025+, and 2,643 curated entries for modern and common words. IPA pronunciations come from the CMU Pronouncing Dictionary.
+- 522,481 words and 590,673 senses from WordNet 3.1, Webster's Revised Unabridged Dictionary (1913), Open English WordNet 2025+, English Wiktionary (via the Kaikki.org extract), and 2,643 curated entries for modern and common words. 320,095 words come from the Wiktionary extract. IPA pronunciations come from the CMU Pronouncing Dictionary.
 - Clean first-sense definitions and examples for general vocabulary, including the top 5,000 frequency-ranked English words.
 - Instant search with prefix and typo suggestions, inflection handling, Browse A–Z, Word of the Day, Saved words, Recently viewed, Surprise me, copy definition, and OS speech.
 - Light and dark themes: a clear **Dark mode** toggle in the top bar switches theme. Your choice is saved on this computer and restored on the next launch; first start follows the system theme.
@@ -43,7 +43,7 @@ npm run package:win
 Outputs:
 
 - `release/Lexicon/Lexicon.exe`
-- `release/Lexicon-1.3.0-win-x64.zip`
+- `release/Lexicon-1.4.0-win-x64.zip`
 
 For local development:
 
@@ -62,8 +62,8 @@ npm run build:data   # rebuild data/lexicon.json first if data changed
 npm test             # data tests, then UI tests in Electron
 ```
 
-- `npm run test:data` checks the dictionary count (202,386 words, 270,578 senses), metadata, pinned vendor checksum, clean definitions and headwords, required and modern words, curated examples, synonyms and antonyms, chip targets that exist, inflection fallbacks, suggestions, search, Browse, random word, and Word of the Day.
-- `npm run test:ui` starts Electron with a temporary profile and checks the app count, the Dark mode toggle, saved theme choice across reloads, system-theme fallback, the Synonyms & antonyms panel and chip navigation, no horizontal overflow at 1000 px and 1280 px in dark and light themes, and online lookup success, error, retry, and empty states with mocked network responses, with no page errors.
+- `npm run test:data` checks the dictionary count (522,481 words, 590,673 senses), metadata, pinned vendor and Wiktionary checksums, clean definitions and headwords, required and modern words, curated examples, synonyms and antonyms, chip targets that exist, inflection fallbacks, suggestions, search, Browse, random word, and Word of the Day.
+- `npm run test:ui` starts Electron with a temporary profile and checks the app count, the Dark mode toggle, saved theme choice across reloads, system-theme fallback, the Synonyms & antonyms panel and chip navigation, a Wiktionary-added entry, no horizontal overflow at 1000 px and 1280 px in dark and light themes, and online lookup success, error, retry, and empty states with mocked network responses, with no page errors.
 - Both tests run automatically in the `Regression tests` workflow for pushes and pull requests, and `npm test` runs before packaging in the Windows release workflow.
 - `scripts/smoke-win.js` also checks the packaged Windows executable on a GitHub Actions Windows x64 runner, including the word count, theme toggle and persistence, online lookup opt-in, and the Synonyms & antonyms panel.
 
@@ -82,12 +82,15 @@ src/js/router.js         Routing, actions, and event handlers
 src/js/init.js           Startup
 src/js/theme-init.js     Applies the saved theme before first paint
 scripts/build-data.js    Offline bundle builder
-scripts/vendor/          Pinned open dictionary extract and attribution
+scripts/extract-wiktionary.js  Builds the compact Wiktionary vendor extract
+scripts/vendor/          Pinned open dictionary and Wiktionary extracts with attribution
 scripts/package-win.js   Windows packager, icon/version metadata, zip check
 scripts/smoke-win.js     Native Windows CDP smoke test
 data/extras.json         Curated modern and common words (2,643 records)
 data/relations.json      Curated thesaurus for 417 common headwords
 scripts/lib/cdp.js       Shared Chromium DevTools client for UI tests
+scripts/lib/vendor.js    Shared checksum, cleaning, and loading for vendor extracts
+scripts/lib/relations.js Curated thesaurus loader and relation filter
 tests/data.test.js       Permanent dictionary data regression tests
 tests/ui.test.js         Permanent Electron UI regression tests
 ```
@@ -98,5 +101,6 @@ tests/ui.test.js         Permanent Electron UI regression tests
 - CMU Pronouncing Dictionary. See `assets/LICENSE-cmu.txt`.
 - Fraunces, Newsreader, Inter, Noto Sans Devanagari, and Noto Sans Arabic fonts under the SIL Open Font License. See `assets/fonts/`.
 - Webster's Revised Unabridged Dictionary (1913, public domain) and Open English WordNet 2025+ (CC BY 4.0), via the English Dictionary Open Source v2 dataset by CloudBytes Academy. See `assets/LICENSE-dictionary-extras.md`.
+- English Wiktionary definitions, via the English Wiktionary extract by Kaikki.org, by Wiktionary contributors under CC BY-SA 4.0. See `assets/LICENSE-wiktionary.md`.
 - Online extras and missing-word lookup: Open Dictionary API / Wiktionary contributors (CC BY-SA 4.0) and Datamuse.
 - App code: MIT License. See `LICENSE`.
