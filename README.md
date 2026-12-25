@@ -66,7 +66,7 @@ npm run package:win
 Outputs:
 
 - `release/Lexicon/Lexicon.exe`
-- `release/Lexicon-1.1.0-win-x64.zip`
+- `release/Lexicon-1.1.1-win-x64.zip`
 
 For local development:
 
@@ -124,7 +124,7 @@ scripts/lib/cdp.js       Shared Chromium DevTools client for UI tests
 scripts/lib/vendor.js    Shared checksum, cleaning, and loading for vendor extracts
 scripts/lib/relations.js Curated thesaurus loader and relation filter
 docs/API.md              Public API guide, billing setup, and examples
-docs/release-notes-v1.1.0.md  Lexicon 1.1 changes and launch setup
+docs/release-notes-v1.1.1.md  Lexicon 1.1 changes and launch setup
 tests/data.test.js       Permanent dictionary data regression tests
 tests/api.test.js        Public API and billing regression tests
 tests/ui.test.js         Permanent Electron UI regression tests

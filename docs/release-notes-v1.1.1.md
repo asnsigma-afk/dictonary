@@ -1,4 +1,4 @@
-# Lexicon 1.1.0 release notes
+# Lexicon 1.1.1 release notes
 
 Lexicon 1.1 keeps the same offline design and adds more words, a paid public API, and a small Donate button.
 
