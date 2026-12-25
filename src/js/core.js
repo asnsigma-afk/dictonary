@@ -360,6 +360,22 @@ function speak(text, button = null) {
   }
 }
 
+function openDonatePage() {
+  const config = window.LEXICON_PAYMENTS || {};
+  const url = typeof config.donateUrl === 'string' ? config.donateUrl.trim() : '';
+  if (!url) {
+    toast('Donations are not connected yet. Add a donate link in src/config/payments.js.');
+    return;
+  }
+  if (window.lexicon && typeof window.lexicon.openExternal === 'function') {
+    Promise.resolve(window.lexicon.openExternal(url)).catch(() => {
+      toast('Could not open the donation page.');
+    });
+    return;
+  }
+  window.open(url, '_blank', 'noopener');
+}
+
 async function copyText(text) {
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -477,7 +493,7 @@ function updateActiveNav() {
 
 function updateDocumentTitle() {
   const names = {
-    discover: 'Lexicon 1.0 — English Dictionary',
+    discover: 'Lexicon 1.1 — English Dictionary',
     wotd: 'Word of the Day — Lexicon',
     browse: 'Browse A–Z — Lexicon',
     slang: 'Slang & abbreviations — Lexicon',

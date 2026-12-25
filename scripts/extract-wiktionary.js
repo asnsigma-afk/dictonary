@@ -7,11 +7,13 @@
  * Source: English Wiktionary extract by Kaikki.org (CC BY-SA 4.0)
  *   https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz
  *
- * The script keeps clean, standard senses for single-word and hyphenated
- * English entries. It drops form-of / alternative-spelling rows, proper
- * names, phrases, rare or obsolete senses, and entries with no usable
- * definition. `scripts/build-data.js` skips words that are already in the
- * bundle, so this extract does not depend on the current build.
+ * The script keeps clean senses for single-word, hyphenated, and short phrase
+ * English entries. It drops form-of / alternative-spelling rows, proper names,
+ * misspellings, incomplete definitions, and entries with no usable
+ * definition. Rare, dated, archaic, dialectal, obsolete, and nonstandard
+ * senses with real definitions are kept. `scripts/build-data.js` skips words
+ * that are already in the bundle, so this extract does not depend on the
+ * current build.
  *
  * Usage:
  *   curl -L -o /tmp/kaikki-en.jsonl.gz https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz
@@ -67,10 +69,13 @@ const POS_ORDER = {
   suffix: 13,
 };
 
-const BAD_TAGS = new Set([
-  'obsolete', 'archaic', 'rare', 'dialectal', 'nonstandard', 'misspelling',
-  'dated', 'historical', 'alt-of', 'form-of',
-]);
+// Keep real definitions tagged rare, dated, historical, archaic, obsolete,
+// dialectal, or nonstandard: they are still useful dictionary words. Drop
+// form-of rows and misspellings only.
+const BAD_TAGS = new Set(['misspelling', 'alt-of', 'form-of']);
+
+// A definition that stops at a comma or a dangling connector is incomplete.
+const DANGLING_END = /[,;:]$|\b(?:particularly|especially|including|such as|e\.g\.|i\.e\.|etc\.?|such|like)$/i;
 
 // Reference-only definitions point at another headword and add no meaning here.
 const REFERENCE_DEF = /^(?:alternative (?:form|spelling) of|archaic (?:form|spelling) of|obsolete (?:form|spelling) of|dated (?:form|spelling) of|misspelling of|nonstandard (?:form|spelling) of|informal (?:form|spelling) of|plural of|singular of|diminutive of|augmentative of|feminine of|masculine of|comparative of|superlative of|present participle of|past participle of|simple past of|past of|third-person singular|first-person singular|second-person singular|inflection of|form of|synonym of|variant of|eye dialect of|pronunciation spelling of|clipping of|abbreviation of|initialism of|acronym of|contraction of|ellipsis of|short for|see also|used other than figuratively|used only in|used in the (?:phrase|expression)|used attributively)/i;
@@ -109,8 +114,11 @@ function isUsableWord(raw) {
   if (!raw || raw.length > 60) return false;
   if (!/^[\p{L}][\p{L}\p{M}' -]*$/u.test(raw)) return false;
   if (/^[-']|[-']$/.test(raw)) return false;
-  if (/\s/.test(raw)) return false; // single words and hyphenated words only
   if (/[\t\r\n]/.test(raw)) return false;
+  const parts = raw.split(/\s+/);
+  if (parts.length > 3) return false; // single words, hyphenated words, and short phrases
+  if (parts.some((part) => !part || part.length > 40 || /^[-']|[-']$/.test(part))) return false;
+  if (parts.length > 1 && raw !== raw.toLowerCase()) return false; // drop proper names in phrases
   return true;
 }
 
@@ -124,6 +132,7 @@ function pickSense(row) {
     for (const gloss of glosses) {
       const def = cleanDefinition(gloss);
       if (def.length < 10 || def.length > 520) continue;
+      if (DANGLING_END.test(def)) continue;
       if (REFERENCE_DEF.test(def) || LABELLED_FORM_DEF.test(def) || LABELLED_SPELLING_DEF.test(def)) continue;
       if (/[{}[\]<>]|&[a-z]+;|https?:\/\/|www\.|\bWikipedia\b/i.test(def)) continue;
       const examples = (Array.isArray(sense.examples) ? sense.examples : [])

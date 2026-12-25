@@ -557,9 +557,9 @@ function renderSlang() {
     </div>`;
 
   const filters = [['all', 'All'], ['abbreviation', 'Abbreviations'], ['slang', 'Slang']];
-  const tabs = `<div class="alpha-bar" role="group" aria-label="Filter slang and abbreviations">${filters.map(([value, label]) => {
+  const tabs = `<div class="filter-bar" role="group" aria-label="Filter slang and abbreviations">${filters.map(([value, label]) => {
     const active = filter === value;
-    return `<button class="alpha-btn${active ? ' is-active' : ''}" type="button" data-slang-filter="${value}" aria-pressed="${active}">${label}</button>`;
+    return `<button class="filter-btn${active ? ' is-active' : ''}" type="button" data-slang-filter="${value}" aria-pressed="${active}">${label}</button>`;
   }).join('')}</div>`;
 
   const items = (s.items || []).filter((item) => filter === 'all' || item.kind === filter);

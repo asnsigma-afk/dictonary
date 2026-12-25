@@ -28,7 +28,7 @@ const VENDOR_FILE = path.join(ROOT, 'scripts', 'vendor', 'dictionary-extras.json
 const VENDOR_SHA256 = '688939ede847d453bdfa3579f77f359923723b6b76f18af4bb6ddafbe7759554';
 const WIKTIONARY_FILE = path.join(ROOT, 'scripts', 'vendor', 'wiktionary-extras.jsonl.gz');
 // SHA-256 of the compact English Wiktionary extract (see scripts/vendor/README).
-const WIKTIONARY_SHA256 = '3e8cb78969b0aab26704c822721c05ab1668f214b540f4aebe84f042bded9bd1';
+const WIKTIONARY_SHA256 = 'c474b9b210855e03c03c33bc36ae0b5fd94a07d378ba1bc2e5f8d0413a3729e9';
 
 
 const POS_FILES = [
