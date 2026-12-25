@@ -7,13 +7,18 @@
  */
 
 module.exports = {
-  wordCount: 522481,
-  senseCount: 590673,
+  wordCount: 522568,
+  senseCount: 590905,
   extrasRecords: 2643,
   extrasAdded: 2455,
-  curatedRelations: 417,
-  vendorAdded: 54231,
-  vendorSenses: 60895,
-  wiktionaryAdded: 320095,
-  wiktionarySenses: 320095,
+  curatedRelations: 597,
+  vendorAdded: 54230,
+  vendorSenses: 60894,
+  wiktionaryAdded: 320045,
+  wiktionarySenses: 320045,
+  slangRecords: 283,
+  slangAdded: 138,
+  slangSenses: 283,
+  synonymEntries: 110952,
+  antonymEntries: 7340,
 };

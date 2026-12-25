@@ -277,3 +277,34 @@ async function loadMoreBrowse(button) {
   await browseFetch(b.letter, b.items.length);
 }
 
+/* ---------- Slang and abbreviations ---------- */
+
+async function ensureSlang() {
+  const s = state.slang;
+  if (s.loading || s.loaded) return;
+  const token = ++s.token;
+  s.loading = true;
+  s.error = false;
+  if (state.route.name === 'slang') refreshView(false);
+  try {
+    const result = await api.slang(0, 500);
+    if (token !== s.token) return;
+    s.items = Array.isArray(result.items) ? result.items : [];
+    s.total = Number(result.total) || s.items.length;
+    s.loaded = true;
+    s.loading = false;
+  } catch {
+    if (token !== s.token) return;
+    s.loading = false;
+    s.error = true;
+  }
+  if (state.route.name === 'slang') refreshView(true);
+}
+
+function setSlangFilter(filter) {
+  const value = ['all', 'abbreviation', 'slang'].includes(filter) ? filter : 'all';
+  if (state.slang.filter === value) return;
+  state.slang.filter = value;
+  if (state.route.name === 'slang') refreshView(true);
+}
+

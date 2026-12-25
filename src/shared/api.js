@@ -49,9 +49,18 @@
       params: ['date'],
       query: [['date', 'date', '']],
     }),
+    slang: Object.freeze({
+      path: '/api/slang',
+      params: ['offset', 'limit'],
+      query: [['offset', 'offset', 0], ['limit', 'limit', 500]],
+    }),
   });
 
-  const isDateKey = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  const isDateKey = (value) => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  };
 
   function createHandlers(lexicon, today) {
     return {
@@ -62,6 +71,7 @@
       browse: (letter, offset, limit) => lexicon.browse(letter || 'a', offset ?? 0, limit ?? 60),
       random: (excludeKey) => lexicon.random(typeof excludeKey === 'string' && excludeKey ? excludeKey : null),
       wotd: (date) => lexicon.wordOfDay(isDateKey(date) ? date : today()),
+      slang: (offset, limit) => lexicon.slang(offset ?? 0, limit ?? 500),
     };
   }
 

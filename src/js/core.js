@@ -66,6 +66,7 @@ const state = {
   expandedRels: new Set(),
   searchState: null,
   browse: { letter: 'a', items: [], total: 0, loading: false, loaded: false, error: false, token: 0 },
+  slang: { items: [], total: 0, loading: false, loaded: false, error: false, filter: 'all', token: 0 },
   clearConfirm: false,
   clearConfirmTimer: null,
   toastTimer: null,
@@ -461,6 +462,7 @@ function updateActiveNav() {
     discover: 'discover',
     wotd: 'wotd',
     browse: 'browse',
+    slang: 'slang',
     saved: 'saved',
     recent: 'recent',
   };
@@ -475,9 +477,10 @@ function updateActiveNav() {
 
 function updateDocumentTitle() {
   const names = {
-    discover: 'Lexicon — English Dictionary',
+    discover: 'Lexicon 1.0 — English Dictionary',
     wotd: 'Word of the Day — Lexicon',
     browse: 'Browse A–Z — Lexicon',
+    slang: 'Slang & abbreviations — Lexicon',
     saved: 'Saved words — Lexicon',
     recent: 'Recently viewed — Lexicon',
     search: 'Search — Lexicon',

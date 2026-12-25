@@ -18,6 +18,9 @@ function renderRoute({ preserveScroll = false, animate = true } = {}) {
     case 'browse':
       el.view.innerHTML = renderBrowse();
       break;
+    case 'slang':
+      el.view.innerHTML = renderSlang();
+      break;
     case 'saved':
       el.view.innerHTML = renderSaved();
       break;
@@ -52,6 +55,7 @@ function announceView() {
     discover: 'Discover',
     wotd: 'Word of the Day',
     browse: 'Browse A–Z',
+    slang: 'Slang & abbreviations',
     saved: 'Saved words',
     recent: 'Recently viewed',
   };
@@ -73,7 +77,7 @@ function setRoute(route, options = {}) {
 }
 
 function navigateToRoute(name) {
-  if (!['discover', 'wotd', 'browse', 'saved', 'recent'].includes(name)) return;
+  if (!['discover', 'wotd', 'browse', 'slang', 'saved', 'recent'].includes(name)) return;
   closeSuggestions();
   clearTimeout(state.suggestTimer);
   state.suggestToken += 1;
@@ -93,6 +97,7 @@ function navigateToRoute(name) {
   }
   setRoute({ name }, { focusView: true });
   if (name === 'wotd') ensureWeekWords();
+  if (name === 'slang') ensureSlang();
 }
 
 async function ensureWeekWords() {
@@ -219,6 +224,12 @@ function handleDocumentClick(event) {
   const routeEl = target.closest('[data-route]');
   if (routeEl) {
     navigateToRoute(routeEl.dataset.route);
+    return;
+  }
+
+  const slangFilterEl = target.closest('[data-slang-filter]');
+  if (slangFilterEl) {
+    setSlangFilter(slangFilterEl.dataset.slangFilter);
     return;
   }
 
