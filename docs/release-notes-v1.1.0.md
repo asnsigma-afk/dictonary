@@ -1,29 +1,36 @@
-# Lexicon 1.1.0
+# Lexicon 1.1.0 release notes
 
-Lexicon is a polished offline-first English dictionary for Windows x64.
+Lexicon 1.1 keeps the same offline design and adds more words, a paid public API, and a small Donate button.
 
 ## Highlights
 
-- **Optional online extras:** select **Explore online extras** in any entry to see word origin, Wiktionary recordings, extra examples, homophones, and rhymes. Nothing touches the network until you ask.
-- **Free API key support:** add an optional free Datamuse API key in **Online extras & API key**. The key stays on your computer and is sent only to `api.datamuse.com`.
-- **Freely available sources:** Open Dictionary API needs no key; Datamuse works without a key until 1 February 2027.
-- **Cleaner architecture:** the renderer is split into small focused files, and the IPC, preview server, and fetch client share one API definition.
-- **Better accessibility:** focus moves to the view after navigation, view changes are announced to screen readers, and the API-key dialog traps focus and restores it on close.
-- **Native Windows verification:** the packaged `.exe` is built and smoke tested on a real Windows runner.
+- **624,114 words and 692,451 senses** offline, up from 522,568 words and 590,905 senses in Lexicon 1.0. The Wiktionary extract now keeps rare, dated, historical, archaic, obsolete, dialectal, and nonstandard senses with real definitions, plus short phrases of up to three words. 421,591 words come from the Wiktionary extract. The dictionary still includes 2,643 curated entries for modern and common words.
+- **Slang and abbreviation filter buttons fixed.** The All, Abbreviations, and Slang tabs now size to their text, so the labels stay inside the button at every window width.
+- **Lexicon API for other apps, paid per request.** The separate HTTP JSON API now sells prepaid keys: **$1 (USD) for 100 requests**. Each data request uses one request from the key. Buyers get a checkout page, pay by card, and claim their key. The backend checks the payment webhook signature and adds 100 requests for each paid order. Card checks and card storage are handled by Polar; Lexicon never sees card numbers. The payout account is set in the Polar dashboard (a placeholder is marked in the app config and must be changed before launch).
+- **Small Donate button** in the bottom-right corner of the app. It opens the donation link set in `src/config/payments.js`. The link is a placeholder until you add your donation page.
+- **Version 1.1** labels in the window title, sidebar, and docs.
 
-## Dictionary
+## API routes added in 1.1
 
-- 147,758 words, 209,286 senses, 2,246 curated entries.
-- WordNet 3.1 definitions, CMU IPA pronunciations, and curated examples for common English.
-- Search suggestions, typos, inflections, Browse A–Z, Word of the Day, Saved words, Recently viewed, copy definition, and OS speech.
+| Route | Use |
+| --- | --- |
+| `GET /api/v1/pricing` | Price, request pack size, and checkout status. No key needed. |
+| `POST /api/v1/checkout` | Start a $1 checkout for 100 requests. Returns the checkout URL. |
+| `GET /api/v1/checkout/{id}` | Claim the API key after payment. Works once. |
+| `POST /api/v1/webhooks/polar` | Signed paid-order webhook. Creates the key and adds credits. |
 
-## Download and run
+Data routes (`word`, `lookup`, `search`, `suggest`, `browse`, `random`, `wotd`, `relations`, `slang`) need `Authorization: Bearer <key>` and cost one request each. `stats`, `health`, and `pricing` stay free.
 
-1. Download `Lexicon-1.1.0-win-x64.zip` and unzip it.
-2. Open the `Lexicon` folder and run `Lexicon.exe`.
-3. The app is unsigned. If Windows SmartScreen shows a warning, select **More info → Run anyway**.
+## Setup before launch
 
-## Checks performed
+1. Create a Polar account and a $1 one-time product for 100 API requests.
+2. Connect your payout account in Polar (Finance → Account). The placeholder payout label is in `src/config/payments.js`.
+3. Set `POLAR_ACCESS_TOKEN`, `POLAR_PRODUCT_ID`, `POLAR_WEBHOOK_SECRET`, and `LEXICON_PUBLIC_URL` for the API server. Point the Polar webhook to `POST /api/v1/webhooks/polar`.
+4. Make a donation product in Polar and paste its checkout link into `donateUrl` in `src/config/payments.js`.
 
-- Data validation, preview UI suites, online extras and API-key tests, and packaged asar checks under Electron on Linux.
-- Native Windows build, launch, search, suggestion, persistence, and offline-default smoke test on GitHub Actions.
+## Verification
+
+- `npm run test:data` checks counts, checksums, clean definitions, slang, relations, and search behavior.
+- `npm run test:api` checks free routes, API key checks, credits, checkout creation, webhook signature checks, key claiming, and replay safety.
+- `npm run test:ui` checks the slang tabs fit their text, the Donate button, and the full desktop UI.
+- Windows installers and the portable zip are built by the release workflow. The installers are unsigned.

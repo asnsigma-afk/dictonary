@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, BrowserWindow, Menu, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, dialog, shell } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const { Lexicon, localDateKey } = require('./lib/lexicon');
@@ -130,6 +130,17 @@ function createWindow() {
 function registerIpc() {
   const handlers = createHandlers(lexicon, localDateKey);
   ipcMain.handle('lexicon:invoke', (_event, method, args) => dispatch(handlers, method, args));
+  ipcMain.handle('lexicon:open-external', async (_event, rawUrl) => {
+    let parsed;
+    try {
+      parsed = new URL(String(rawUrl));
+    } catch {
+      throw new Error('Invalid link.');
+    }
+    if (parsed.protocol !== 'https:') throw new Error('Only https links can open from Lexicon.');
+    await shell.openExternal(parsed.toString());
+    return true;
+  });
 }
 
 const gotLock = app.requestSingleInstanceLock();

@@ -284,6 +284,17 @@ test('UI regression: theme, synonyms/antonyms, and online lookup states', { time
         const rows = [...document.querySelectorAll('.browse-row')];
         return state.route.name === 'slang' && state.slang.loaded && rows.length >= 250 ? rows : null;
       })()`, 'slang list');
+      const measureTabs = `[...document.querySelectorAll('[data-slang-filter]')].map((node) => {
+        const rect = node.getBoundingClientRect();
+        const parent = node.parentElement.getBoundingClientRect();
+        return {
+          text: node.textContent.trim(),
+          fitsWidth: node.scrollWidth <= node.clientWidth + 1,
+          fitsHeight: node.scrollHeight <= node.clientHeight + 1,
+          insideRow: rect.left >= parent.left - 1 && rect.right <= parent.right + 1,
+          insideView: rect.left >= 0 && rect.right <= window.innerWidth + 1,
+        };
+      })`;
       const list = await app.evaluate(`(() => {
         const rows = [...document.querySelectorAll('.browse-row')];
         const find = (word) => rows.find((row) => {
@@ -296,6 +307,7 @@ test('UI regression: theme, synonyms/antonyms, and online lookup states', { time
           count: rows.length,
           title: document.querySelector('.page-title').textContent.trim(),
           tabs: [...document.querySelectorAll('[data-slang-filter]')].map((node) => node.textContent.trim()),
+          tabLayout: ${measureTabs},
           idkPos: idk ? idk.querySelector('.browse-pos').textContent.trim() : '',
           idkDef: idk ? idk.querySelector('.browse-def').textContent.trim() : '',
           ayoPos: ayo ? ayo.querySelector('.browse-pos').textContent.trim() : '',
@@ -309,6 +321,51 @@ test('UI regression: theme, synonyms/antonyms, and online lookup states', { time
       assert.match(list.idkDef, /do not know/i);
       assert.equal(list.ayoPos, 'slang');
       assert.match(list.ayoDef, /greeting/i);
+      for (const tab of list.tabLayout) {
+        assert.equal(tab.fitsWidth, true, `slang filter text overflows its button: ${tab.text}`);
+        assert.equal(tab.fitsHeight, true, `slang filter text overflows its button height: ${tab.text}`);
+        assert.equal(tab.insideRow, true, `slang filter button leaves its row: ${tab.text}`);
+        assert.equal(tab.insideView, true, `slang filter button is outside the window: ${tab.text}`);
+      }
+
+      // The same tabs must fit at the minimum window width (1000 px), where
+      // the old letter-circle grid rule squeezed them.
+      await app.cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: 1000, height: 860, deviceScaleFactor: 1, mobile: false,
+      });
+      await sleep(150);
+      const narrowTabs = await app.evaluate(measureTabs);
+      for (const tab of narrowTabs) {
+        assert.equal(tab.fitsWidth, true, `slang filter text overflows at 1000 px: ${tab.text}`);
+        assert.equal(tab.fitsHeight, true, `slang filter text overflows height at 1000 px: ${tab.text}`);
+        assert.equal(tab.insideRow, true, `slang filter button leaves its row at 1000 px: ${tab.text}`);
+        assert.equal(tab.insideView, true, `slang filter button is outside the window at 1000 px: ${tab.text}`);
+      }
+      await app.cdp.send('Emulation.clearDeviceMetricsOverride');
+      await sleep(100);
+
+      const donate = await app.evaluate(`(() => {
+        const button = document.querySelector('.donate-corner');
+        if (!button) return { exists: false };
+        const rect = button.getBoundingClientRect();
+        const style = getComputedStyle(button);
+        button.click();
+        return {
+          exists: true,
+          label: button.textContent.trim(),
+          width: rect.width,
+          height: rect.height,
+          fontSize: parseFloat(style.fontSize),
+          inCorner: rect.right <= window.innerWidth + 1 && rect.bottom <= window.innerHeight + 1 && rect.left > window.innerWidth / 2 && rect.top > window.innerHeight / 2,
+          toast: document.querySelector('#toast').textContent.trim(),
+        };
+      })()`);
+      assert.equal(donate.exists, true, 'Donate button is missing');
+      assert.match(donate.label, /Donate/);
+      assert.ok(donate.width <= 90 && donate.height <= 32, `Donate button is not small: ${donate.width}x${donate.height}`);
+      assert.ok(donate.fontSize <= 12, `Donate button text is too large: ${donate.fontSize}`);
+      assert.equal(donate.inCorner, true, 'Donate button should sit in the bottom-right corner');
+      assert.match(donate.toast, /donate/i, 'an unset donate link should show a short note');
 
       await app.evaluate(`document.querySelector('[data-slang-filter="abbreviation"]').click()`);
       await app.waitFor(`(() => {

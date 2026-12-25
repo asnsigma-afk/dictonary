@@ -172,6 +172,9 @@ async function handleAction(action, target) {
     case 'online-settings':
       openOnlineSettings(target);
       break;
+    case 'donate':
+      openDonatePage();
+      break;
     case 'lookup-online':
       lookupOnline(target.dataset.query || (state.searchState && state.searchState.query));
       break;

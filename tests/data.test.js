@@ -38,7 +38,7 @@ const EXPECTED_SLANG_SENSES = counts.slangSenses;
 const EXPECTED_SYNONYM_ENTRIES = counts.synonymEntries;
 const EXPECTED_ANTONYM_ENTRIES = counts.antonymEntries;
 const VENDOR_SHA256 = '688939ede847d453bdfa3579f77f359923723b6b76f18af4bb6ddafbe7759554';
-const WIKTIONARY_SHA256 = '3e8cb78969b0aab26704c822721c05ab1668f214b540f4aebe84f042bded9bd1';
+const WIKTIONARY_SHA256 = 'c474b9b210855e03c03c33bc36ae0b5fd94a07d378ba1bc2e5f8d0413a3729e9';
 
 const { Lexicon, normalize, editDistance } = require('../src/lib/lexicon');
 
@@ -99,9 +99,12 @@ test('dictionary sources and pinned vendor data are intact', () => {
 });
 
 test('Wiktionary additions have real definitions and keep fixture words missing', () => {
-  for (const word of ['oversquare', 'chainring', 'sheugh', 'polysemic']) {
+  for (const word of ['oversquare', 'chainring', 'sheugh', 'polysemic', 'sound card', 'false friend', 'mouse potato']) {
     assert.ok(entries[word], `Wiktionary word missing: ${word}`);
     assert.ok(entries[word].groups[0].senses[0].def.length >= 10, `Wiktionary definition too short: ${word}`);
+  }
+  for (const phrase of ['sound card', 'false friend', 'mouse potato']) {
+    assert.ok(bundle.meta.words.includes(phrase), `Wiktionary phrase missing from meta.words: ${phrase}`);
   }
   for (const word of ['skibidi', 'zzqxnotaword', 'zzqxotherword', 'zzqxemptyword']) {
     assert.equal(entries[word], undefined, `fixture word must stay missing: ${word}`);

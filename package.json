@@ -1,8 +1,8 @@
 {
   "name": "lexicon-dictionary",
   "productName": "Lexicon",
-  "version": "1.0.0",
-  "description": "Lexicon 1.0: a polished offline-first English dictionary for Windows, with a public API, slang mode, and optional free online extras.",
+  "version": "1.1.0",
+  "description": "Lexicon 1.1: a polished offline-first English dictionary for Windows, with a paid public API, donate button, slang mode, and optional free online extras.",
   "main": "src/main.js",
   "author": "asnsigma-afk",
   "license": "MIT",

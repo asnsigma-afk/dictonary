@@ -1,6 +1,7 @@
 node_modules/
 release/
 data/lexicon.json
+data/api-billing.json
 *.log
 .DS_Store
 tmp-*.js
