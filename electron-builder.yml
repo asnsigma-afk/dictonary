@@ -1,0 +1,60 @@
+# Windows installer build configuration for Lexicon (NSIS .exe setup and WiX .msi).
+# Used only by the release workflow through:
+#   npx --yes electron-builder@26.18.0 --config electron-builder.yml --win --x64 --ia32 --publish never
+#
+# Electron 44 and later do not publish win32-ia32 (x86) binaries, so the installers
+# are built with the last Electron line that still ships Windows x86: 43.10.1.
+# The portable x64 zip is still built with the app's pinned Electron version.
+
+appId: com.asnsigma.lexicon
+productName: Lexicon
+copyright: Copyright © 2026 asnsigma-afk
+
+electronVersion: 43.10.1
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+
+directories:
+  output: release/installers
+  buildResources: assets
+
+# Ship only the runtime application, matching the portable package.
+files:
+  - package.json
+  - LICENSE
+  - src/**/*
+  - assets/**/*
+  - data/lexicon.json
+  - "!**/*.map"
+  - "!**/.DS_Store"
+
+extraMetadata:
+  main: src/main.js
+  author:
+    name: asnsigma-afk
+    email: asnsigma-afk@users.noreply.github.com
+
+win:
+  icon: assets/icon.ico
+  # Fallback name for targets without their own artifactName (used by the .msi).
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  target:
+    - nsis
+    - msi
+
+nsis:
+  artifactName: ${productName}-${version}-setup-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Lexicon
+  deleteAppDataOnUninstall: false
+
+msi:
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  oneClick: false
+  perMachine: false

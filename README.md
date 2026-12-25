@@ -1,21 +1,36 @@
-# Lexicon — English Dictionary
+# Lexicon 1.0 — English Dictionary
 
-Lexicon is a polished offline-first English dictionary for Windows x64. It is a desktop app built with Electron and plain HTML, CSS, and JavaScript. All dictionary data and fonts ship inside the app.
+Lexicon is a polished offline-first English dictionary for Windows x64 and x86. It is a desktop app built with Electron and plain HTML, CSS, and JavaScript. All dictionary data and fonts ship inside the app.
 
 **Download:** [Latest Windows release](https://github.com/asnsigma-afk/dictonary/releases/latest)
 
-Unzip the release, open the `Lexicon` folder, and run `Lexicon.exe`. The app is unsigned, so Windows SmartScreen can show a warning: select **More info → Run anyway**.
+Choose a Windows installer (`.exe` or `.msi`) for x64 or x86, or unzip the portable x64 release and run `Lexicon.exe`. The installers are unsigned, so Windows SmartScreen can show a warning: select **More info → Run anyway**.
 
 ## What is inside
 
-- 522,481 words and 590,673 senses from WordNet 3.1, Webster's Revised Unabridged Dictionary (1913), Open English WordNet 2025+, English Wiktionary (via the Kaikki.org extract), and 2,643 curated entries for modern and common words. 320,095 words come from the Wiktionary extract. IPA pronunciations come from the CMU Pronouncing Dictionary.
+- 522,568 words and 590,905 senses from WordNet 3.1, Webster's Revised Unabridged Dictionary (1913), Open English WordNet 2025+, English Wiktionary (via the Kaikki.org extract), and 2,643 curated entries for modern and common words. 320,045 words come from the Wiktionary extract. IPA pronunciations come from the CMU Pronouncing Dictionary.
 - Clean first-sense definitions and examples for general vocabulary, including the top 5,000 frequency-ranked English words.
 - Instant search with prefix and typo suggestions, inflection handling, Browse A–Z, Word of the Day, Saved words, Recently viewed, Surprise me, copy definition, and OS speech.
 - Light and dark themes: a clear **Dark mode** toggle in the top bar switches theme. Your choice is saved on this computer and restored on the next launch; first start follows the system theme.
-- **Synonyms & antonyms** panel at the top of each entry, with clickable word chips. It leads with 417 curated thesaurus records for common words, plus 379 new modern entries; 158 of them have accurate synonyms and 67 have accurate antonyms. Every chip opens a real entry.
+- **Synonyms & antonyms** panel at the top of each entry, with clickable word chips. It leads with 597 curated thesaurus records for common words, plus WordNet links. Synonyms cover 110,952 entries and antonyms cover 7,340 entries, with symmetric links and safe common-word opposite pairs. Every chip opens a real entry.
+- **Slang & abbreviations** mode in the sidebar: 283 curated entries for texting shortcuts and modern slang such as *idk*, *ayo*, *lol*, *tbh*, *rizz*, and *sus*. Filter by **All**, **Abbreviations**, or **Slang**. Every entry also opens from normal search.
 - Keyboard focus handling, screen-reader announcements, reduced-motion support, high-contrast focus rings, and layouts checked at 1000 px and 1280 px in both themes.
 - Optional **online extras** in each entry: word origin, Wiktionary recordings, extra examples, homophones, and rhymes. Online extras stay off until you select **Explore online extras**.
 - **Look up online** for missing words: the no-results page offers definitions and examples from Open Dictionary API, plus rhymes from Datamuse. Nothing is sent until you click.
+
+## Public API for your own dictionary
+
+Lexicon includes a separate HTTP JSON API that other apps and dictionary projects can use to read words, definitions, examples, synonyms, antonyms, search results, slang, and suggestions. It does not use the desktop app bridge or an API key.
+
+```bash
+npm run api
+# http://127.0.0.1:8787/api/v1
+curl http://127.0.0.1:8787/api/v1/word/happy
+curl "http://127.0.0.1:8787/api/v1/suggest?q=helo"
+curl "http://127.0.0.1:8787/api/v1/slang?limit=500"
+```
+
+The API sends CORS headers, so a browser app can call it directly. See [docs/API.md](docs/API.md) for every endpoint, examples, and an example that builds your own JSON dictionary. If you republish API data, keep the attribution and license notices in `assets/`.
 
 ## Online extras and free API keys
 
@@ -43,7 +58,7 @@ npm run package:win
 Outputs:
 
 - `release/Lexicon/Lexicon.exe`
-- `release/Lexicon-1.4.0-win-x64.zip`
+- `release/Lexicon-1.0.0-win-x64.zip`
 
 For local development:
 
@@ -51,7 +66,10 @@ For local development:
 npm run build:data
 npm start          # Electron app
 npm run preview    # http://127.0.0.1:4173 browser preview
+npm run api        # http://127.0.0.1:8787 public JSON API
 ```
+
+Windows installers (NSIS `.exe` and WiX `.msi`, x64 and x86) are built on a Windows runner by the `Windows build, smoke test, installers, and release assets` workflow with `electron-builder` and `electron-builder.yml`. Electron 43.10.1 is pinned for the installers because it is the last Electron line with Windows x86 binaries; the portable x64 zip uses the package Electron version.
 
 ## Verification
 
@@ -59,13 +77,14 @@ Run the permanent regression tests from the repository root:
 
 ```bash
 npm run build:data   # rebuild data/lexicon.json first if data changed
-npm test             # data tests, then UI tests in Electron
+npm test             # data tests, API tests, then UI tests in Electron
 ```
 
-- `npm run test:data` checks the dictionary count (522,481 words, 590,673 senses), metadata, pinned vendor and Wiktionary checksums, clean definitions and headwords, required and modern words, curated examples, synonyms and antonyms, chip targets that exist, inflection fallbacks, suggestions, search, Browse, random word, and Word of the Day.
-- `npm run test:ui` starts Electron with a temporary profile and checks the app count, the Dark mode toggle, saved theme choice across reloads, system-theme fallback, the Synonyms & antonyms panel and chip navigation, a Wiktionary-added entry, no horizontal overflow at 1000 px and 1280 px in dark and light themes, and online lookup success, error, retry, and empty states with mocked network responses, with no page errors.
-- Both tests run automatically in the `Regression tests` workflow for pushes and pull requests, and `npm test` runs before packaging in the Windows release workflow.
-- `scripts/smoke-win.js` also checks the packaged Windows executable on a GitHub Actions Windows x64 runner, including the word count, theme toggle and persistence, online lookup opt-in, and the Synonyms & antonyms panel.
+- `npm run test:data` checks the dictionary count (522,568 words, 590,905 senses), metadata, pinned vendor and Wiktionary checksums, clean definitions and headwords, required and modern words, curated examples, synonyms and antonyms, symmetric relation links, slang and abbreviations, chip targets that exist, inflection fallbacks, suggestions, search, Browse, random word, and Word of the Day.
+- `npm run test:api` starts the public API server in-process and checks stats, lookup, multiword lookup, 404 suggestions, search, suggest, browse, relations, slang, CORS, preflight, bad methods, unknown routes, and bad encoding.
+- `npm run test:ui` starts Electron with a temporary profile and checks the app count, the Dark mode toggle, saved theme choice across reloads, system-theme fallback, the Synonyms & antonyms panel and chip navigation, the Slang & abbreviations mode and filters, a Wiktionary-added entry, no horizontal overflow at 1000 px and 1280 px in dark and light themes, and online lookup success, error, retry, and empty states with mocked network responses, with no page errors.
+- All tests run automatically in the `Regression tests` workflow for pushes and pull requests, and `npm test` runs before packaging in the Windows release workflow.
+- `scripts/smoke-win.js` also checks the packaged Windows executable on a GitHub Actions Windows x64 runner, including the word count, theme toggle and persistence, online lookup opt-in, the Synonyms & antonyms panel, and the Slang & abbreviations mode.
 
 ## Project layout
 
@@ -73,25 +92,30 @@ npm test             # data tests, then UI tests in Electron
 src/main.js              Electron main process and window state
 src/preload.js           Narrow IPC bridge
 src/shared/api.js        One API method table for IPC, preview HTTP, and tests
-src/lib/lexicon.js       Dictionary engine (lookup, search, suggestions, WOTD)
+src/lib/lexicon.js       Dictionary engine (lookup, search, suggestions, slang, WOTD)
 src/js/core.js           Renderer state, utilities, library, and chrome
 src/js/online.js         Optional online extras, audio, and API-key settings
 src/js/views.js          View templates
-src/js/search.js         Search, suggestions, entry opening, Browse A–Z
+src/js/search.js         Search, suggestions, entry opening, Browse A–Z, Slang mode
 src/js/router.js         Routing, actions, and event handlers
 src/js/init.js           Startup
 src/js/theme-init.js     Applies the saved theme before first paint
 scripts/build-data.js    Offline bundle builder
 scripts/extract-wiktionary.js  Builds the compact Wiktionary vendor extract
+scripts/api-server.js    Standalone public JSON API server (v1)
 scripts/vendor/          Pinned open dictionary and Wiktionary extracts with attribution
 scripts/package-win.js   Windows packager, icon/version metadata, zip check
 scripts/smoke-win.js     Native Windows CDP smoke test
+electron-builder.yml     Windows NSIS .exe and WiX .msi installer config (x64, x86)
 data/extras.json         Curated modern and common words (2,643 records)
-data/relations.json      Curated thesaurus for 417 common headwords
+data/relations.json      Curated thesaurus (597 headwords)
+data/slang.json          Curated slang and abbreviations (283 records)
 scripts/lib/cdp.js       Shared Chromium DevTools client for UI tests
 scripts/lib/vendor.js    Shared checksum, cleaning, and loading for vendor extracts
 scripts/lib/relations.js Curated thesaurus loader and relation filter
+docs/API.md              Public API guide and examples
 tests/data.test.js       Permanent dictionary data regression tests
+tests/api.test.js        Public API regression tests
 tests/ui.test.js         Permanent Electron UI regression tests
 ```
 

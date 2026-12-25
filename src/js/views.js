@@ -318,7 +318,7 @@ function renderEntry() {
   const source = `
     <div class="entry-source">
       ${icon('info')}
-      <span>Definitions from WordNet 3.1, Webster’s 1913, Open English WordNet, English Wiktionary, and curated Lexicon additions. Pronunciations from the CMU Pronouncing Dictionary. Everything works offline.</span>
+      <span>Definitions from WordNet 3.1, Webster’s 1913, Open English WordNet, English Wiktionary, and curated Lexicon additions, thesaurus, slang, and abbreviations. Pronunciations from the CMU Pronouncing Dictionary. Everything works offline.</span>
     </div>`;
   const wordClass = entry.w.length > 40 ? ' is-xlong' : entry.w.length > 18 ? ' is-long' : '';
 
@@ -541,5 +541,48 @@ function renderBrowse() {
   }
 
   return `<div class="view-inner">${head}${alpha}${body}</div>`;
+}
+
+/* ---------- Slang and abbreviations view ---------- */
+
+function renderSlang() {
+  const s = state.slang;
+  const filter = s.filter || 'all';
+  const total = s.total || (state.meta && state.meta.slangCount) || 0;
+  const head = `
+    <div class="page-head">
+      <p class="eyebrow">${icon('sparkle')} Modern English</p>
+      <h1 class="page-title">Slang &amp; abbreviations</h1>
+      <p class="page-sub">Everyday texting shortcuts and modern slang, from “idk” to “ayo”. ${num(total)} entries, all available offline.</p>
+    </div>`;
+
+  const filters = [['all', 'All'], ['abbreviation', 'Abbreviations'], ['slang', 'Slang']];
+  const tabs = `<div class="alpha-bar" role="group" aria-label="Filter slang and abbreviations">${filters.map(([value, label]) => {
+    const active = filter === value;
+    return `<button class="alpha-btn${active ? ' is-active' : ''}" type="button" data-slang-filter="${value}" aria-pressed="${active}">${label}</button>`;
+  }).join('')}</div>`;
+
+  const items = (s.items || []).filter((item) => filter === 'all' || item.kind === filter);
+  const filterName = filter === 'abbreviation' ? 'Abbreviations' : filter === 'slang' ? 'Slang' : 'All entries';
+  const heading = `<div class="browse-head"><h2 class="browse-letter-title">${filterName}</h2><span class="browse-count">${plural(items.length, 'entry', 'entries')}</span></div>`;
+
+  let body;
+  if (s.error) {
+    body = `${heading}<p class="section-note">Slang and abbreviations could not be loaded. Choose the section again to try again.</p>`;
+  } else if ((s.loading || !s.loaded) && !s.items.length) {
+    body = `${heading}<div class="browse-skeleton" aria-label="Loading slang and abbreviations">${Array.from({ length: 8 }, () => '<div class="skeleton-row"></div>').join('')}</div>`;
+  } else if (!items.length) {
+    body = `${heading}<p class="section-note">No entries in this group yet.</p>`;
+  } else {
+    const rows = items.map((item) => `
+      <button class="browse-row" type="button" data-key="${esc(item.key)}">
+        <span class="browse-word">${esc(item.w)}</span>
+        <span class="browse-pos">${esc(item.kind === 'abbreviation' ? 'abbreviation' : 'slang')}</span>
+        <span class="browse-def">${esc(polishDef(item.d))}</span>
+      </button>`).join('');
+    body = `${heading}<div class="browse-list">${rows}</div>`;
+  }
+
+  return `<div class="view-inner">${head}${tabs}${body}</div>`;
 }
 

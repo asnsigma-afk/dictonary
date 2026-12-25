@@ -5569,5 +5569,2828 @@
       "yeah",
       "certainly"
     ]
+  },
+  {
+    "word": "joyful",
+    "syn": [
+      "happy",
+      "glad",
+      "cheerful",
+      "delighted",
+      "elated",
+      "merry",
+      "jubilant"
+    ],
+    "ant": [
+      "sad",
+      "miserable",
+      "sorrowful",
+      "unhappy"
+    ]
+  },
+  {
+    "word": "cheerful",
+    "syn": [
+      "happy",
+      "glad",
+      "joyful",
+      "sunny",
+      "merry",
+      "upbeat",
+      "buoyant"
+    ],
+    "ant": [
+      "sad",
+      "gloomy",
+      "miserable",
+      "depressed"
+    ]
+  },
+  {
+    "word": "gloomy",
+    "syn": [
+      "dark",
+      "dim",
+      "dreary",
+      "sad",
+      "dismal",
+      "somber"
+    ],
+    "ant": [
+      "bright",
+      "cheerful",
+      "sunny",
+      "joyful"
+    ]
+  },
+  {
+    "word": "anxious",
+    "syn": [
+      "nervous",
+      "worried",
+      "uneasy",
+      "tense",
+      "apprehensive",
+      "restless"
+    ],
+    "ant": [
+      "calm",
+      "relaxed",
+      "serene",
+      "confident"
+    ]
+  },
+  {
+    "word": "nervous",
+    "syn": [
+      "anxious",
+      "worried",
+      "uneasy",
+      "jittery",
+      "tense"
+    ],
+    "ant": [
+      "calm",
+      "relaxed",
+      "confident",
+      "composed"
+    ]
+  },
+  {
+    "word": "relaxed",
+    "syn": [
+      "calm",
+      "easy",
+      "loose",
+      "rested",
+      "serene",
+      "untroubled"
+    ],
+    "ant": [
+      "tense",
+      "anxious",
+      "nervous",
+      "stiff"
+    ]
+  },
+  {
+    "word": "eager",
+    "syn": [
+      "keen",
+      "enthusiastic",
+      "excited",
+      "impatient",
+      "avid",
+      "zealous"
+    ],
+    "ant": [
+      "reluctant",
+      "uninterested",
+      "indifferent",
+      "apathetic"
+    ]
+  },
+  {
+    "word": "reluctant",
+    "syn": [
+      "unwilling",
+      "hesitant",
+      "loath",
+      "disinclined"
+    ],
+    "ant": [
+      "eager",
+      "willing",
+      "ready",
+      "enthusiastic"
+    ]
+  },
+  {
+    "word": "enthusiastic",
+    "syn": [
+      "eager",
+      "keen",
+      "excited",
+      "passionate",
+      "spirited",
+      "zealous"
+    ],
+    "ant": [
+      "uninterested",
+      "indifferent",
+      "apathetic",
+      "reluctant"
+    ]
+  },
+  {
+    "word": "curious",
+    "syn": [
+      "inquisitive",
+      "interested",
+      "questioning",
+      "nosy",
+      "prying"
+    ],
+    "ant": [
+      "uninterested",
+      "indifferent",
+      "apathetic"
+    ]
+  },
+  {
+    "word": "bored",
+    "syn": [
+      "uninterested",
+      "tired",
+      "weary",
+      "restless",
+      "jaded"
+    ],
+    "ant": [
+      "interested",
+      "excited",
+      "engaged",
+      "amused"
+    ]
+  },
+  {
+    "word": "excited",
+    "syn": [
+      "thrilled",
+      "eager",
+      "enthusiastic",
+      "animated",
+      "elated"
+    ],
+    "ant": [
+      "bored",
+      "calm",
+      "indifferent",
+      "uninterested"
+    ]
+  },
+  {
+    "word": "grateful",
+    "syn": [
+      "thankful",
+      "appreciative",
+      "indebted",
+      "obliged"
+    ],
+    "ant": [
+      "ungrateful",
+      "thankless"
+    ]
+  },
+  {
+    "word": "thankful",
+    "syn": [
+      "grateful",
+      "appreciative",
+      "obliged",
+      "indebted"
+    ],
+    "ant": [
+      "ungrateful",
+      "thankless"
+    ]
+  },
+  {
+    "word": "envious",
+    "syn": [
+      "jealous",
+      "covetous",
+      "resentful",
+      "desirous"
+    ],
+    "ant": [
+      "content",
+      "satisfied"
+    ]
+  },
+  {
+    "word": "jealous",
+    "syn": [
+      "envious",
+      "covetous",
+      "possessive",
+      "resentful"
+    ],
+    "ant": [
+      "trusting",
+      "content",
+      "secure"
+    ]
+  },
+  {
+    "word": "miserable",
+    "syn": [
+      "unhappy",
+      "sad",
+      "wretched",
+      "gloomy",
+      "depressed",
+      "sorrowful"
+    ],
+    "ant": [
+      "happy",
+      "cheerful",
+      "joyful",
+      "content"
+    ]
+  },
+  {
+    "word": "content",
+    "syn": [
+      "satisfied",
+      "happy",
+      "pleased",
+      "glad",
+      "comfortable"
+    ],
+    "ant": [
+      "discontent",
+      "unhappy",
+      "dissatisfied",
+      "restless"
+    ]
+  },
+  {
+    "word": "satisfied",
+    "syn": [
+      "content",
+      "pleased",
+      "happy",
+      "fulfilled",
+      "gratified"
+    ],
+    "ant": [
+      "dissatisfied",
+      "unhappy",
+      "unsatisfied"
+    ]
+  },
+  {
+    "word": "disappointed",
+    "syn": [
+      "unhappy",
+      "sad",
+      "discouraged",
+      "disheartened",
+      "dejected"
+    ],
+    "ant": [
+      "pleased",
+      "satisfied",
+      "delighted"
+    ]
+  },
+  {
+    "word": "embarrassed",
+    "syn": [
+      "ashamed",
+      "humiliated",
+      "awkward",
+      "flustered"
+    ],
+    "ant": [
+      "proud",
+      "confident",
+      "composed"
+    ]
+  },
+  {
+    "word": "confident",
+    "syn": [
+      "sure",
+      "certain",
+      "assured",
+      "bold",
+      "self-assured"
+    ],
+    "ant": [
+      "shy",
+      "timid",
+      "unsure",
+      "doubtful",
+      "insecure"
+    ]
+  },
+  {
+    "word": "shy",
+    "syn": [
+      "timid",
+      "bashful",
+      "reserved",
+      "modest",
+      "retiring"
+    ],
+    "ant": [
+      "bold",
+      "outgoing",
+      "confident",
+      "friendly"
+    ]
+  },
+  {
+    "word": "timid",
+    "syn": [
+      "shy",
+      "fearful",
+      "bashful",
+      "meek",
+      "cautious"
+    ],
+    "ant": [
+      "bold",
+      "brave",
+      "confident",
+      "aggressive"
+    ]
+  },
+  {
+    "word": "bold",
+    "syn": [
+      "brave",
+      "daring",
+      "fearless",
+      "confident",
+      "adventurous"
+    ],
+    "ant": [
+      "timid",
+      "shy",
+      "cowardly",
+      "cautious"
+    ]
+  },
+  {
+    "word": "fearless",
+    "syn": [
+      "brave",
+      "bold",
+      "daring",
+      "courageous",
+      "intrepid"
+    ],
+    "ant": [
+      "afraid",
+      "fearful",
+      "timid",
+      "cowardly"
+    ]
+  },
+  {
+    "word": "cautious",
+    "syn": [
+      "careful",
+      "wary",
+      "guarded",
+      "prudent",
+      "hesitant"
+    ],
+    "ant": [
+      "careless",
+      "reckless",
+      "rash",
+      "bold"
+    ]
+  },
+  {
+    "word": "careless",
+    "syn": [
+      "reckless",
+      "sloppy",
+      "negligent",
+      "thoughtless",
+      "hasty"
+    ],
+    "ant": [
+      "careful",
+      "cautious",
+      "attentive",
+      "thorough"
+    ]
+  },
+  {
+    "word": "careful",
+    "syn": [
+      "cautious",
+      "attentive",
+      "thorough",
+      "prudent",
+      "watchful"
+    ],
+    "ant": [
+      "careless",
+      "reckless",
+      "sloppy",
+      "negligent"
+    ]
+  },
+  {
+    "word": "reckless",
+    "syn": [
+      "careless",
+      "rash",
+      "hasty",
+      "wild",
+      "thoughtless"
+    ],
+    "ant": [
+      "careful",
+      "cautious",
+      "prudent",
+      "sensible"
+    ]
+  },
+  {
+    "word": "patient",
+    "syn": [
+      "tolerant",
+      "calm",
+      "forbearing",
+      "persistent",
+      "steady"
+    ],
+    "ant": [
+      "impatient",
+      "restless",
+      "hasty"
+    ]
+  },
+  {
+    "word": "impatient",
+    "syn": [
+      "restless",
+      "eager",
+      "hasty",
+      "irritable",
+      "intolerant"
+    ],
+    "ant": [
+      "patient",
+      "calm",
+      "tolerant"
+    ]
+  },
+  {
+    "word": "generous",
+    "syn": [
+      "kind",
+      "giving",
+      "charitable",
+      "liberal",
+      "unselfish"
+    ],
+    "ant": [
+      "selfish",
+      "stingy",
+      "mean",
+      "greedy"
+    ]
+  },
+  {
+    "word": "selfish",
+    "syn": [
+      "greedy",
+      "stingy",
+      "self-centered",
+      "grasping"
+    ],
+    "ant": [
+      "generous",
+      "selfless",
+      "unselfish",
+      "altruistic"
+    ]
+  },
+  {
+    "word": "greedy",
+    "syn": [
+      "selfish",
+      "avaricious",
+      "grasping",
+      "insatiable",
+      "stingy"
+    ],
+    "ant": [
+      "generous",
+      "selfless",
+      "content"
+    ]
+  },
+  {
+    "word": "humble",
+    "syn": [
+      "modest",
+      "unassuming",
+      "meek",
+      "simple",
+      "polite"
+    ],
+    "ant": [
+      "proud",
+      "arrogant",
+      "boastful",
+      "haughty"
+    ]
+  },
+  {
+    "word": "arrogant",
+    "syn": [
+      "proud",
+      "haughty",
+      "conceited",
+      "smug",
+      "overbearing"
+    ],
+    "ant": [
+      "humble",
+      "modest",
+      "polite",
+      "meek"
+    ]
+  },
+  {
+    "word": "modest",
+    "syn": [
+      "humble",
+      "simple",
+      "shy",
+      "unassuming",
+      "moderate"
+    ],
+    "ant": [
+      "proud",
+      "arrogant",
+      "boastful",
+      "immodest"
+    ]
+  },
+  {
+    "word": "stubborn",
+    "syn": [
+      "obstinate",
+      "headstrong",
+      "rigid",
+      "inflexible",
+      "unyielding"
+    ],
+    "ant": [
+      "flexible",
+      "compliant",
+      "yielding",
+      "obedient"
+    ]
+  },
+  {
+    "word": "flexible",
+    "syn": [
+      "adaptable",
+      "elastic",
+      "pliant",
+      "adjustable",
+      "accommodating"
+    ],
+    "ant": [
+      "stiff",
+      "rigid",
+      "stubborn",
+      "inflexible"
+    ]
+  },
+  {
+    "word": "obedient",
+    "syn": [
+      "compliant",
+      "dutiful",
+      "submissive",
+      "docile",
+      "loyal"
+    ],
+    "ant": [
+      "disobedient",
+      "rebellious",
+      "defiant",
+      "stubborn"
+    ]
+  },
+  {
+    "word": "rebellious",
+    "syn": [
+      "defiant",
+      "disobedient",
+      "unruly",
+      "mutinous"
+    ],
+    "ant": [
+      "obedient",
+      "compliant",
+      "loyal",
+      "submissive"
+    ]
+  },
+  {
+    "word": "loyal",
+    "syn": [
+      "faithful",
+      "devoted",
+      "dependable",
+      "reliable",
+      "staunch"
+    ],
+    "ant": [
+      "disloyal",
+      "unfaithful",
+      "treacherous",
+      "false"
+    ]
+  },
+  {
+    "word": "faithful",
+    "syn": [
+      "loyal",
+      "devoted",
+      "true",
+      "reliable",
+      "steadfast"
+    ],
+    "ant": [
+      "unfaithful",
+      "disloyal",
+      "false",
+      "treacherous"
+    ]
+  },
+  {
+    "word": "reliable",
+    "syn": [
+      "dependable",
+      "trustworthy",
+      "steady",
+      "consistent",
+      "solid"
+    ],
+    "ant": [
+      "unreliable",
+      "unpredictable",
+      "shaky",
+      "inconsistent"
+    ]
+  },
+  {
+    "word": "dependable",
+    "syn": [
+      "reliable",
+      "trustworthy",
+      "steady",
+      "faithful",
+      "solid"
+    ],
+    "ant": [
+      "unreliable",
+      "shaky",
+      "unpredictable",
+      "inconsistent"
+    ]
+  },
+  {
+    "word": "intelligent",
+    "syn": [
+      "smart",
+      "clever",
+      "bright",
+      "wise",
+      "brilliant"
+    ],
+    "ant": [
+      "stupid",
+      "foolish",
+      "dull",
+      "dumb"
+    ]
+  },
+  {
+    "word": "brilliant",
+    "syn": [
+      "smart",
+      "intelligent",
+      "clever",
+      "bright",
+      "gifted"
+    ],
+    "ant": [
+      "stupid",
+      "dull",
+      "foolish",
+      "dim"
+    ]
+  },
+  {
+    "word": "stupid",
+    "syn": [
+      "foolish",
+      "silly",
+      "dumb",
+      "unwise",
+      "senseless"
+    ],
+    "ant": [
+      "smart",
+      "intelligent",
+      "wise",
+      "clever"
+    ]
+  },
+  {
+    "word": "silly",
+    "syn": [
+      "foolish",
+      "goofy",
+      "ridiculous",
+      "absurd",
+      "childish"
+    ],
+    "ant": [
+      "serious",
+      "sensible",
+      "wise",
+      "clever"
+    ]
+  },
+  {
+    "word": "rational",
+    "syn": [
+      "reasonable",
+      "logical",
+      "sensible",
+      "sane",
+      "sound"
+    ],
+    "ant": [
+      "irrational",
+      "unreasonable",
+      "illogical",
+      "absurd"
+    ]
+  },
+  {
+    "word": "reasonable",
+    "syn": [
+      "sensible",
+      "fair",
+      "rational",
+      "logical",
+      "practical"
+    ],
+    "ant": [
+      "unreasonable",
+      "unfair",
+      "irrational",
+      "absurd"
+    ]
+  },
+  {
+    "word": "logical",
+    "syn": [
+      "rational",
+      "sensible",
+      "reasonable",
+      "consistent",
+      "sound"
+    ],
+    "ant": [
+      "illogical",
+      "irrational",
+      "absurd",
+      "unreasonable"
+    ]
+  },
+  {
+    "word": "sensible",
+    "syn": [
+      "reasonable",
+      "practical",
+      "wise",
+      "rational",
+      "sound"
+    ],
+    "ant": [
+      "foolish",
+      "silly",
+      "impractical",
+      "unwise"
+    ]
+  },
+  {
+    "word": "practical",
+    "syn": [
+      "useful",
+      "sensible",
+      "realistic",
+      "functional",
+      "handy"
+    ],
+    "ant": [
+      "impractical",
+      "useless",
+      "unrealistic",
+      "theoretical"
+    ]
+  },
+  {
+    "word": "creative",
+    "syn": [
+      "imaginative",
+      "inventive",
+      "original",
+      "artistic",
+      "innovative"
+    ],
+    "ant": [
+      "unimaginative",
+      "dull",
+      "ordinary",
+      "uninspired"
+    ]
+  },
+  {
+    "word": "imaginative",
+    "syn": [
+      "creative",
+      "inventive",
+      "original",
+      "fanciful",
+      "artistic"
+    ],
+    "ant": [
+      "unimaginative",
+      "dull",
+      "plain",
+      "uninspired"
+    ]
+  },
+  {
+    "word": "thoughtful",
+    "syn": [
+      "considerate",
+      "kind",
+      "caring",
+      "reflective",
+      "attentive"
+    ],
+    "ant": [
+      "thoughtless",
+      "selfish",
+      "careless",
+      "inconsiderate"
+    ]
+  },
+  {
+    "word": "considerate",
+    "syn": [
+      "thoughtful",
+      "kind",
+      "caring",
+      "polite",
+      "attentive"
+    ],
+    "ant": [
+      "inconsiderate",
+      "selfish",
+      "thoughtless",
+      "rude"
+    ]
+  },
+  {
+    "word": "respectful",
+    "syn": [
+      "polite",
+      "courteous",
+      "considerate",
+      "deferential",
+      "reverent"
+    ],
+    "ant": [
+      "rude",
+      "disrespectful",
+      "impolite",
+      "insolent"
+    ]
+  },
+  {
+    "word": "courteous",
+    "syn": [
+      "polite",
+      "respectful",
+      "civil",
+      "gracious",
+      "kind"
+    ],
+    "ant": [
+      "rude",
+      "impolite",
+      "discourteous",
+      "insulting"
+    ]
+  },
+  {
+    "word": "gentle",
+    "syn": [
+      "soft",
+      "kind",
+      "mild",
+      "tender",
+      "calm"
+    ],
+    "ant": [
+      "rough",
+      "harsh",
+      "violent",
+      "cruel"
+    ]
+  },
+  {
+    "word": "harsh",
+    "syn": [
+      "rough",
+      "severe",
+      "cruel",
+      "strict",
+      "bitter"
+    ],
+    "ant": [
+      "gentle",
+      "mild",
+      "kind",
+      "soft"
+    ]
+  },
+  {
+    "word": "mild",
+    "syn": [
+      "gentle",
+      "soft",
+      "moderate",
+      "calm",
+      "warm"
+    ],
+    "ant": [
+      "harsh",
+      "severe",
+      "strong",
+      "bitter"
+    ]
+  },
+  {
+    "word": "strict",
+    "syn": [
+      "firm",
+      "severe",
+      "stern",
+      "rigid",
+      "exact"
+    ],
+    "ant": [
+      "lenient",
+      "loose",
+      "flexible",
+      "easy"
+    ]
+  },
+  {
+    "word": "lenient",
+    "syn": [
+      "merciful",
+      "tolerant",
+      "gentle",
+      "forgiving",
+      "mild"
+    ],
+    "ant": [
+      "strict",
+      "severe",
+      "harsh",
+      "stern"
+    ]
+  },
+  {
+    "word": "tolerant",
+    "syn": [
+      "patient",
+      "open",
+      "accepting",
+      "forgiving",
+      "lenient"
+    ],
+    "ant": [
+      "intolerant",
+      "strict",
+      "impatient"
+    ]
+  },
+  {
+    "word": "merciful",
+    "syn": [
+      "kind",
+      "forgiving",
+      "compassionate",
+      "lenient",
+      "humane"
+    ],
+    "ant": [
+      "cruel",
+      "merciless",
+      "harsh",
+      "ruthless"
+    ]
+  },
+  {
+    "word": "ruthless",
+    "syn": [
+      "cruel",
+      "merciless",
+      "harsh",
+      "heartless",
+      "brutal"
+    ],
+    "ant": [
+      "kind",
+      "merciful",
+      "gentle",
+      "compassionate"
+    ]
+  },
+  {
+    "word": "compassionate",
+    "syn": [
+      "kind",
+      "caring",
+      "sympathetic",
+      "merciful",
+      "tender"
+    ],
+    "ant": [
+      "cruel",
+      "heartless",
+      "unkind",
+      "ruthless"
+    ]
+  },
+  {
+    "word": "sympathetic",
+    "syn": [
+      "kind",
+      "caring",
+      "understanding",
+      "compassionate",
+      "supportive"
+    ],
+    "ant": [
+      "unsympathetic",
+      "indifferent",
+      "cruel",
+      "unkind"
+    ]
+  },
+  {
+    "word": "supportive",
+    "syn": [
+      "helpful",
+      "encouraging",
+      "caring",
+      "kind",
+      "loyal"
+    ],
+    "ant": [
+      "unsupportive",
+      "discouraging",
+      "unhelpful",
+      "hostile"
+    ]
+  },
+  {
+    "word": "encouraging",
+    "syn": [
+      "supportive",
+      "helpful",
+      "hopeful",
+      "positive",
+      "inspiring"
+    ],
+    "ant": [
+      "discouraging",
+      "disheartening",
+      "negative",
+      "depressing"
+    ]
+  },
+  {
+    "word": "inspiring",
+    "syn": [
+      "encouraging",
+      "uplifting",
+      "motivating",
+      "moving",
+      "exciting"
+    ],
+    "ant": [
+      "discouraging",
+      "boring",
+      "uninspiring",
+      "depressing"
+    ]
+  },
+  {
+    "word": "motivating",
+    "syn": [
+      "inspiring",
+      "encouraging",
+      "driving",
+      "stimulating",
+      "exciting"
+    ],
+    "ant": [
+      "discouraging",
+      "boring",
+      "uninspiring"
+    ]
+  },
+  {
+    "word": "climb",
+    "syn": [
+      "ascend",
+      "scale",
+      "mount",
+      "scramble",
+      "rise"
+    ],
+    "ant": [
+      "descend",
+      "fall",
+      "drop",
+      "slide"
+    ]
+  },
+  {
+    "word": "descend",
+    "syn": [
+      "fall",
+      "drop",
+      "sink",
+      "lower",
+      "dip"
+    ],
+    "ant": [
+      "ascend",
+      "climb",
+      "rise",
+      "mount"
+    ]
+  },
+  {
+    "word": "swim",
+    "syn": [
+      "paddle",
+      "float",
+      "glide",
+      "bathe",
+      "dive"
+    ],
+    "ant": [
+      "sink"
+    ]
+  },
+  {
+    "word": "fly",
+    "syn": [
+      "soar",
+      "glide",
+      "hover",
+      "float",
+      "wing"
+    ],
+    "ant": [
+      "land",
+      "fall",
+      "sink"
+    ]
+  },
+  {
+    "word": "drive",
+    "syn": [
+      "steer",
+      "operate",
+      "control",
+      "guide",
+      "propel"
+    ],
+    "ant": [
+      "stop",
+      "halt",
+      "park"
+    ]
+  },
+  {
+    "word": "travel",
+    "syn": [
+      "journey",
+      "tour",
+      "roam",
+      "wander",
+      "voyage"
+    ],
+    "ant": [
+      "stay",
+      "remain",
+      "settle"
+    ]
+  },
+  {
+    "word": "wander",
+    "syn": [
+      "roam",
+      "stroll",
+      "drift",
+      "ramble",
+      "stray"
+    ],
+    "ant": [
+      "stay",
+      "remain",
+      "settle"
+    ]
+  },
+  {
+    "word": "roam",
+    "syn": [
+      "wander",
+      "drift",
+      "ramble",
+      "explore",
+      "travel"
+    ],
+    "ant": [
+      "stay",
+      "remain"
+    ]
+  },
+  {
+    "word": "depart",
+    "syn": [
+      "leave",
+      "exit",
+      "go",
+      "withdraw",
+      "retreat"
+    ],
+    "ant": [
+      "arrive",
+      "stay",
+      "remain",
+      "enter"
+    ]
+  },
+  {
+    "word": "enter",
+    "syn": [
+      "penetrate",
+      "join",
+      "access",
+      "invade",
+      "pierce"
+    ],
+    "ant": [
+      "leave",
+      "exit",
+      "depart",
+      "withdraw"
+    ]
+  },
+  {
+    "word": "exit",
+    "syn": [
+      "leave",
+      "depart",
+      "withdraw",
+      "retreat",
+      "quit"
+    ],
+    "ant": [
+      "enter",
+      "arrive",
+      "stay",
+      "remain"
+    ]
+  },
+  {
+    "word": "chase",
+    "syn": [
+      "pursue",
+      "follow",
+      "hunt",
+      "track",
+      "trail"
+    ],
+    "ant": [
+      "flee",
+      "escape",
+      "abandon",
+      "avoid"
+    ]
+  },
+  {
+    "word": "escape",
+    "syn": [
+      "flee",
+      "run",
+      "evade",
+      "avoid",
+      "elude"
+    ],
+    "ant": [
+      "stay",
+      "remain",
+      "face",
+      "confront"
+    ]
+  },
+  {
+    "word": "pursue",
+    "syn": [
+      "chase",
+      "follow",
+      "hunt",
+      "seek",
+      "track"
+    ],
+    "ant": [
+      "abandon",
+      "avoid",
+      "flee",
+      "drop"
+    ]
+  },
+  {
+    "word": "avoid",
+    "syn": [
+      "dodge",
+      "evade",
+      "shun",
+      "sidestep",
+      "elude"
+    ],
+    "ant": [
+      "face",
+      "confront",
+      "meet",
+      "seek"
+    ]
+  },
+  {
+    "word": "confront",
+    "syn": [
+      "face",
+      "meet",
+      "challenge",
+      "oppose",
+      "tackle"
+    ],
+    "ant": [
+      "avoid",
+      "evade",
+      "retreat",
+      "flee"
+    ]
+  },
+  {
+    "word": "face",
+    "syn": [
+      "confront",
+      "meet",
+      "encounter",
+      "brave",
+      "challenge"
+    ],
+    "ant": [
+      "avoid",
+      "evade",
+      "flee",
+      "retreat"
+    ]
+  },
+  {
+    "word": "search",
+    "syn": [
+      "seek",
+      "hunt",
+      "explore",
+      "probe",
+      "scan"
+    ],
+    "ant": [
+      "ignore",
+      "overlook"
+    ]
+  },
+  {
+    "word": "seek",
+    "syn": [
+      "search",
+      "hunt",
+      "pursue",
+      "look",
+      "request"
+    ],
+    "ant": [
+      "ignore",
+      "avoid"
+    ]
+  },
+  {
+    "word": "explore",
+    "syn": [
+      "search",
+      "investigate",
+      "examine",
+      "discover",
+      "survey"
+    ],
+    "ant": [
+      "ignore",
+      "overlook",
+      "neglect"
+    ]
+  },
+  {
+    "word": "discover",
+    "syn": [
+      "find",
+      "uncover",
+      "detect",
+      "learn",
+      "reveal"
+    ],
+    "ant": [
+      "hide",
+      "conceal",
+      "overlook",
+      "miss"
+    ]
+  },
+  {
+    "word": "reveal",
+    "syn": [
+      "show",
+      "disclose",
+      "expose",
+      "uncover",
+      "tell"
+    ],
+    "ant": [
+      "hide",
+      "conceal",
+      "cover",
+      "mask"
+    ]
+  },
+  {
+    "word": "conceal",
+    "syn": [
+      "hide",
+      "cover",
+      "mask",
+      "disguise",
+      "suppress"
+    ],
+    "ant": [
+      "reveal",
+      "show",
+      "expose",
+      "disclose"
+    ]
+  },
+  {
+    "word": "expose",
+    "syn": [
+      "reveal",
+      "uncover",
+      "show",
+      "display",
+      "divulge"
+    ],
+    "ant": [
+      "hide",
+      "conceal",
+      "cover",
+      "protect"
+    ]
+  },
+  {
+    "word": "cover",
+    "syn": [
+      "hide",
+      "conceal",
+      "mask",
+      "coat",
+      "shelter"
+    ],
+    "ant": [
+      "expose",
+      "reveal",
+      "uncover",
+      "bare"
+    ]
+  },
+  {
+    "word": "rescue",
+    "syn": [
+      "save",
+      "free",
+      "release",
+      "liberate",
+      "recover"
+    ],
+    "ant": [
+      "abandon",
+      "harm",
+      "endanger",
+      "lose"
+    ]
+  },
+  {
+    "word": "abandon",
+    "syn": [
+      "leave",
+      "desert",
+      "forsake",
+      "quit",
+      "drop"
+    ],
+    "ant": [
+      "keep",
+      "stay",
+      "support",
+      "rescue"
+    ]
+  },
+  {
+    "word": "support",
+    "syn": [
+      "help",
+      "back",
+      "assist",
+      "encourage",
+      "sustain"
+    ],
+    "ant": [
+      "oppose",
+      "hinder",
+      "abandon",
+      "discourage"
+    ]
+  },
+  {
+    "word": "oppose",
+    "syn": [
+      "resist",
+      "fight",
+      "challenge",
+      "block",
+      "object"
+    ],
+    "ant": [
+      "support",
+      "agree",
+      "help",
+      "favor"
+    ]
+  },
+  {
+    "word": "resist",
+    "syn": [
+      "oppose",
+      "fight",
+      "defy",
+      "withstand",
+      "block"
+    ],
+    "ant": [
+      "accept",
+      "yield",
+      "submit",
+      "obey"
+    ]
+  },
+  {
+    "word": "obey",
+    "syn": [
+      "follow",
+      "comply",
+      "submit",
+      "observe",
+      "listen"
+    ],
+    "ant": [
+      "disobey",
+      "defy",
+      "rebel",
+      "ignore"
+    ]
+  },
+  {
+    "word": "disobey",
+    "syn": [
+      "defy",
+      "ignore",
+      "violate",
+      "rebel",
+      "resist"
+    ],
+    "ant": [
+      "obey",
+      "follow",
+      "comply",
+      "observe"
+    ]
+  },
+  {
+    "word": "ignore",
+    "syn": [
+      "neglect",
+      "overlook",
+      "disregard",
+      "dismiss",
+      "snub"
+    ],
+    "ant": [
+      "notice",
+      "heed",
+      "attend",
+      "consider"
+    ]
+  },
+  {
+    "word": "notice",
+    "syn": [
+      "see",
+      "observe",
+      "note",
+      "spot",
+      "detect"
+    ],
+    "ant": [
+      "ignore",
+      "overlook",
+      "miss",
+      "neglect"
+    ]
+  },
+  {
+    "word": "observe",
+    "syn": [
+      "watch",
+      "notice",
+      "see",
+      "study",
+      "examine"
+    ],
+    "ant": [
+      "ignore",
+      "overlook",
+      "miss"
+    ]
+  },
+  {
+    "word": "examine",
+    "syn": [
+      "inspect",
+      "study",
+      "check",
+      "investigate",
+      "review"
+    ],
+    "ant": [
+      "ignore",
+      "overlook",
+      "neglect"
+    ]
+  },
+  {
+    "word": "inspect",
+    "syn": [
+      "examine",
+      "check",
+      "review",
+      "survey",
+      "watch"
+    ],
+    "ant": [
+      "ignore",
+      "overlook",
+      "neglect"
+    ]
+  },
+  {
+    "word": "investigate",
+    "syn": [
+      "examine",
+      "explore",
+      "probe",
+      "research",
+      "study"
+    ],
+    "ant": [
+      "ignore",
+      "overlook",
+      "neglect"
+    ]
+  },
+  {
+    "word": "research",
+    "syn": [
+      "study",
+      "investigate",
+      "explore",
+      "examine",
+      "probe"
+    ],
+    "ant": [
+      "ignore",
+      "overlook"
+    ]
+  },
+  {
+    "word": "guess",
+    "syn": [
+      "estimate",
+      "suppose",
+      "think",
+      "imagine",
+      "speculate"
+    ],
+    "ant": [
+      "know",
+      "prove",
+      "calculate",
+      "measure"
+    ]
+  },
+  {
+    "word": "suppose",
+    "syn": [
+      "assume",
+      "guess",
+      "imagine",
+      "presume",
+      "think"
+    ],
+    "ant": [
+      "know",
+      "prove",
+      "doubt",
+      "verify"
+    ]
+  },
+  {
+    "word": "assume",
+    "syn": [
+      "suppose",
+      "presume",
+      "guess",
+      "believe",
+      "expect"
+    ],
+    "ant": [
+      "know",
+      "prove",
+      "doubt",
+      "verify"
+    ]
+  },
+  {
+    "word": "prove",
+    "syn": [
+      "show",
+      "confirm",
+      "verify",
+      "demonstrate",
+      "establish"
+    ],
+    "ant": [
+      "disprove",
+      "refute",
+      "deny",
+      "doubt"
+    ]
+  },
+  {
+    "word": "confirm",
+    "syn": [
+      "verify",
+      "prove",
+      "validate",
+      "approve",
+      "support"
+    ],
+    "ant": [
+      "deny",
+      "disprove",
+      "reject",
+      "cancel"
+    ]
+  },
+  {
+    "word": "deny",
+    "syn": [
+      "reject",
+      "refuse",
+      "contradict",
+      "disown",
+      "decline"
+    ],
+    "ant": [
+      "admit",
+      "confirm",
+      "accept",
+      "acknowledge"
+    ]
+  },
+  {
+    "word": "admit",
+    "syn": [
+      "confess",
+      "acknowledge",
+      "accept",
+      "concede",
+      "allow"
+    ],
+    "ant": [
+      "deny",
+      "refuse",
+      "reject",
+      "conceal"
+    ]
+  },
+  {
+    "word": "confess",
+    "syn": [
+      "admit",
+      "acknowledge",
+      "disclose",
+      "reveal",
+      "concede"
+    ],
+    "ant": [
+      "deny",
+      "conceal",
+      "hide",
+      "lie"
+    ]
+  },
+  {
+    "word": "explain",
+    "syn": [
+      "describe",
+      "clarify",
+      "interpret",
+      "tell",
+      "simplify"
+    ],
+    "ant": [
+      "confuse",
+      "obscure",
+      "hide",
+      "complicate"
+    ]
+  },
+  {
+    "word": "describe",
+    "syn": [
+      "explain",
+      "tell",
+      "portray",
+      "depict",
+      "define"
+    ],
+    "ant": [
+      "confuse",
+      "obscure",
+      "hide"
+    ]
+  },
+  {
+    "word": "clarify",
+    "syn": [
+      "explain",
+      "simplify",
+      "interpret",
+      "define",
+      "illuminate"
+    ],
+    "ant": [
+      "confuse",
+      "obscure",
+      "muddy",
+      "complicate"
+    ]
+  },
+  {
+    "word": "confuse",
+    "syn": [
+      "puzzle",
+      "baffle",
+      "bewilder",
+      "muddle",
+      "mix"
+    ],
+    "ant": [
+      "clarify",
+      "explain",
+      "enlighten",
+      "simplify"
+    ]
+  },
+  {
+    "word": "puzzle",
+    "syn": [
+      "confuse",
+      "baffle",
+      "bewilder",
+      "perplex",
+      "mystify"
+    ],
+    "ant": [
+      "clarify",
+      "explain",
+      "enlighten"
+    ]
+  },
+  {
+    "word": "warn",
+    "syn": [
+      "caution",
+      "alert",
+      "advise",
+      "notify",
+      "forewarn"
+    ],
+    "ant": [
+      "reassure",
+      "encourage"
+    ]
+  },
+  {
+    "word": "suggest",
+    "syn": [
+      "propose",
+      "recommend",
+      "advise",
+      "offer",
+      "hint"
+    ],
+    "ant": [
+      "order",
+      "demand",
+      "command",
+      "forbid"
+    ]
+  },
+  {
+    "word": "recommend",
+    "syn": [
+      "suggest",
+      "advise",
+      "propose",
+      "endorse",
+      "support"
+    ],
+    "ant": [
+      "discourage",
+      "oppose",
+      "condemn",
+      "warn"
+    ]
+  },
+  {
+    "word": "praise",
+    "syn": [
+      "compliment",
+      "applaud",
+      "admire",
+      "congratulate",
+      "honor"
+    ],
+    "ant": [
+      "blame",
+      "criticize",
+      "condemn",
+      "insult"
+    ]
+  },
+  {
+    "word": "blame",
+    "syn": [
+      "accuse",
+      "criticize",
+      "fault",
+      "condemn",
+      "charge"
+    ],
+    "ant": [
+      "praise",
+      "forgive",
+      "excuse",
+      "acquit"
+    ]
+  },
+  {
+    "word": "accuse",
+    "syn": [
+      "blame",
+      "charge",
+      "criticize",
+      "indict",
+      "fault"
+    ],
+    "ant": [
+      "defend",
+      "excuse",
+      "acquit",
+      "praise"
+    ]
+  },
+  {
+    "word": "apologize",
+    "syn": [
+      "regret",
+      "repent",
+      "atone",
+      "confess"
+    ],
+    "ant": [
+      "offend",
+      "insult"
+    ]
+  },
+  {
+    "word": "forgive",
+    "syn": [
+      "excuse",
+      "pardon",
+      "absolve",
+      "overlook",
+      "release"
+    ],
+    "ant": [
+      "blame",
+      "punish",
+      "condemn",
+      "resent"
+    ]
+  },
+  {
+    "word": "excuse",
+    "syn": [
+      "forgive",
+      "pardon",
+      "justify",
+      "overlook",
+      "release"
+    ],
+    "ant": [
+      "blame",
+      "punish",
+      "accuse",
+      "condemn"
+    ]
+  },
+  {
+    "word": "punish",
+    "syn": [
+      "penalize",
+      "discipline",
+      "correct",
+      "fine",
+      "sentence"
+    ],
+    "ant": [
+      "reward",
+      "forgive",
+      "pardon",
+      "excuse"
+    ]
+  },
+  {
+    "word": "award",
+    "syn": [
+      "prize",
+      "reward",
+      "gift",
+      "honor",
+      "trophy"
+    ],
+    "ant": [
+      "punishment",
+      "penalty",
+      "fine"
+    ]
+  },
+  {
+    "word": "celebrate",
+    "syn": [
+      "party",
+      "rejoice",
+      "honor",
+      "toast",
+      "praise"
+    ],
+    "ant": [
+      "mourn",
+      "grieve",
+      "lament"
+    ]
+  },
+  {
+    "word": "mourn",
+    "syn": [
+      "grieve",
+      "lament",
+      "weep",
+      "sorrow",
+      "regret"
+    ],
+    "ant": [
+      "celebrate",
+      "rejoice",
+      "smile"
+    ]
+  },
+  {
+    "word": "grieve",
+    "syn": [
+      "mourn",
+      "lament",
+      "weep",
+      "sadden",
+      "sorrow"
+    ],
+    "ant": [
+      "rejoice",
+      "celebrate",
+      "comfort"
+    ]
+  },
+  {
+    "word": "comfort",
+    "syn": [
+      "console",
+      "soothe",
+      "calm",
+      "ease",
+      "reassure"
+    ],
+    "ant": [
+      "distress",
+      "upset",
+      "hurt",
+      "discomfort"
+    ]
+  },
+  {
+    "word": "console",
+    "syn": [
+      "comfort",
+      "soothe",
+      "reassure",
+      "calm",
+      "cheer"
+    ],
+    "ant": [
+      "distress",
+      "upset",
+      "hurt",
+      "discourage"
+    ]
+  },
+  {
+    "word": "encourage",
+    "syn": [
+      "support",
+      "inspire",
+      "urge",
+      "motivate",
+      "cheer"
+    ],
+    "ant": [
+      "discourage",
+      "deter",
+      "dishearten",
+      "depress"
+    ]
+  },
+  {
+    "word": "discourage",
+    "syn": [
+      "deter",
+      "dishearten",
+      "depress",
+      "dissuade"
+    ],
+    "ant": [
+      "encourage",
+      "inspire",
+      "motivate",
+      "support"
+    ]
+  },
+  {
+    "word": "persuade",
+    "syn": [
+      "convince",
+      "coax",
+      "urge",
+      "sway",
+      "influence"
+    ],
+    "ant": [
+      "discourage",
+      "deter",
+      "dissuade",
+      "prevent"
+    ]
+  },
+  {
+    "word": "convince",
+    "syn": [
+      "persuade",
+      "satisfy",
+      "assure",
+      "sway",
+      "win"
+    ],
+    "ant": [
+      "dissuade",
+      "discourage"
+    ]
+  },
+  {
+    "word": "offer",
+    "syn": [
+      "give",
+      "propose",
+      "provide",
+      "present",
+      "volunteer"
+    ],
+    "ant": [
+      "refuse",
+      "reject",
+      "deny",
+      "withhold"
+    ]
+  },
+  {
+    "word": "provide",
+    "syn": [
+      "give",
+      "supply",
+      "offer",
+      "furnish",
+      "deliver"
+    ],
+    "ant": [
+      "take",
+      "withhold",
+      "deny",
+      "remove"
+    ]
+  },
+  {
+    "word": "deliver",
+    "syn": [
+      "bring",
+      "carry",
+      "supply",
+      "hand",
+      "convey"
+    ],
+    "ant": [
+      "withhold",
+      "keep"
+    ]
+  },
+  {
+    "word": "collect",
+    "syn": [
+      "gather",
+      "assemble",
+      "amass",
+      "accumulate",
+      "save"
+    ],
+    "ant": [
+      "scatter",
+      "distribute",
+      "spread",
+      "spend"
+    ]
+  },
+  {
+    "word": "gather",
+    "syn": [
+      "collect",
+      "assemble",
+      "congregate",
+      "accumulate",
+      "pile"
+    ],
+    "ant": [
+      "scatter",
+      "disperse",
+      "spread",
+      "distribute"
+    ]
+  },
+  {
+    "word": "scatter",
+    "syn": [
+      "spread",
+      "disperse",
+      "sprinkle",
+      "strew",
+      "distribute"
+    ],
+    "ant": [
+      "gather",
+      "collect",
+      "assemble",
+      "concentrate"
+    ]
+  },
+  {
+    "word": "divide",
+    "syn": [
+      "split",
+      "separate",
+      "part",
+      "share",
+      "cut"
+    ],
+    "ant": [
+      "unite",
+      "join",
+      "combine",
+      "merge"
+    ]
+  },
+  {
+    "word": "unite",
+    "syn": [
+      "join",
+      "combine",
+      "merge",
+      "connect",
+      "unify"
+    ],
+    "ant": [
+      "divide",
+      "separate",
+      "split",
+      "part"
+    ]
+  },
+  {
+    "word": "connect",
+    "syn": [
+      "join",
+      "link",
+      "attach",
+      "tie",
+      "unite"
+    ],
+    "ant": [
+      "disconnect",
+      "separate",
+      "detach",
+      "divide"
+    ]
+  },
+  {
+    "word": "separate",
+    "syn": [
+      "divide",
+      "split",
+      "disconnect",
+      "detach",
+      "part"
+    ],
+    "ant": [
+      "join",
+      "unite",
+      "connect",
+      "combine"
+    ]
+  },
+  {
+    "word": "combine",
+    "syn": [
+      "join",
+      "unite",
+      "merge",
+      "mix",
+      "blend"
+    ],
+    "ant": [
+      "separate",
+      "divide",
+      "split",
+      "detach"
+    ]
+  },
+  {
+    "word": "mix",
+    "syn": [
+      "blend",
+      "combine",
+      "stir",
+      "merge",
+      "mingle"
+    ],
+    "ant": [
+      "separate",
+      "divide",
+      "sort"
+    ]
+  },
+  {
+    "word": "sort",
+    "syn": [
+      "arrange",
+      "classify",
+      "order",
+      "organize",
+      "group"
+    ],
+    "ant": [
+      "mix",
+      "jumble",
+      "scatter",
+      "confuse"
+    ]
+  },
+  {
+    "word": "arrange",
+    "syn": [
+      "organize",
+      "order",
+      "sort",
+      "plan",
+      "set"
+    ],
+    "ant": [
+      "disorder",
+      "jumble",
+      "mix",
+      "scatter"
+    ]
+  },
+  {
+    "word": "organize",
+    "syn": [
+      "arrange",
+      "plan",
+      "coordinate",
+      "sort",
+      "manage"
+    ],
+    "ant": [
+      "scatter",
+      "confuse",
+      "neglect",
+      "jumble"
+    ]
+  },
+  {
+    "word": "manage",
+    "syn": [
+      "run",
+      "control",
+      "lead",
+      "direct",
+      "handle"
+    ],
+    "ant": [
+      "neglect",
+      "abandon",
+      "follow"
+    ]
+  },
+  {
+    "word": "control",
+    "syn": [
+      "manage",
+      "direct",
+      "command",
+      "govern",
+      "rule"
+    ],
+    "ant": [
+      "obey",
+      "follow",
+      "surrender",
+      "release"
+    ]
+  },
+  {
+    "word": "command",
+    "syn": [
+      "order",
+      "direct",
+      "instruct",
+      "lead",
+      "rule"
+    ],
+    "ant": [
+      "obey",
+      "follow",
+      "request",
+      "submit"
+    ]
+  },
+  {
+    "word": "request",
+    "syn": [
+      "ask",
+      "beg",
+      "seek",
+      "petition",
+      "invite"
+    ],
+    "ant": [
+      "offer",
+      "give",
+      "refuse"
+    ]
+  },
+  {
+    "word": "demand",
+    "syn": [
+      "require",
+      "insist",
+      "claim",
+      "order",
+      "ask"
+    ],
+    "ant": [
+      "offer",
+      "give",
+      "supply"
+    ]
+  },
+  {
+    "word": "reply",
+    "syn": [
+      "answer",
+      "respond",
+      "return",
+      "react",
+      "acknowledge"
+    ],
+    "ant": [
+      "ask",
+      "question",
+      "ignore"
+    ]
+  },
+  {
+    "word": "respond",
+    "syn": [
+      "answer",
+      "reply",
+      "react",
+      "acknowledge",
+      "return"
+    ],
+    "ant": [
+      "ignore",
+      "ask",
+      "question"
+    ]
+  },
+  {
+    "word": "discuss",
+    "syn": [
+      "talk",
+      "debate",
+      "converse",
+      "argue",
+      "review"
+    ],
+    "ant": [
+      "ignore",
+      "hide",
+      "conceal"
+    ]
+  },
+  {
+    "word": "debate",
+    "syn": [
+      "discuss",
+      "argue",
+      "dispute",
+      "deliberate",
+      "consider"
+    ],
+    "ant": [
+      "agree",
+      "accept",
+      "ignore"
+    ]
+  },
+  {
+    "word": "complain",
+    "syn": [
+      "grumble",
+      "protest",
+      "object",
+      "moan",
+      "whine"
+    ],
+    "ant": [
+      "praise",
+      "approve",
+      "accept",
+      "compliment"
+    ]
+  },
+  {
+    "word": "protest",
+    "syn": [
+      "object",
+      "complain",
+      "oppose",
+      "resist",
+      "challenge"
+    ],
+    "ant": [
+      "agree",
+      "approve",
+      "accept",
+      "support"
+    ]
+  },
+  {
+    "word": "approve",
+    "syn": [
+      "accept",
+      "agree",
+      "endorse",
+      "support",
+      "allow"
+    ],
+    "ant": [
+      "reject",
+      "disapprove",
+      "oppose",
+      "refuse"
+    ]
+  },
+  {
+    "word": "disapprove",
+    "syn": [
+      "reject",
+      "oppose",
+      "object",
+      "condemn",
+      "dislike"
+    ],
+    "ant": [
+      "approve",
+      "accept",
+      "support",
+      "endorse"
+    ]
+  },
+  {
+    "word": "condemn",
+    "syn": [
+      "blame",
+      "criticize",
+      "denounce",
+      "reject",
+      "sentence"
+    ],
+    "ant": [
+      "praise",
+      "approve",
+      "forgive",
+      "support"
+    ]
+  },
+  {
+    "word": "criticize",
+    "syn": [
+      "blame",
+      "condemn",
+      "attack",
+      "fault",
+      "judge"
+    ],
+    "ant": [
+      "praise",
+      "compliment",
+      "approve",
+      "admire"
+    ]
+  },
+  {
+    "word": "compliment",
+    "syn": [
+      "praise",
+      "admire",
+      "flatter",
+      "congratulate",
+      "commend"
+    ],
+    "ant": [
+      "insult",
+      "criticize",
+      "blame",
+      "offend"
+    ]
+  },
+  {
+    "word": "insult",
+    "syn": [
+      "offend",
+      "abuse",
+      "mock",
+      "taunt",
+      "hurt"
+    ],
+    "ant": [
+      "praise",
+      "compliment",
+      "respect",
+      "honor"
+    ]
+  },
+  {
+    "word": "mock",
+    "syn": [
+      "ridicule",
+      "tease",
+      "taunt",
+      "imitate",
+      "insult"
+    ],
+    "ant": [
+      "respect",
+      "praise",
+      "admire",
+      "compliment"
+    ]
   }
 ]

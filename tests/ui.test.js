@@ -278,6 +278,75 @@ test('UI regression: theme, synonyms/antonyms, and online lookup states', { time
       for (const word of ['upvote', 'approve', 'support']) assert.ok(round2.ant.includes(word), `downvote missing antonym: ${word}`);
     });
 
+    await t.test('slang and abbreviations mode lists entries and opens them', async () => {
+      await app.evaluate(`document.querySelector('.nav-item[data-route="slang"]').click()`);
+      await app.waitFor(`(() => {
+        const rows = [...document.querySelectorAll('.browse-row')];
+        return state.route.name === 'slang' && state.slang.loaded && rows.length >= 250 ? rows : null;
+      })()`, 'slang list');
+      const list = await app.evaluate(`(() => {
+        const rows = [...document.querySelectorAll('.browse-row')];
+        const find = (word) => rows.find((row) => {
+          const node = row.querySelector('.browse-word');
+          return node && node.textContent.trim() === word;
+        });
+        const idk = find('idk');
+        const ayo = find('ayo');
+        return {
+          count: rows.length,
+          title: document.querySelector('.page-title').textContent.trim(),
+          tabs: [...document.querySelectorAll('[data-slang-filter]')].map((node) => node.textContent.trim()),
+          idkPos: idk ? idk.querySelector('.browse-pos').textContent.trim() : '',
+          idkDef: idk ? idk.querySelector('.browse-def').textContent.trim() : '',
+          ayoPos: ayo ? ayo.querySelector('.browse-pos').textContent.trim() : '',
+          ayoDef: ayo ? ayo.querySelector('.browse-def').textContent.trim() : '',
+        };
+      })()`);
+      assert.equal(list.title, 'Slang & abbreviations');
+      assert.deepEqual(list.tabs, ['All', 'Abbreviations', 'Slang']);
+      assert.ok(list.count >= 250, `slang list too short: ${list.count}`);
+      assert.equal(list.idkPos, 'abbreviation');
+      assert.match(list.idkDef, /do not know/i);
+      assert.equal(list.ayoPos, 'slang');
+      assert.match(list.ayoDef, /greeting/i);
+
+      await app.evaluate(`document.querySelector('[data-slang-filter="abbreviation"]').click()`);
+      await app.waitFor(`(() => {
+        const rows = [...document.querySelectorAll('.browse-row')];
+        return state.slang.filter === 'abbreviation' && rows.length > 100 && rows.length < 200 ? rows : null;
+      })()`, 'abbreviation filter');
+      const filtered = await app.evaluate(`(() => {
+        const words = [...document.querySelectorAll('.browse-word')].map((node) => node.textContent.trim());
+        return {
+          hasIdk: words.includes('idk'),
+          hasAyo: words.includes('ayo'),
+          pressed: document.querySelector('[data-slang-filter="abbreviation"]').getAttribute('aria-pressed'),
+        };
+      })()`);
+      assert.equal(filtered.hasIdk, true);
+      assert.equal(filtered.hasAyo, false);
+      assert.equal(filtered.pressed, 'true');
+
+      await app.evaluate(`document.querySelector('[data-slang-filter="all"]').click()`);
+      await app.waitFor(`document.querySelector('.browse-row[data-key="ayo"]') !== null`, 'ayo in all slang');
+      await app.evaluate(`document.querySelector('.browse-row[data-key="ayo"]').click()`);
+      await app.waitFor(`document.querySelector('.entry-word') && document.querySelector('.entry-word').textContent.trim() === 'ayo'`, 'ayo entry');
+      const entry = await app.evaluate(`({
+        pos: document.querySelector('.pos-name').textContent.trim(),
+        def: document.querySelector('.definition').textContent.trim(),
+      })`);
+      assert.equal(entry.pos, 'slang');
+      assert.match(entry.def, /greeting/i);
+
+      await openEntry('idk');
+      const idk = await app.evaluate(`({
+        pos: document.querySelector('.pos-name').textContent.trim(),
+        def: document.querySelector('.definition').textContent.trim(),
+      })`);
+      assert.equal(idk.pos, 'abbreviation');
+      assert.match(idk.def, /do not know/i);
+    });
+
     await t.test('entry layout has no horizontal overflow at 1000 px and 1280 px in dark and light themes', async () => {
       const layoutEntries = [
         { word: 'happy', expectPanel: true },

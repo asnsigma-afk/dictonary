@@ -15,12 +15,13 @@ const wordnet = require('wordnet-db');
 const cmu = require('cmu-pronouncing-dictionary').dictionary;
 const { IRREGULAR } = require('../src/lib/lexicon');
 const { loadCuratedRelations, filterEntryRelations } = require('./lib/relations');
-const { loadVendorSource } = require('./lib/vendor');
+const { loadVendorSource, FIXTURE_MISSES } = require('./lib/vendor');
 
 const ROOT = path.resolve(__dirname, '..');
 const DICT_DIR = wordnet.path;
 const OUT_FILE = path.join(ROOT, 'data', 'lexicon.json');
 const EXTRAS_FILE = path.join(ROOT, 'data', 'extras.json');
+const SLANG_FILE = path.join(ROOT, 'data', 'slang.json');
 const RELATIONS_FILE = path.join(ROOT, 'data', 'relations.json');
 const VENDOR_FILE = path.join(ROOT, 'scripts', 'vendor', 'dictionary-extras.jsonl.gz');
 // SHA-256 of the pinned open dictionary extract (see scripts/vendor/README).
@@ -740,6 +741,55 @@ if (fs.existsSync(EXTRAS_FILE)) {
 }
 
 // ---------------------------------------------------------------------------
+// Add curated slang and abbreviations (data/slang.json). Each record adds a
+// sense in its own group ("slang" or "abbreviation") and is marked in meta so
+// the app can show the Slang & abbreviations mode.
+// ---------------------------------------------------------------------------
+
+let slangAdded = 0;
+let slangSenses = 0;
+const slangRecords = [];
+const slangKeys = new Set();
+
+if (fs.existsSync(SLANG_FILE)) {
+  const slang = JSON.parse(fs.readFileSync(SLANG_FILE, 'utf8'));
+  for (const item of slang) {
+    if (!item || !item.word || !item.pos || !item.def) continue;
+    const key = normalize(item.word);
+    if (!key || FIXTURE_MISSES.has(key)) continue;
+    const existedBefore = entries.has(key);
+    const entry = ensureEntry(key, item.word);
+    if (!existedBefore) entry.w = item.word;
+    const extraSyn = Array.isArray(item.syn) ? item.syn.filter(Boolean) : [];
+    const extraAnt = Array.isArray(item.ant) ? item.ant.filter(Boolean) : [];
+    addLimited(entry.rel.syn, extraSyn, 30);
+    addLimited(entry.rel.ant, extraAnt, 14);
+    if (!entry.groups.has(item.pos)) entry.groups.set(item.pos, []);
+    const senses = entry.groups.get(item.pos);
+    const def = String(item.def).trim();
+    if (!senses.some((s) => s.def.toLowerCase() === def.toLowerCase())) {
+      senses.push({
+        def,
+        ex: Array.isArray(item.ex) ? item.ex.filter(Boolean).slice(0, 3) : [],
+        syn: extraSyn,
+        ant: extraAnt,
+        _offset: '',
+        _extra: true,
+        _slang: true,
+      });
+      slangSenses += 1;
+      if (!existedBefore) slangAdded += 1;
+    }
+    const kind = item.kind === 'abbreviation' ? 'abbreviation' : 'slang';
+    if (!slangKeys.has(key)) {
+      slangKeys.add(key);
+      slangRecords.push({ key, kind });
+    }
+  }
+}
+slangRecords.sort((a, b) => a.key.localeCompare(b.key));
+
+// ---------------------------------------------------------------------------
 // Add open dictionary extras: Webster's 1913 + Open English WordNet 2025+
 // (English Dictionary Open Source v2 by CloudBytes Academy). Only words that
 // are not already in the bundle are added. Reference-only rows are dropped.
@@ -880,6 +930,108 @@ for (const [key, entry] of entries) {
 // entries in the finished bundle. This runs after extras and vendor words.
 filterEntryRelations(finalEntries, allWords, normalize);
 
+// More synonyms and antonyms for every word that has a safe link:
+// - Make syn/ant links symmetric so both words show each other.
+// - Link clear un-/dis-/non- opposites (happy <-> unhappy) when both exist
+//   and share a part of speech.
+function expandRelations(finalEntries, allWords, normalize) {
+  const CAPS = { syn: 24, ant: 12 };
+  let linksAdded = 0;
+  let prefixPairs = 0;
+
+  const addRel = (targetKey, relKey, word) => {
+    const entry = finalEntries[targetKey];
+    if (!entry) return 0;
+    if (!word || normalize(word) === targetKey) return 0;
+    const rel = entry.rel || (entry.rel = {});
+    const list = rel[relKey] || (rel[relKey] = []);
+    if (list.length >= CAPS[relKey]) return 0;
+    const norm = normalize(word);
+    if (list.some((x) => normalize(x) === norm)) return 0;
+    list.push(word);
+    linksAdded += 1;
+    return 1;
+  };
+
+  // Symmetric synonyms and antonyms.
+  for (const key of allWords) {
+    const rel = finalEntries[key].rel;
+    if (!rel) continue;
+    for (const relKey of ['syn', 'ant']) {
+      const list = rel[relKey];
+      if (!Array.isArray(list)) continue;
+      for (const target of list.slice()) {
+        const targetKey = normalize(target);
+        if (targetKey === key || !finalEntries[targetKey]) continue;
+        addRel(targetKey, relKey, finalEntries[key].w);
+      }
+    }
+  }
+
+  // Negative-prefix opposites that share a part of speech. Only clear
+  // negation prefixes are used: un- and non- in general, and a small safe list
+  // for dis- (many dis- words are not opposites, like display/play).
+  const blockedPairs = new Set([
+    'union|ion', 'unleash|leash', 'unearth|earth', 'unhinge|hinge',
+    'uneasy|easy', 'unravel|ravel', 'unman|man', 'unhand|hand',
+    'unsex|sex', 'unperson|person', 'unpeople|people', 'uncase|case',
+    'unhorse|horse', 'unhair|hair', 'unhouse|house', 'unlive|live',
+    'unlove|love', 'unthink|think', 'unwish|wish', 'unlid|lid',
+    'nonage|age', 'nonplus|plus', 'nonwhite|white', 'nonblack|black',
+    'nonperson|person', 'nonpros|pros', 'none|e',
+  ]);
+  const disAllow = new Set([
+    'disadvantage', 'disagree', 'disallow', 'disappear', 'disapprove',
+    'disbelieve', 'discomfort', 'disconnect', 'discontinue', 'dishonest',
+    'dislike', 'disloyal', 'disobey', 'disorder', 'disorganize', 'displease',
+    'disprove', 'disqualify', 'disrespect', 'dissatisfied', 'dissimilar',
+    'distrust', 'disunity', 'disuse',
+  ]);
+  const prefixes = ['un', 'non', 'dis'];
+  // Keep automatic opposites to real, ranked, or curated words so rare
+  // Wiktionary negation coinages (noncactus, nonclinician) are not linked.
+  const isCommonWord = (key) => (tagCounts.get(key) || 0) > 0
+    || curatedKeys.has(key)
+    || slangKeys.has(key);
+  const posOf = new Map(allWords.map((key) => [key, new Set(finalEntries[key].groups.map((g) => g.pos))]));
+  for (const key of allWords) {
+    if (!/^[a-z]+$/.test(key) || !isCommonWord(key)) continue;
+    for (const prefix of prefixes) {
+      if (!key.startsWith(prefix) || key.length <= prefix.length + 2) continue;
+      if (prefix === 'dis' && !disAllow.has(key)) continue;
+      const base = key.slice(prefix.length);
+      if (!/^[a-z]+$/.test(base) || base.length < 3) continue;
+      if (blockedPairs.has(`${key}|${base}`)) continue;
+      if (!finalEntries[base] || !isCommonWord(base)) continue;
+      const aPos = posOf.get(key);
+      const bPos = posOf.get(base);
+      let shared = false;
+      for (const pos of aPos) {
+        if (bPos.has(pos)) { shared = true; break; }
+      }
+      if (!shared) continue;
+      const a = finalEntries[key];
+      const b = finalEntries[base];
+      const before = linksAdded;
+      addRel(key, 'ant', b.w);
+      addRel(base, 'ant', a.w);
+      if (linksAdded > before) prefixPairs += 1;
+      break;
+    }
+  }
+
+  let withSyn = 0;
+  let withAnt = 0;
+  for (const key of allWords) {
+    const rel = finalEntries[key].rel;
+    if (rel && Array.isArray(rel.syn) && rel.syn.length) withSyn += 1;
+    if (rel && Array.isArray(rel.ant) && rel.ant.length) withAnt += 1;
+  }
+  return { linksAdded, prefixPairs, withSyn, withAnt };
+}
+
+const relationExpansion = expandRelations(finalEntries, allWords, normalize);
+
 allWords.sort();
 // Curated everyday words (the, and, hello, until...) have no WordNet sense
 // tags; give them a baseline so typo corrections and suggestions rank them well.
@@ -888,7 +1040,7 @@ const CURATED_FREQ_FLOOR = 400;
 // typo suggestions; multiword phrases get a modest lift so they do not jump
 // ahead of common single words in prefix searches.
 const curatedFloor = (key) => (/[\s-]/.test(key) ? 15 : CURATED_FREQ_FLOOR);
-const frequency = allWords.map((key) => Math.max(tagCounts.get(key) || 0, curatedKeys.has(key) ? curatedFloor(key) : 0));
+const frequency = allWords.map((key) => Math.max(tagCounts.get(key) || 0, curatedKeys.has(key) || slangKeys.has(key) ? curatedFloor(key) : 0));
 
 // Curated pools for Word of the Day and Discover.
 function getSense(entry) {
@@ -968,7 +1120,14 @@ const meta = {
   featured: featuredUnique.slice(0, 12),
   extrasAdded,
   extrasSkipped,
+  slang: slangRecords,
+  slangCount: slangRecords.length,
+  slangAdded,
+  slangSenses,
   relationsApplied,
+  synonymEntries: relationExpansion.withSyn,
+  antonymEntries: relationExpansion.withAnt,
+  relationLinksAdded: relationExpansion.linksAdded,
   vendorAdded,
   vendorSkipped,
   vendorSenses,
@@ -984,6 +1143,7 @@ const meta = {
     'English Wiktionary (Kaikki.org extract, CC BY-SA 4.0)',
     'Lexicon curated additions',
     'Lexicon curated thesaurus',
+    'Lexicon curated slang and abbreviations',
   ],
 };
 
@@ -998,6 +1158,8 @@ console.log('  senses:      ', meta.senseCount.toLocaleString('en-US'));
 console.log('  synsets:     ', meta.synsetCount.toLocaleString('en-US'));
 console.log('  extras added:', extrasAdded, '(skipped', extrasSkipped + ')');
 console.log('  thesaurus:   ', relationsApplied, 'entries with curated synonyms/antonyms');
+console.log('  slang:       ', slangAdded, 'new words /', slangSenses, 'senses across', slangRecords.length, 'slang and abbreviation entries');
+console.log('  relations:   ', relationExpansion.withSyn, 'entries with synonyms /', relationExpansion.withAnt, 'with antonyms (+' + relationExpansion.linksAdded + ' links, ' + relationExpansion.prefixPairs + ' prefix pairs)');
 console.log('  open adds:   ', vendorAdded, 'words /', vendorSenses, 'senses (skipped', vendorSkipped + ')');
 console.log('  wiktionary:  ', wiktionaryAdded, 'words /', wiktionarySenses, 'senses (skipped', wiktionarySkipped + ')');
 console.log('  ranked words:', frequency.filter((n) => n > 0).length.toLocaleString('en-US'));
@@ -1010,7 +1172,7 @@ if (meta.wordCount < 450000) {
   console.error('ERROR: expected at least 450,000 entries.');
   process.exit(1);
 }
-for (const must of ['dictionary', 'serendipity', 'run', 'good', 'hello', 'the', 'i', 'petrichor', 'crowdfunding', 'affluenza', 'ghostlighting', 'soft launch']) {
+for (const must of ['dictionary', 'serendipity', 'run', 'good', 'hello', 'the', 'i', 'petrichor', 'crowdfunding', 'affluenza', 'ghostlighting', 'soft launch', 'idk', 'ayo']) {
   if (!finalEntries[must]) {
     console.error(`ERROR: required entry missing: ${must}`);
     process.exit(1);
@@ -1018,6 +1180,10 @@ for (const must of ['dictionary', 'serendipity', 'run', 'good', 'hello', 'the', 
 }
 if (relationsApplied < 300) {
   console.error(`ERROR: expected at least 300 curated thesaurus entries, got ${relationsApplied}.`);
+  process.exit(1);
+}
+if (slangRecords.length < 150) {
+  console.error(`ERROR: expected at least 150 slang and abbreviation entries, got ${slangRecords.length}.`);
   process.exit(1);
 }
 

@@ -32,10 +32,15 @@ const EXPECTED_VENDOR_ADDED = counts.vendorAdded;
 const EXPECTED_VENDOR_SENSES = counts.vendorSenses;
 const EXPECTED_WIKTIONARY_ADDED = counts.wiktionaryAdded;
 const EXPECTED_WIKTIONARY_SENSES = counts.wiktionarySenses;
+const EXPECTED_SLANG_RECORDS = counts.slangRecords;
+const EXPECTED_SLANG_ADDED = counts.slangAdded;
+const EXPECTED_SLANG_SENSES = counts.slangSenses;
+const EXPECTED_SYNONYM_ENTRIES = counts.synonymEntries;
+const EXPECTED_ANTONYM_ENTRIES = counts.antonymEntries;
 const VENDOR_SHA256 = '688939ede847d453bdfa3579f77f359923723b6b76f18af4bb6ddafbe7759554';
 const WIKTIONARY_SHA256 = '3e8cb78969b0aab26704c822721c05ab1668f214b540f4aebe84f042bded9bd1';
 
-const { Lexicon, normalize } = require('../src/lib/lexicon');
+const { Lexicon, normalize, editDistance } = require('../src/lib/lexicon');
 
 const bundle = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 const lexicon = new Lexicon(bundle);
@@ -64,6 +69,12 @@ test('dictionary count and metadata are complete', () => {
   assert.equal(bundle.meta.vendorSenses, EXPECTED_VENDOR_SENSES);
   assert.equal(bundle.meta.wiktionaryAdded, EXPECTED_WIKTIONARY_ADDED);
   assert.equal(bundle.meta.wiktionarySenses, EXPECTED_WIKTIONARY_SENSES);
+  assert.equal(bundle.meta.slangCount, EXPECTED_SLANG_RECORDS);
+  assert.equal(bundle.meta.slang.length, EXPECTED_SLANG_RECORDS);
+  assert.equal(bundle.meta.slangAdded, EXPECTED_SLANG_ADDED);
+  assert.equal(bundle.meta.slangSenses, EXPECTED_SLANG_SENSES);
+  assert.equal(bundle.meta.synonymEntries, EXPECTED_SYNONYM_ENTRIES);
+  assert.equal(bundle.meta.antonymEntries, EXPECTED_ANTONYM_ENTRIES);
   assert.ok(EXPECTED_WORDS >= 450000, 'the offline dictionary must keep at least 450,000 words');
   assert.equal(extras.length, EXPECTED_EXTRAS_RECORDS);
   assert.equal(relations.length, EXPECTED_RELATIONS);
@@ -76,7 +87,7 @@ test('dictionary count and metadata are complete', () => {
 
 test('dictionary sources and pinned vendor data are intact', () => {
   const sources = bundle.meta.sources.join(' | ');
-  for (const expected of ['WordNet 3.1', 'CMU Pronouncing Dictionary', "Webster's", 'Open English WordNet', 'English Wiktionary', 'Lexicon curated additions', 'Lexicon curated thesaurus']) {
+  for (const expected of ['WordNet 3.1', 'CMU Pronouncing Dictionary', "Webster's", 'Open English WordNet', 'English Wiktionary', 'Lexicon curated additions', 'Lexicon curated thesaurus', 'Lexicon curated slang and abbreviations']) {
     assert.ok(sources.includes(expected), `missing source: ${expected}`);
   }
   assert.ok(fs.existsSync(VENDOR_FILE), 'missing pinned vendor dictionary file');
@@ -250,9 +261,9 @@ test('synonyms and antonyms are rich, valid, and lead with curated words', () =>
     if (Array.isArray(rel.ant) && rel.ant.length >= 3) withThreeAnt += 1;
   }
 
-  assert.ok(withSyn >= 110700, `too few entries with synonyms: ${withSyn}`);
-  assert.ok(withAnt >= 6800, `too few entries with antonyms: ${withAnt}`);
-  assert.ok(withThreeAnt >= 300, `too few entries with three or more antonyms: ${withThreeAnt}`);
+  assert.ok(withSyn >= 110900, `too few entries with synonyms: ${withSyn}`);
+  assert.ok(withAnt >= 7300, `too few entries with antonyms: ${withAnt}`);
+  assert.ok(withThreeAnt >= 570, `too few entries with three or more antonyms: ${withThreeAnt}`);
 
   const happy = entries.happy.rel;
   for (const word of ['glad', 'cheerful', 'joyful', 'delighted', 'pleased']) {
@@ -296,7 +307,60 @@ test('curated thesaurus file links only real headwords', () => {
       assert.ok(entries[normalize(target)], `thesaurus target missing: ${record.word} -> ${target}`);
     }
   }
-  assert.ok(withAnt >= 390, `too few thesaurus records with antonyms: ${withAnt}`);
+  assert.ok(withAnt >= 570, `too few thesaurus records with antonyms: ${withAnt}`);
+});
+
+test('slang and abbreviations are in the dictionary and listed by the slang API', () => {
+  const required = ['idk', 'ayo', 'lol', 'tbh', 'brb', 'bussin', 'lowkey', 'ngl', 'rizz'];
+  for (const word of required) {
+    assert.ok(entries[word], `slang or abbreviation entry missing: ${word}`);
+  }
+  assert.equal(entries.idk.groups[0].pos, 'abbreviation');
+  assert.match(entries.idk.groups[0].senses[0].def, /do not know/i);
+  assert.equal(entries.ayo.groups[0].pos, 'slang');
+  assert.match(entries.ayo.groups[0].senses[0].def, /greeting/i);
+  const kinds = new Map(bundle.meta.slang.map((item) => [item.key, item.kind]));
+  assert.equal(kinds.get('idk'), 'abbreviation');
+  assert.equal(kinds.get('ayo'), 'slang');
+  assert.equal(kinds.get('lol'), 'abbreviation');
+  assert.equal(kinds.get('rizz'), 'slang');
+
+  const list = lexicon.slang(0, 500);
+  assert.equal(list.total, EXPECTED_SLANG_RECORDS);
+  assert.ok(list.items.length >= 250, 'slang list should return the full curated set');
+  const byKey = new Map(list.items.map((item) => [item.key, item]));
+  assert.equal(byKey.get('idk').kind, 'abbreviation');
+  assert.match(byKey.get('idk').d, /do not know/i);
+  assert.equal(byKey.get('ayo').kind, 'slang');
+  assert.match(byKey.get('ayo').d, /greeting/i);
+  // An existing word with a slang sense must show the slang sense in this mode.
+  assert.equal(byKey.get('fr').pos, 'abbreviation');
+  assert.match(byKey.get('fr').d, /for real/i);
+
+  assert.equal(lexicon.lookup('idk').key, 'idk');
+  assert.equal(lexicon.suggest('idk')[0].key, 'idk');
+  assert.equal(lexicon.suggest('ayo')[0].key, 'ayo');
+  assert.equal(lexicon.stats().slang, EXPECTED_SLANG_RECORDS);
+  assert.equal(lexicon.boot('2026-12-24').meta.slangCount, EXPECTED_SLANG_RECORDS);
+});
+
+test('synonym and antonym links are symmetric and negative prefixes are safe', () => {
+  assert.ok(entries.happy.rel.ant.includes('unhappy'), 'happy should list unhappy');
+  assert.ok(entries.unhappy.rel.ant.includes('happy'), 'unhappy should list happy');
+  assert.ok(entries.dislike.rel.ant.includes('like'), 'dislike should list like');
+  assert.ok(entries.like.rel.ant.includes('dislike'), 'like should list dislike');
+  assert.equal(Boolean(entries.union.rel && entries.union.rel.ant && entries.union.rel.ant.includes('ion')), false, 'union must not list ion as an antonym');
+  assert.equal(Boolean(entries.display.rel && entries.display.rel.ant && entries.display.rel.ant.includes('play')), false, 'display must not list play as an antonym');
+  assert.equal(entries.joyful.rel.syn[0], 'happy', 'curated synonyms should still lead');
+  assert.equal(entries.joyful.rel.ant[0], 'sad', 'curated antonyms should still lead');
+  assert.equal(entries.joyful.rel.syn.includes('cheerful'), true);
+  assert.equal(entries.cheerful.rel.syn[0], 'happy', 'extra curated thesaurus record should lead');
+  // Rare Wiktionary negation coinages must not become automatic antonyms.
+  const noncactus = entries.noncactus;
+  assert.ok(!(noncactus && noncactus.rel && noncactus.rel.ant && noncactus.rel.ant.includes('cactus')), 'noncactus must not list cactus as an antonym');
+  // Long direct calls must not overflow the reusable edit-distance buffers.
+  assert.equal(editDistance('a'.repeat(70), `${'a'.repeat(70)}b`, 2), 1);
+  assert.equal(editDistance('a'.repeat(80), 'b'.repeat(80), 2), 3);
 });
 
 test('search, suggestions, inflections, browse, random, and word of the day work', () => {
@@ -325,6 +389,9 @@ test('search, suggestions, inflections, browse, random, and word of the day work
   assert.ok(random && random.entry, 'random word is missing');
   const wotd = lexicon.wordOfDay('2026-12-24');
   assert.ok(wotd && wotd.entry, 'word of the day is missing');
+  assert.equal(lexicon.lookup('idk').key, 'idk');
+  assert.equal(lexicon.suggest('idk')[0].key, 'idk');
+  assert.equal(lexicon.suggest('ayo')[0].key, 'ayo');
   const boot = lexicon.boot('2026-12-24');
   assert.equal(boot.meta.wordCount, EXPECTED_WORDS);
   assert.ok(boot.featured.length >= 8);

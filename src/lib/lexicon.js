@@ -276,33 +276,52 @@ function lowerBound(sorted, value) {
   return lo;
 }
 
+// Reusable scratch rows for editDistance (words are limited to 28 characters).
+const DIST_SCRATCH = [new Uint8Array(64), new Uint8Array(64), new Uint8Array(64)];
+
 /** Optimal string alignment distance: insert, delete, substitute, transpose. */
 function editDistance(a, b, max) {
   if (a === b) return 0;
-  if (Math.abs(a.length - b.length) > max) return max + 1;
   if (a.length > b.length) { const t = a; a = b; b = t; }
   const m = a.length;
   const n = b.length;
+  if (n - m > max) return max + 1;
+  if (m === 0) return n;
+  // Banded DP with reusable scratch rows: only cells with |i - j| <= max can
+  // be on a path with at most max edits. No per-row allocations.
+  const INF = max + 1;
+  const fitsScratch = n < DIST_SCRATCH[0].length;
   let prev2 = null;
-  let prev = new Array(n + 1);
-  for (let j = 0; j <= n; j += 1) prev[j] = j;
+  let prev = fitsScratch ? DIST_SCRATCH[0] : new Uint8Array(n + 1);
+  let curr = fitsScratch ? DIST_SCRATCH[1] : new Uint8Array(n + 1);
+  let next = fitsScratch ? DIST_SCRATCH[2] : new Uint8Array(n + 1);
+  prev.fill(INF, 0, n + 1);
+  for (let j = 0; j <= Math.min(n, max); j += 1) prev[j] = j;
   for (let i = 1; i <= m; i += 1) {
-    const curr = new Array(n + 1);
-    curr[0] = i;
+    const lo = Math.max(1, i - max);
+    const hi = Math.min(n, i + max);
+    curr.fill(INF, 0, n + 1);
+    curr[0] = i <= max ? i : INF;
+    let rowMin = curr[0];
     const ca = a.charCodeAt(i - 1);
-    for (let j = 1; j <= n; j += 1) {
+    for (let j = lo; j <= hi; j += 1) {
       const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
       let value = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
       // Transposition uses the row from two steps back (OSA).
       if (i > 1 && j > 1 && ca === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) {
-        value = Math.min(value, prev2[j - 2] + 1);
+        const alt = prev2[j - 2] + 1;
+        if (alt < value) value = alt;
       }
       curr[j] = value;
+      if (value < rowMin) rowMin = value;
     }
+    if (rowMin > max) return max + 1;
     prev2 = prev;
     prev = curr;
+    curr = next;
+    next = prev2;
   }
-  return prev[n];
+  return Math.min(prev[n], max + 1);
 }
 
 function hashString(text) {
@@ -328,9 +347,24 @@ class Lexicon {
     }
     this.entries = bundle.entries;
     this.meta = bundle.meta;
-    this.keys = Object.keys(this.entries).sort();
+    // meta.words is already sorted by the builder; use it to skip a 522k-key
+    // sort at startup. Fall back to a sort for custom or older bundles.
+    const metaWords = this.meta.words;
+    this.keys = Array.isArray(metaWords) && metaWords.length === Object.keys(this.entries).length
+      ? metaWords.slice()
+      : Object.keys(this.entries).sort();
+    // Length buckets make typo suggestions scan only nearby word lengths.
+    this.keysByLength = new Map();
+    for (const key of this.keys) {
+      const len = key.length;
+      const bucket = this.keysByLength.get(len);
+      if (bucket) bucket.push(key);
+      else this.keysByLength.set(len, [key]);
+    }
     this.discoverPool = (this.meta.discoverPool || []).filter((k) => this.entries[k]);
     this._previewCache = new Map();
+    this._fuzzyCache = new Map();
+    this._suggestCache = new Map();
     this._wotdOrder = null;
 
     // Frequency ranks (WordNet sense tags) align with meta.words.
@@ -403,6 +437,7 @@ class Lexicon {
       wordCount: this.meta.wordCount,
       senseCount: this.meta.senseCount,
       synsetCount: this.meta.synsetCount,
+      slangCount: Array.isArray(this.meta.slang) ? this.meta.slang.length : 0,
       sources: this.meta.sources,
     };
   }
@@ -429,6 +464,9 @@ class Lexicon {
     if (!q) return [];
     const trimmed = String(rawQuery ?? '').trim();
     const rawLower = trimmed === trimmed.toLowerCase();
+    const cacheKey = `${q}|${max}|${rawLower ? 1 : 0}`;
+    const cached = this._suggestCache.get(cacheKey);
+    if (cached) return cached.slice();
 
     const out = [];
     const seen = new Set();
@@ -523,11 +561,16 @@ class Lexicon {
       for (const key of fuzzyKeys) push(key);
     }
     for (const key of matches) push(key);
-    return out;
+    if (this._suggestCache.size >= 80) this._suggestCache.delete(this._suggestCache.keys().next().value);
+    this._suggestCache.set(cacheKey, out);
+    return out.slice();
   }
 
   fuzzy(q, max = 6) {
     if (!q || q.length < 3 || q.length > 28) return [];
+    const cacheKey = `${q}|${max}`;
+    const cached = this._fuzzyCache.get(cacheKey);
+    if (cached) return cached.slice();
     // Three-letter words and longer words get two edits (so "gud" finds
     // "good"); four-letter words get one edit to keep suggestions clean.
     const allowed = q.length === 3 || q.length >= 5 ? 2 : 1;
@@ -537,27 +580,31 @@ class Lexicon {
     const cap = q.length === 3 ? 2 : 1.4;
     const qSorted = [...q].sort().join('');
     const candidates = [];
-    for (const key of this.keys) {
-      if (Math.abs(key.length - q.length) > allowed) continue;
-      if (key.startsWith(q)) continue;
-      if (key.includes(' ') && !q.includes(' ')) continue;
-      const d = editDistance(q, key, allowed);
-      if (d <= allowed) {
-        const freq = this.freqOf(key);
-        const shown = this.entries[key].w;
-        // All-caps acronyms (TBH, API) should not crowd out real words.
-        const upper = shown.length <= 5 && shown === shown.toUpperCase() ? 1 : 0;
-        const transposition = key.length === q.length && [...key].sort().join('') === qSorted ? 0 : 1;
-        candidates.push({
-          key,
-          d,
-          score: d - Math.min(cap, Math.log10(freq + 1) * weight) + upper * 0.45,
-          sameFirst: key[0] === q[0] ? 0 : 1,
-          upper,
-          transposition,
-          sameLast: key[key.length - 1] === q[q.length - 1] ? 0 : 1,
-          lengthDiff: Math.abs(key.length - q.length),
-        });
+    // Only scan words whose length is within the edit limit.
+    for (let len = Math.max(1, q.length - allowed); len <= q.length + allowed; len += 1) {
+      const bucket = this.keysByLength.get(len);
+      if (!bucket) continue;
+      for (const key of bucket) {
+        if (key.startsWith(q)) continue;
+        if (key.includes(' ') && !q.includes(' ')) continue;
+        const d = editDistance(q, key, allowed);
+        if (d <= allowed) {
+          const freq = this.freqOf(key);
+          const shown = this.entries[key].w;
+          // All-caps acronyms (TBH, API) should not crowd out real words.
+          const upper = shown.length <= 5 && shown === shown.toUpperCase() ? 1 : 0;
+          const transposition = key.length === q.length && [...key].sort().join('') === qSorted ? 0 : 1;
+          candidates.push({
+            key,
+            d,
+            score: d - Math.min(cap, Math.log10(freq + 1) * weight) + upper * 0.45,
+            sameFirst: key[0] === q[0] ? 0 : 1,
+            upper,
+            transposition,
+            sameLast: key[key.length - 1] === q[q.length - 1] ? 0 : 1,
+            lengthDiff: Math.abs(key.length - q.length),
+          });
+        }
       }
     }
     candidates.sort((a, b) => a.score - b.score
@@ -568,7 +615,10 @@ class Lexicon {
       || a.lengthDiff - b.lengthDiff
       || this.freqOf(b.key) - this.freqOf(a.key)
       || a.key.localeCompare(b.key));
-    return candidates.slice(0, max).map((c) => c.key);
+    const result = candidates.slice(0, max).map((c) => c.key);
+    if (this._fuzzyCache.size >= 80) this._fuzzyCache.delete(this._fuzzyCache.keys().next().value);
+    this._fuzzyCache.set(cacheKey, result);
+    return result.slice();
   }
 
   focusedEntry(entry, focus) {
@@ -794,11 +844,36 @@ class Lexicon {
     };
   }
 
+  /** Curated slang and abbreviation entries, newest list from meta.slang. */
+  slang(offset = 0, limit = 100) {
+    const list = Array.isArray(this.meta.slang) ? this.meta.slang : [];
+    const startOffset = Math.max(0, Number(offset) || 0);
+    const max = Math.max(1, Math.min(500, Number(limit) || 100));
+    const items = list
+      .slice(startOffset, startOffset + max)
+      .map((record) => {
+        const entry = this.entries[record.key];
+        if (!entry) return null;
+        const group = entry.groups.find((g) => g.pos === record.kind) || entry.groups[0];
+        const sense = group && group.senses[0];
+        return {
+          key: record.key,
+          w: entry.w,
+          pos: group ? group.pos : '',
+          d: sense ? sense.def : '',
+          kind: record.kind,
+        };
+      })
+      .filter(Boolean);
+    return { total: list.length, items };
+  }
+
   stats() {
     return {
       words: this.keys.length,
       senses: this.meta.senseCount,
       synsets: this.meta.synsetCount,
+      slang: Array.isArray(this.meta.slang) ? this.meta.slang.length : 0,
       discoverPool: this.discoverPool.length,
     };
   }

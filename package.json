@@ -1,8 +1,8 @@
 {
   "name": "lexicon-dictionary",
   "productName": "Lexicon",
-  "version": "1.4.0",
-  "description": "A polished offline-first English dictionary for Windows, with optional free online extras.",
+  "version": "1.0.0",
+  "description": "Lexicon 1.0: a polished offline-first English dictionary for Windows, with a public API, slang mode, and optional free online extras.",
   "main": "src/main.js",
   "author": "asnsigma-afk",
   "license": "MIT",
@@ -12,9 +12,11 @@
     "build:icons": "node scripts/build-icons.js",
     "start": "electron .",
     "preview": "node scripts/preview-server.js",
+    "api": "node scripts/api-server.js",
     "package:win": "node scripts/package-win.js",
-    "test": "node --test --test-concurrency=1 tests/data.test.js tests/ui.test.js",
+    "test": "node --test --test-concurrency=1 tests/data.test.js tests/api.test.js tests/ui.test.js",
     "test:data": "node --test tests/data.test.js",
+    "test:api": "node --test tests/api.test.js",
     "test:ui": "node --test tests/ui.test.js"
   },
   "devDependencies": {

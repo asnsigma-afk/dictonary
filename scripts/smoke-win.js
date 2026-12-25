@@ -162,6 +162,45 @@ async function main() {
       };
     })()`);
 
+    const slangMode = await evaluate(`(async () => {
+      const waitFor = async (fn, ms = 10000) => {
+        const started = Date.now();
+        while (Date.now() - started < ms) {
+          const value = fn();
+          if (value) return value;
+          await new Promise((resolve) => setTimeout(resolve, 80));
+        }
+        throw new Error('Timed out while opening slang mode');
+      };
+      document.querySelector('.nav-item[data-route="slang"]').click();
+      await waitFor(() => {
+        const rows = [...document.querySelectorAll('.browse-row')];
+        return state.route.name === 'slang' && state.slang.loaded && rows.length >= 250 ? rows : null;
+      });
+      const rows = [...document.querySelectorAll('.browse-row')];
+      const find = (word) => rows.find((row) => {
+        const node = row.querySelector('.browse-word');
+        return node && node.textContent.trim() === word;
+      });
+      const idk = find('idk');
+      const ayo = find('ayo');
+      const item = {
+        count: rows.length,
+        idkPos: idk ? idk.querySelector('.browse-pos').textContent.trim() : '',
+        idkDef: idk ? idk.querySelector('.browse-def').textContent.trim() : '',
+        ayoPos: ayo ? ayo.querySelector('.browse-pos').textContent.trim() : '',
+        ayoDef: ayo ? ayo.querySelector('.browse-def').textContent.trim() : '',
+      };
+      if (ayo) ayo.click();
+      await waitFor(() => {
+        const node = document.querySelector('.entry-word');
+        return node && node.textContent.trim() === 'ayo' ? node : null;
+      });
+      item.opened = document.querySelector('.entry-word').textContent.trim();
+      item.openedPos = document.querySelector('.pos-name').textContent.trim();
+      return item;
+    })()`);
+
     const theme = await evaluate(`(async () => {
       const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       const btn = document.querySelector('#theme-toggle');
@@ -228,7 +267,8 @@ async function main() {
       ['theme toggle is present', (home.theme === 'light' || home.theme === 'dark') && home.hasThemeToggle === true],
       ['synonyms and antonyms panel leads with curated words', relations.panel === true && relations.title === 'Synonyms & antonyms' && relations.beforeGroups === true && relations.syn.includes('glad') && relations.ant.includes('sad')],
       ['IPC bridge is exposed', home.bridge === 'function'],
-      ['shared API exposes 7 methods', home.apiMethods.length === 7],
+      ['shared API exposes 8 methods', home.apiMethods.length === 8 && home.apiMethods.includes('slang')],
+      ['slang and abbreviations mode lists idk and ayo', slangMode.count >= 250 && slangMode.idkPos === 'abbreviation' && /do not know/i.test(slangMode.idkDef) && slangMode.ayoPos === 'slang' && /greeting/i.test(slangMode.ayoDef) && slangMode.opened === 'ayo' && slangMode.openedPos === 'slang'],
       ['prefix typo suggestion returns perfume first', search.suggestion === 'perfume'],
       ['search opens criminal', search.word === 'criminal'],
       ['first definition is shown', search.definition.length > 10],
@@ -251,7 +291,7 @@ async function main() {
       console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}`);
       if (!pass) failed += 1;
     }
-    console.log(JSON.stringify({ home, search, missing, relations, theme, persisted, pageErrors }, null, 2));
+    console.log(JSON.stringify({ home, search, missing, relations, slangMode, theme, persisted, pageErrors }, null, 2));
     console.log(failed === 0 ? 'Windows smoke test passed.' : `Windows smoke test failed: ${failed} problem(s).`);
     process.exitCode = failed === 0 ? 0 : 1;
   } finally {
